@@ -22,7 +22,12 @@ https://yayaliishere-ship-it.github.io/dideban/
 ## 📄 ساختار
 
 ```
-index.html   ← کل سایت (HTML + CSS + JS در یک فایل)
+index.html   ← صفحه اصلی فروشگاه (هدر یلدایی + پکیج‌ها و دوربین‌ها)
+about.html   ← صفحه «درباره ما»
+cart.html    ← سبد خرید: مشاهده اقلام، نام/نام خانوادگی/آدرس و تأیید پرداخت
 .nojekyll    ← انتشار مستقیم روی GitHub Pages
 README.md    ← همین راهنما
 ```
+
+سبد خرید با `localStorage` مرورگر کار می‌کند (کلید `dideban_cart_v1`) و بین صفحات مشترک است.
+برای پرداخت آنلاین واقعی باید درگاه پرداخت به `cart.html` وصل شود.

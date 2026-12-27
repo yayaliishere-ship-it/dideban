@@ -1,0 +1,565 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبد خرید | فروشگاه دوربین مداربسته دیده‌بان</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0F766E',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#991B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEE2E2',
+        'light-on-primary-container': '#7F1D1D',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAFAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F5',
+        'light-surface-container': '#E4E4E7',
+        'light-surface-container-high': '#D4D4D8',
+        'light-on-surface': '#18181B',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FCA5A5',
+        'dark-on-primary': '#450A0A',
+        'dark-primary-container': '#7F1D1D',
+        'dark-on-primary-container': '#FECACA',
+        'dark-secondary': '#5EEAD4',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-background': '#121215',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#121215',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#27272A',
+        'dark-surface-container-high': '#3F3F46',
+        'dark-on-surface': '#F4F4F5',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Lalezar"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '64px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+<header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b-2 border-light-primary">
+      <!-- Yalda Top Ribbon -->
+      <div class="bg-light-primary text-light-on-primary py-2 px-gutter-lg">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-gutter-md">
+          <!-- Inline SVG Pomegranate (انار) -->
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9.5 4L10.8 6H13.2L14.5 4L13.4 2.5L12 3.4L10.6 2.5L9.5 4Z" fill="#FEE2E2"></path>
+            <circle cx="12" cy="13.5" r="7.5" fill="#FEE2E2"></circle>
+            <circle cx="10" cy="12" r="1.1" fill="#991B1B"></circle>
+            <circle cx="13.5" cy="11.5" r="1.1" fill="#991B1B"></circle>
+            <circle cx="11.8" cy="14.8" r="1.2" fill="#991B1B"></circle>
+            <circle cx="14.5" cy="14.5" r="1" fill="#991B1B"></circle>
+            <circle cx="9.2" cy="15" r="1" fill="#991B1B"></circle>
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">
+            یلدای امن با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته
+          </span>
+          <!-- Inline SVG Watermelon Slice (هندوانه) -->
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 9C4.2 15.2 7.8 19 12 19C16.2 19 19.8 15.2 21 9H3Z" fill="#5EEAD4"></path>
+            <path d="M5 9C6 13.8 8.7 16.8 12 16.8C15.3 16.8 18 13.8 19 9H5Z" fill="#FCA5A5"></path>
+            <circle cx="9.5" cy="11.5" r="0.9" fill="#450A0A"></circle>
+            <circle cx="12" cy="13.2" r="0.9" fill="#450A0A"></circle>
+            <circle cx="14.5" cy="11.5" r="0.9" fill="#450A0A"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg bg-light-primary-container/25">
+        <!-- Brand with Yalda Pomegranate Accent -->
+        <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">videocam</span>
+          </span>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-none">دیده‌بان</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">ویژه یلدا</span>
+              </span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">تجهیزات نظارت تصویری</span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="منوی اصلی" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="index.html#packages" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">پکیج‌های آماده</span>
+          </a>
+          <a href="index.html#cameras" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">دوربین‌ها</span>
+          </a>
+          <a href="index.html#cameras" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">دستگاه ضبط NVR</span>
+          </a>
+          <a href="index.html#setup-guide" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">راهنمای نصب</span>
+          </a>
+          <a href="about.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">درباره ما</span>
+          </a>
+        </nav>
+
+        <!-- Actions + Decorative Yalda Icons -->
+        <div class="flex items-center gap-gutter-md">
+          <!-- Decorative Watermelon & Pomegranate Badge -->
+          <div class="hidden xl:flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M9.5 4L10.8 6H13.2L14.5 4L13.4 2.5L12 3.4L10.6 2.5L9.5 4Z" fill="#991B1B"></path>
+              <circle cx="12" cy="13.5" r="7.5" fill="#991B1B"></circle>
+              <circle cx="10" cy="12" r="1" fill="#FEE2E2"></circle>
+              <circle cx="13.5" cy="11.5" r="1" fill="#FEE2E2"></circle>
+              <circle cx="11.8" cy="14.8" r="1.1" fill="#FEE2E2"></circle>
+            </svg>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9C4.2 15.2 7.8 19 12 19C16.2 19 19.8 15.2 21 9H3Z" fill="#0F766E"></path>
+              <path d="M5 9C6 13.8 8.7 16.8 12 16.8C15.3 16.8 18 13.8 19 9H5Z" fill="#991B1B"></path>
+              <circle cx="9.5" cy="11.5" r="0.8" fill="#FFFFFF"></circle>
+              <circle cx="12" cy="13" r="0.8" fill="#FFFFFF"></circle>
+              <circle cx="14.5" cy="11.5" r="0.8" fill="#FFFFFF"></circle>
+            </svg>
+          </div>
+
+          <a href="tel:02191004580" class="hidden lg:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">۰۲۱-۹۱۰۰۴۵۸۰</span>
+          </a>
+
+          <a href="cart.html" aria-current="page" id="cart-toggle-btn" data-component-id="button-icon" aria-label="سبد خرید" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -left-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">۰</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+  <main class="flex-1 w-full">
+    <section class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <!-- Page heading -->
+      <div class="flex items-center gap-gutter-md">
+        <span class="w-14 h-14 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_cart</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface">سبد خرید شما</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant">اقلام انتخابی‌تان را بررسی کنید، نام و آدرس را وارد کنید و برای تأیید پرداخت ادامه دهید.</p>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div id="cart-empty" hidden class="flex flex-col items-center gap-gutter-md text-center bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl px-gutter-lg py-section">
+        <span class="material-symbols-outlined text-display-lg text-light-outline" aria-hidden="true">shopping_cart_off</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface">سبد خرید شما خالی است</h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">هنوز کالایی به سبد اضافه نکرده‌اید. از بین پکیج‌ها و دوربین‌های فروشگاه انتخاب کنید.</p>
+        <a href="index.html#packages" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">
+          مشاهده پکیج‌های آماده
+        </a>
+      </div>
+
+      <!-- Cart content -->
+      <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+
+        <!-- Items -->
+        <section class="lg:col-span-2 flex flex-col gap-gutter-md" aria-label="اقلام سبد خرید">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface">اقلام انتخاب‌شده</h2>
+            <span id="cart-items-count" class="font-label text-label-lg text-light-on-surface-variant"></span>
+          </div>
+          <div id="cart-items" class="flex flex-col gap-gutter-md"></div>
+          <a href="index.html#packages" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            بازگشت به فروشگاه و ادامه خرید
+          </a>
+        </section>
+
+        <!-- Summary + buyer form -->
+        <aside class="flex flex-col gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg lg:sticky lg:top-32" aria-label="خلاصه سفارش و اطلاعات ارسال">
+          <h2 class="font-headline text-title-lg text-light-on-surface">خلاصه سفارش و اطلاعات ارسال</h2>
+
+          <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+            <span>جمع اقلام</span>
+            <span id="cart-subtotal" class="tabular-nums">۰ تومان</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+            <span>هزینه ارسال</span>
+            <span class="text-light-secondary font-label">رایگان</span>
+          </div>
+          <div class="flex items-center justify-between border-t border-light-outline-variant pt-gutter-md">
+            <span class="font-title text-title-md text-light-on-surface">مبلغ قابل پرداخت</span>
+            <span id="cart-total" class="font-title text-title-lg text-light-primary tabular-nums">۰ تومان</span>
+          </div>
+
+          <form id="checkout-form" class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+            <div>
+              <label for="first-name" class="font-label text-label-lg text-light-on-surface">نام</label>
+              <input id="first-name" name="firstName" type="text" required autocomplete="given-name" placeholder="مثلاً علی"
+                class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+            </div>
+            <div>
+              <label for="last-name" class="font-label text-label-lg text-light-on-surface">نام خانوادگی</label>
+              <input id="last-name" name="lastName" type="text" required autocomplete="family-name" placeholder="مثلاً رضایی"
+                class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+            </div>
+            <div>
+              <label for="address" class="font-label text-label-lg text-light-on-surface">آدرس کامل</label>
+              <textarea id="address" name="address" required autocomplete="street-address" rows="4" placeholder="استان، شهر، خیابان، پلاک، واحد و کد پستی"
+                class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></textarea>
+            </div>
+            <p id="form-error" role="alert" hidden class="font-body text-body-md text-light-error"></p>
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+              تأیید و ادامه برای پرداخت
+            </button>
+            <p class="font-body text-body-md text-light-on-surface-variant text-center">با فشردن دکمه بالا، به مرحله تأیید پرداخت می‌روید.</p>
+          </form>
+        </aside>
+      </div>
+
+      <!-- Payment confirmation -->
+      <section id="payment-confirmation" hidden class="flex flex-col gap-gutter-lg bg-light-surface-container-lowest border-2 border-light-primary rounded-2xl p-gutter-lg" aria-label="تأیید پرداخت">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface">تأیید پرداخت</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">لطفاً مشخصات و مبلغ زیر را بررسی کنید؛ در صورت درست بودن، پرداخت را نهایی کنید.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm bg-light-surface-container-low rounded-xl p-gutter-md">
+            <span class="font-label text-label-lg text-light-on-surface-variant">نام و نام خانوادگی خریدار</span>
+            <strong id="confirm-name" class="font-title text-title-md text-light-on-surface"></strong>
+            <span class="font-label text-label-lg text-light-on-surface-variant mt-gutter-sm">آدرس ارسال</span>
+            <p id="confirm-address" class="font-body text-body-md text-light-on-surface-variant"></p>
+          </div>
+          <div class="flex flex-col gap-gutter-sm bg-light-surface-container-low rounded-xl p-gutter-md">
+            <span class="font-label text-label-lg text-light-on-surface-variant">اقلام سفارش</span>
+            <ul id="confirm-items" class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface"></ul>
+            <div class="flex items-center justify-between border-t border-light-outline-variant pt-gutter-sm mt-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">مبلغ قابل پرداخت</span>
+              <span id="confirm-total" class="font-title text-title-lg text-light-primary tabular-nums"></span>
+            </div>
+          </div>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface-variant">پرداخت آنلاین پس از اتصال درگاه پرداخت بانکی فعال می‌شود.</p>
+
+        <div class="flex flex-col sm:flex-row items-center gap-gutter-md">
+          <button id="pay-now-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3 font-label text-label-lg hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            پرداخت و ثبت سفارش
+          </button>
+          <button id="edit-info-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-xl py-3 font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
+            ویرایش اطلاعات
+          </button>
+        </div>
+      </section>
+
+      <!-- Order success -->
+      <section id="order-success" hidden class="flex flex-col items-center gap-gutter-md text-center bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl px-gutter-lg py-section" aria-label="ثبت سفارش">
+        <span class="material-symbols-outlined text-display-lg text-success" aria-hidden="true">check_circle</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface">سفارش شما ثبت شد</h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant">کد سفارش شما: <strong id="order-code" class="text-light-primary tabular-nums"></strong></p>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">اطلاعات شما ثبت شد. پرداخت آنلاین در نسخه فعلی فعال نیست؛ پس از اتصال درگاه پرداخت، پرداخت این سفارش از همین‌جا انجام می‌شود.</p>
+        <a href="index.html" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">بازگشت به صفحه اصلی</a>
+      </section>
+
+    </section>
+  </main>
+
+<footer class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">videocam</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">فروشگاه دوربین مداربسته دیده‌بان</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+            تأمین و فروش مستقیم تجهیزات نظارت تصویری با گارانتی تعویض ۲۴ ماهه برای خانه‌ها، فروشگاه‌ها و دفاتر کار سراسر کشور.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">دسترسی سریع</span>
+          <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+            <li><a href="index.html#packages" class="font-body text-body-md hover:text-light-primary">پکیج‌های آماده</a></li>
+            <li><a href="index.html#cameras" class="font-body text-body-md hover:text-light-primary">دوربین بولت و دام</a></li>
+            <li><a href="index.html#setup-guide" class="font-body text-body-md hover:text-light-primary">راهنمای نصب و گارانتی</a></li>
+            <li><a href="about.html" class="font-body text-body-md hover:text-light-primary">درباره ما</a></li>
+            <li><a href="cart.html" class="font-body text-body-md hover:text-light-primary">سبد خرید</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ارتباط و فروشگاه مرکزی</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">تهران، خیابان جمهوری، پاساژ علاءالدین، طبقه سوم، واحد ۳۰۴</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">تلفن پشتیبانی: ۰۲۱-۹۱۰۰۴۵۸۰</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">© ۱۴۰۵ فروشگاه دیده‌بان — تمامی حقوق محفوظ است.</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ارسال به سراسر ایران</span>
+      </div>
+    </footer>
+
+  <script>
+    (function () {
+      const CART_KEY = 'dideban_cart_v1';
+      const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const toFaPrice = (n) => toFa(Number(n || 0).toLocaleString('en-US'));
+      const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      const loadCart = () => {
+        try {
+          const v = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+          return Array.isArray(v) ? v : [];
+        } catch (err) { return []; }
+      };
+      const saveCart = (items) => {
+        try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch (err) {}
+      };
+
+      const itemsEl = document.getElementById('cart-items');
+      const emptyEl = document.getElementById('cart-empty');
+      const contentEl = document.getElementById('cart-content');
+      const countEl = document.getElementById('cart-items-count');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const totalEl = document.getElementById('cart-total');
+      const form = document.getElementById('checkout-form');
+      const formError = document.getElementById('form-error');
+      const confirmEl = document.getElementById('payment-confirmation');
+      const successEl = document.getElementById('order-success');
+      const scrollToEl = (el) => { if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+      const updateCartBadge = () => {
+        const badge = document.getElementById('cart-count-badge');
+        if (!badge) return;
+        const total = loadCart().reduce((sum, i) => sum + (i.qty || 0), 0);
+        const span = badge.querySelector('span');
+        if (span) span.textContent = toFa(total);
+        badge.style.display = total > 0 ? '' : 'none';
+      };
+
+      const renderCart = () => {
+        const items = loadCart();
+        updateCartBadge();
+        itemsEl.innerHTML = '';
+        if (!items.length) {
+          emptyEl.hidden = false;
+          contentEl.hidden = true;
+          countEl.textContent = '';
+          subtotalEl.textContent = '۰ تومان';
+          totalEl.textContent = '۰ تومان';
+          return;
+        }
+        emptyEl.hidden = true;
+        contentEl.hidden = false;
+        let subtotal = 0;
+        items.forEach((item, idx) => {
+          const line = (item.price || 0) * (item.qty || 0);
+          subtotal += line;
+          const row = document.createElement('div');
+          row.className = 'flex flex-col sm:flex-row sm:items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md';
+          row.innerHTML =
+            '<div class="flex-1 flex flex-col gap-gutter-xs">' +
+              '<h3 class="font-title text-title-md text-light-on-surface">' + escapeHtml(item.name) + '</h3>' +
+              '<span class="font-body text-body-md text-light-on-surface-variant tabular-nums">' + toFaPrice(item.price) + ' تومان</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-sm">' +
+              '<button type="button" data-action="dec" data-index="' + idx + '" aria-label="کاهش تعداد" class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest inline-flex items-center justify-center hover:border-light-primary hover:text-light-primary transition-colors"><span class="material-symbols-outlined" aria-hidden="true">remove</span></button>' +
+              '<span class="min-w-8 text-center font-title text-title-md tabular-nums">' + toFa(item.qty || 0) + '</span>' +
+              '<button type="button" data-action="inc" data-index="' + idx + '" aria-label="افزایش تعداد" class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest inline-flex items-center justify-center hover:border-light-primary hover:text-light-primary transition-colors"><span class="material-symbols-outlined" aria-hidden="true">add</span></button>' +
+            '</div>' +
+            '<span class="font-title text-title-md text-light-primary tabular-nums sm:min-w-36 sm:text-left">' + toFaPrice(line) + ' تومان</span>' +
+            '<button type="button" data-action="remove" data-index="' + idx + '" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-error hover:opacity-80 transition-opacity"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>حذف</button>';
+          itemsEl.appendChild(row);
+        });
+        const totalQty = items.reduce((sum, i) => sum + (i.qty || 0), 0);
+        countEl.textContent = toFa(totalQty) + ' قلم';
+        subtotalEl.textContent = toFaPrice(subtotal) + ' تومان';
+        totalEl.textContent = toFaPrice(subtotal) + ' تومان';
+        return subtotal;
+      };
+
+      itemsEl.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('[data-action]');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-index'), 10);
+        const items = loadCart();
+        if (!items[idx]) return;
+        if (btn.getAttribute('data-action') === 'inc') items[idx].qty = (items[idx].qty || 0) + 1;
+        else if (btn.getAttribute('data-action') === 'dec') {
+          items[idx].qty = (items[idx].qty || 0) - 1;
+          if (items[idx].qty <= 0) items.splice(idx, 1);
+        } else if (btn.getAttribute('data-action') === 'remove') {
+          items.splice(idx, 1);
+        }
+        saveCart(items);
+        renderCart();
+      });
+
+      const showError = (msg) => {
+        formError.textContent = msg;
+        formError.hidden = !msg;
+      };
+
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const items = loadCart();
+        if (!items.length) { showError('سبد خرید خالی است. ابتدا کالا به سبد اضافه کنید.'); return; }
+        const first = document.getElementById('first-name').value.trim();
+        const last = document.getElementById('last-name').value.trim();
+        const address = document.getElementById('address').value.trim();
+        if (!first || !last || address.length < 10) {
+          showError('لطفاً نام، نام خانوادگی و آدرس کامل را وارد کنید.');
+          return;
+        }
+        showError('');
+        const subtotal = items.reduce((sum, i) => sum + (i.price || 0) * (i.qty || 0), 0);
+        document.getElementById('confirm-name').textContent = first + ' ' + last;
+        document.getElementById('confirm-address').textContent = address;
+        document.getElementById('confirm-total').textContent = toFaPrice(subtotal) + ' تومان';
+        const list = document.getElementById('confirm-items');
+        list.innerHTML = '';
+        items.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-gutter-sm';
+          li.innerHTML = '<span>' + escapeHtml(item.name) + ' × ' + toFa(item.qty || 0) + '</span><span class="tabular-nums">' + toFaPrice((item.price || 0) * (item.qty || 0)) + ' تومان</span>';
+          list.appendChild(li);
+        });
+        contentEl.hidden = true;
+        emptyEl.hidden = true;
+        successEl.hidden = true;
+        confirmEl.hidden = false;
+        scrollToEl(confirmEl);
+      });
+
+      document.getElementById('edit-info-btn').addEventListener('click', () => {
+        confirmEl.hidden = true;
+        renderCart();
+        scrollToEl(contentEl);
+      });
+
+      document.getElementById('pay-now-btn').addEventListener('click', () => {
+        const code = 'DB-' + Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('order-code').textContent = code;
+        saveCart([]);
+        updateCartBadge();
+        confirmEl.hidden = true;
+        contentEl.hidden = true;
+        emptyEl.hidden = true;
+        successEl.hidden = false;
+        scrollToEl(successEl);
+      });
+
+      renderCart();
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === CART_KEY) renderCart();
+      });
+    })();
+  </script>
+
+</body></html>

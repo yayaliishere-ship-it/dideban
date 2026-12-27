@@ -224,12 +224,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">۰۲۱-۹۱۰۰۴۵۸۰</span>
           </a>
 
-          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="سبد خرید" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <a href="cart.html" id="cart-toggle-btn" data-component-id="button-icon" aria-label="سبد خرید" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
-            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -left-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
-              <span data-design-text-token="label-sm">۲</span>
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -left-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">۰</span>
             </span>
-          </button>
+          </a>
         </div>
       </div>
     </header>
@@ -401,6 +401,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <li><a href="index.html#cameras" class="font-body text-body-md hover:text-light-primary">دوربین بولت و دام</a></li>
             <li><a href="index.html#setup-guide" class="font-body text-body-md hover:text-light-primary">راهنمای نصب و گارانتی</a></li>
             <li><a href="about.html" class="font-body text-body-md hover:text-light-primary">درباره ما</a></li>
+            <li><a href="cart.html" class="font-body text-body-md hover:text-light-primary">سبد خرید</a></li>
           </ul>
         </div>
 
@@ -421,4 +422,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 
+
+  <script>
+    (function () {
+      const CART_KEY = 'dideban_cart_v1';
+      const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const loadCart = () => {
+        try {
+          const v = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+          return Array.isArray(v) ? v : [];
+        } catch (err) { return []; }
+      };
+      const updateCartBadge = () => {
+        const badge = document.getElementById('cart-count-badge');
+        if (!badge) return;
+        const total = loadCart().reduce((sum, i) => sum + (i.qty || 0), 0);
+        const span = badge.querySelector('span');
+        if (span) span.textContent = toFa(total);
+        badge.style.display = total > 0 ? '' : 'none';
+      };
+      updateCartBadge();
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === CART_KEY) updateCartBadge();
+      });
+    })();
+  </script>
 </body></html>
