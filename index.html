@@ -129,6 +129,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
   </style>
+
+  <meta name="description" content="فروشگاه دوربین مداربسته دیده‌بان؛ پکیج‌های آماده خانه، مغازه و دفتر کار با گارانتی ۲۴ ماهه، ارسال رایگان سراسری و مشاهده روی موبایل.">
+  <link rel="canonical" href="https://yayaliishere-ship-it.github.io/dideban/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="فروشگاه دوربین مداربسته دیده‌بان | پکیج‌های آماده خانه و مغازه">
+  <meta property="og:description" content="فروشگاه دوربین مداربسته دیده‌بان؛ پکیج‌های آماده خانه، مغازه و دفتر کار با گارانتی ۲۴ ماهه، ارسال رایگان سراسری و مشاهده روی موبایل.">
+  <meta property="og:url" content="https://yayaliishere-ship-it.github.io/dideban/index.html">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "فروشگاه دوربین مداربسته دیده‌بان", "url": "https://yayaliishere-ship-it.github.io/dideban/", "telephone": "+98-21-91004580", "address": {"@type": "PostalAddress", "addressLocality": "تهران", "streetAddress": "خیابان جمهوری، پاساژ علاءالدین، طبقه سوم، واحد ۳۰۴", "addressCountry": "IR"}}, {"@type": "WebSite", "name": "دیدبان", "url": "https://yayaliishere-ship-it.github.io/dideban/"}]}</script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
 
@@ -382,7 +392,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Featured CCTV Packages -->
-      <section id="packages" class="py-section bg-light-surface">
+      <section class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pt-section" aria-label="جشنواره و جستجوی محصولات">
+      <div class="bg-light-primary-container/40 border-2 border-light-primary rounded-2xl p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface">جشنواره زمستانی دیده‌بان</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">با کد <strong class="font-mono" dir="ltr">YALDA15</strong> تا ۱۵٪ و با کد <strong class="font-mono" dir="ltr">DIDEBAN10</strong> ده درصد در سبد خرید تخفیف بگیرید.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm" role="timer" aria-label="زمان باقی‌مانده جشنواره">
+            <div class="flex flex-col items-center bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-gutter-md py-gutter-sm min-w-16"><span id="cd-days" class="font-title text-title-lg text-light-primary tabular-nums">۰</span><span class="font-label text-label-sm text-light-on-surface-variant">روز</span></div>
+            <div class="flex flex-col items-center bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-gutter-md py-gutter-sm min-w-16"><span id="cd-hours" class="font-title text-title-lg text-light-primary tabular-nums">۰</span><span class="font-label text-label-sm text-light-on-surface-variant">ساعت</span></div>
+            <div class="flex flex-col items-center bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-gutter-md py-gutter-sm min-w-16"><span id="cd-mins" class="font-title text-title-lg text-light-primary tabular-nums">۰</span><span class="font-label text-label-sm text-light-on-surface-variant">دقیقه</span></div>
+            <div class="flex flex-col items-center bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-gutter-md py-gutter-sm min-w-16"><span id="cd-secs" class="font-title text-title-lg text-light-primary tabular-nums">۰</span><span class="font-label text-label-sm text-light-on-surface-variant">ثانیه</span></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-end" role="search">
+          <div class="md:col-span-2">
+            <label for="shop-search" class="font-label text-label-lg text-light-on-surface">جستجو در محصولات</label>
+            <input id="shop-search" type="search" placeholder="مثلاً بولت، وای‌فای یا پکیج مغازه…" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+          </div>
+          <div>
+            <label for="shop-category" class="font-label text-label-lg text-light-on-surface">دسته‌بندی</label>
+            <select id="shop-category" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+              <option value="all">همه کالاها</option>
+              <option value="package">پکیج‌ها</option>
+              <option value="camera">دوربین‌ها</option>
+              <option value="recorder">دستگاه ضبط</option>
+            </select>
+          </div>
+          <div>
+            <label for="shop-sort" class="font-label text-label-lg text-light-on-surface">مرتب‌سازی</label>
+            <select id="shop-sort" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+              <option value="default">پیش‌فرض</option>
+              <option value="price-asc">ارزان‌ترین</option>
+              <option value="price-desc">گران‌ترین</option>
+              <option value="discount">بیشترین تخفیف</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <label class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface cursor-pointer">
+            <input id="discount-only" type="checkbox" class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            فقط کالاهای تخفیف‌دار
+          </label>
+          <p id="shop-result-count" class="font-body text-body-md text-light-on-surface-variant"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="py-section bg-light-surface">
         <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
 
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
@@ -452,7 +510,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </ul>
               </div>
 
-              <footer class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <section class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section" aria-label="اعتماد و ضمانت‌های دیده‌بان">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <a href="trust.html" class="flex flex-col items-center gap-gutter-xs text-center bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md hover:border-light-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">verified</span>
+          <span class="font-title text-title-md text-light-on-surface">گارانتی ۲۴ ماهه تعویض</span>
+        </a>
+        <a href="trust.html" class="flex flex-col items-center gap-gutter-xs text-center bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md hover:border-light-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">local_shipping</span>
+          <span class="font-title text-title-md text-light-on-surface">ارسال رایگان سراسری</span>
+        </a>
+        <a href="trust.html" class="flex flex-col items-center gap-gutter-xs text-center bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md hover:border-light-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">assignment_return</span>
+          <span class="font-title text-title-md text-light-on-surface">۷ روز ضمانت بازگشت</span>
+        </a>
+        <a href="trust.html" class="flex flex-col items-center gap-gutter-xs text-center bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md hover:border-light-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">lock</span>
+          <span class="font-title text-title-md text-light-on-surface">پرداخت امن بانکی</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pb-section" aria-label="مقالات آموزشی">
+      <div class="flex items-end justify-between gap-gutter-md mb-gutter-lg">
+        <h2 class="font-headline text-headline-lg text-light-on-surface">از مجله دیده‌بان</h2>
+        <a href="blog.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors shrink-0">همه مقالات<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span></a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <article class="flex flex-col gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-hidden hover:border-light-primary transition-colors"><a href="article-buy-guide.html"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB5audbCqVC4xRKfnU4gkF0Lfgf0szbvphrFQr4lSBd4j3ijUqKUA4f7uFYr2x0u9eaPrTbIg-XSnzniDjZYCN-AEe9KEx26w8HncFyU6fvA7v589NJmDNpLkqILB0gb1rBEVi0CTw607b30WkSI-71aPeFCArX-G8LPPYVKlL3SuvHMWfE1U3HzErNV7APKJGazXNuwn61wtlNqv7su-Cc2Pz4WuG_V4TfSLa4lXeOI-dgmt36a-FK" alt="راهنمای خرید دوربین مداربسته برای خانه و مغازه؛ از کجا شروع کنیم؟" class="w-full aspect-[16/9] object-cover hover:opacity-90 transition-opacity"></a><div class="flex flex-col gap-gutter-sm px-gutter-lg pb-gutter-lg"><h3 class="font-title text-title-md text-light-on-surface"><a href="article-buy-guide.html" class="hover:text-light-primary transition-colors">راهنمای خرید دوربین مداربسته برای خانه و مغازه؛ از کجا شروع کنیم؟</a></h3><p class="font-body text-body-md text-light-on-surface-variant">قدم‌به‌قدم انتخاب پکیج مناسب بر اساس محل، بودجه و تعداد دوربین.</p><a href="article-buy-guide.html" class="font-label text-label-lg text-light-primary hover:underline underline-offset-4">ادامه مطلب</a></div></article>
+<article class="flex flex-col gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-hidden hover:border-light-primary transition-colors"><a href="article-install-mobile.html"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDI5odYe4ICbkeXc7gWFB9enKVpB_fAYf4z6v_13r19Qgbr0nYe_3S3wbX9JjPSJ83r1sufFdidUiQ4w0pScekG3le8loJkYwit1w-lT2od2V1MHiHm4253rxz3wtFe49OegqBCPKIXNuUkqH8nVI3CY7rZNe8C8XsJKNjL_F5EP8VSEBDIoEmNIlQnRBB_RhlhOigxvLucvqJ5aLqp9iKhKrdIgm6P8ZYjFh4Vjj6cwuK2kP0Ij4M4clM" alt="آموزش نصب دوربین مداربسته و انتقال تصویر به موبایل" class="w-full aspect-[16/9] object-cover hover:opacity-90 transition-opacity"></a><div class="flex flex-col gap-gutter-sm px-gutter-lg pb-gutter-lg"><h3 class="font-title text-title-md text-light-on-surface"><a href="article-install-mobile.html" class="hover:text-light-primary transition-colors">آموزش نصب دوربین مداربسته و انتقال تصویر به موبایل</a></h3><p class="font-body text-body-md text-light-on-surface-variant">مراحل نصب DVR و دیدن تصویر زنده روی گوشی، بدون نیاز به نصاب.</p><a href="article-install-mobile.html" class="font-label text-label-lg text-light-primary hover:underline underline-offset-4">ادامه مطلب</a></div></article>
+<article class="flex flex-col gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-hidden hover:border-light-primary transition-colors"><a href="article-ip-vs-analog.html"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDg0ywpPE8gIg3Mlfn_g4xqYly7n8VqeszQp0JSAfpJnCSWAggzkf9NyV5mLqTWBcVgJfiiAUw41-21wqJaidilF3BEqHclQBra-ZYakg47OWkcYQ8fn622448jKpdmwEI65WbUmxJk_XT2iFuiSwTeBlTqQOKqM3QnTRT79qy7j9ybKIUm8UWqxBCtKTj_aJEO9kQdF6iaNb3jSTgX6GiNEjGxXndkis8qXNjLsHo4qzMB7BGoUkW4EA" alt="تفاوت دوربین IP و آنالوگ چیست؟ کدام را انتخاب کنیم؟" class="w-full aspect-[16/9] object-cover hover:opacity-90 transition-opacity"></a><div class="flex flex-col gap-gutter-sm px-gutter-lg pb-gutter-lg"><h3 class="font-title text-title-md text-light-on-surface"><a href="article-ip-vs-analog.html" class="hover:text-light-primary transition-colors">تفاوت دوربین IP و آنالوگ چیست؟ کدام را انتخاب کنیم؟</a></h3><p class="font-body text-body-md text-light-on-surface-variant">مقایسه کیفیت، قیمت و کابل‌کشی سیستم تحت شبکه و آنالوگ.</p><a href="article-ip-vs-analog.html" class="font-label text-label-lg text-light-primary hover:underline underline-offset-4">ادامه مطلب</a></div></article>
+      </div>
+    </section>
+
+    <footer class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
                 <div class="flex items-baseline justify-between">
                   <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary tabular-nums">۷,۴۵۰,۰۰۰ تومان</span>
                   <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums">۸,۴۶۰,۰۰۰</span>
@@ -734,6 +825,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <li><a href="#setup-guide" class="font-body text-body-md hover:text-light-primary">راهنمای نصب و گارانتی</a></li>
             <li><a href="about.html" class="font-body text-body-md hover:text-light-primary">درباره ما</a></li>
             <li><a href="cart.html" class="font-body text-body-md hover:text-light-primary">سبد خرید</a></li>
+            <li><a href="trust.html" class="font-body text-body-md hover:text-light-primary">اعتماد و ضمانت‌ها</a></li>
+            <li><a href="blog.html" class="font-body text-body-md hover:text-light-primary">مقالات آموزشی</a></li>
+            <li><a href="trust.html#contact" class="font-body text-body-md hover:text-light-primary">تماس با ما</a></li>
           </ul>
         </div>
 
@@ -1069,6 +1163,213 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       document.querySelectorAll('.chat-quick').forEach((chip) => {
         chip.addEventListener('click', () => sendUserText(chip.getAttribute('data-q')));
+      });
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const ADMIN_KEY = 'dideban_admin_products_v1';
+      const SLUG_BY_NAME = {"پکیج ۲ دوربین آپارتمان و پارکینگ": "package-2cam-apartment", "پکیج ۴ دوربین مغازه و صندوق": "package-4cam-shop", "پکیج ۴ دوربین تحت شبکه 4K دفتر کار": "package-4cam-office-4k", "دوربین بولت ۵ مگاپیکسل فضای باز": "bullet-camera-5mp", "دوربین دام سقفی دید در شب رنگی": "dome-camera-night", "دوربین وای‌فای چرخشی ۳۶۰ درجه": "wifi-360-camera", "دستگاه ضبط NVR هشت کانال 4K": "nvr-8ch-4k"};
+      const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const faPrice = (n) => toFa(Number(n || 0).toLocaleString('en-US'));
+      const parsePrice = (text) => {
+        const en = String(text || '')
+          .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+          .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+        const digits = en.replace(/[^0-9]/g, '');
+        return digits ? parseInt(digits, 10) : 0;
+      };
+      const loadJson = (key, fallback) => {
+        try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v === null ? fallback : v; }
+        catch (err) { return fallback; }
+      };
+      const productArticles = () => [...document.querySelectorAll('article')].filter((a) => a.querySelector('.add-to-cart-btn'));
+      const articleSlug = (a) => a.dataset.slug || SLUG_BY_NAME[(a.querySelector('h3')?.textContent || '').trim().replace(/\s+/g, ' ')] || '';
+      const priceSpanOf = (a) => [...a.querySelectorAll('span')].find((s) => s.textContent.includes('تومان'));
+      const strikeSpanOf = (a) => [...a.querySelectorAll('span')].find((s) => (s.className || '').includes('line-through'));
+      const articlePrice = (a) => { const s = priceSpanOf(a); return s ? parsePrice(s.textContent) : 0; };
+      const articleDiscountPct = (a) => {
+        const st = strikeSpanOf(a);
+        if (!st || st.style.display === 'none') return 0;
+        const oldP = parsePrice(st.textContent);
+        const cur = articlePrice(a);
+        return oldP > cur && oldP > 0 ? (oldP - cur) / oldP : 0;
+      };
+
+      /* Admin overrides from manager panel */
+      const ovAll = loadJson(ADMIN_KEY, {}) || {};
+      productArticles().forEach((a, i) => {
+        a.dataset.order = String(i);
+        const slug = articleSlug(a);
+        if (slug) a.dataset.slug = slug;
+        const ov = slug ? ovAll[slug] : null;
+        if (!ov) return;
+        if (ov.active === false) { a.dataset.adminHidden = '1'; a.hidden = true; return; }
+        if (typeof ov.price === 'number') {
+          const ps = priceSpanOf(a);
+          if (ps) ps.textContent = faPrice(ov.price) + ' تومان';
+        }
+        if (typeof ov.oldPrice === 'number') {
+          const st = strikeSpanOf(a);
+          if (st) {
+            if (ov.oldPrice > 0) { st.textContent = faPrice(ov.oldPrice); st.style.display = ''; }
+            else st.style.display = 'none';
+          }
+        }
+      });
+
+            const COMPARE_KEY = 'dideban_compare_v1';
+      const loadCompare = () => {
+        try { const v = JSON.parse(localStorage.getItem(COMPARE_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (err) { return []; }
+      };
+      const saveCompare = (list) => {
+        try { localStorage.setItem(COMPARE_KEY, JSON.stringify(list)); } catch (err) {}
+      };
+      const setBtnCompareText = (btn, inList) => {
+        const node = [...btn.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+        if (node) node.textContent = inList ? 'در فهرست مقایسه هست' : 'مقایسه کن';
+      };
+      const syncCompareButtons = () => {
+        const list = loadCompare();
+        document.querySelectorAll('.compare-btn').forEach((btn) => {
+          const inList = list.includes(btn.getAttribute('data-slug'));
+          setBtnCompareText(btn, inList);
+          btn.classList.toggle('border-light-primary', inList);
+          btn.classList.toggle('text-light-primary', inList);
+        });
+      };
+      const renderCompareBar = () => {
+        const old = document.getElementById('compare-bar');
+        if (old) old.remove();
+        const list = loadCompare();
+        if (!list.length) return;
+        const bar = document.createElement('div');
+        bar.id = 'compare-bar';
+        bar.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 z-[65] flex items-center gap-gutter-md bg-light-on-surface text-light-surface rounded-full ps-gutter-lg pe-gutter-xs py-gutter-xs shadow-2xl max-w-[94vw]';
+        bar.innerHTML = '<span class="font-label text-label-lg whitespace-nowrap">' + toFa(list.length) + ' کالا برای مقایسه انتخاب شده</span>'
+          + '<a href="compare.html" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity whitespace-nowrap">مشاهده مقایسه</a>'
+          + '<button type="button" id="compare-bar-clear" aria-label="پاک کردن فهرست مقایسه" class="w-9 h-9 rounded-full inline-flex items-center justify-center hover:bg-light-surface/20 transition-colors shrink-0"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>';
+        document.body.appendChild(bar);
+        bar.querySelector('#compare-bar-clear').addEventListener('click', () => {
+          saveCompare([]);
+          renderCompareBar();
+          syncCompareButtons();
+        });
+      };
+      document.addEventListener('click', (ev) => {
+        const btn = ev.target.closest ? ev.target.closest('.compare-btn') : null;
+        if (!btn) return;
+        const slug = btn.getAttribute('data-slug');
+        let list = loadCompare();
+        if (list.includes(slug)) {
+          list = list.filter((s) => s !== slug);
+        } else {
+          if (list.length >= 3) {
+            const node = [...btn.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+            if (node) {
+              const prev = node.textContent;
+              node.textContent = 'حداکثر ۳ کالا برای مقایسه';
+              setTimeout(() => syncCompareButtons(), 1800);
+            }
+            return;
+          }
+          list.push(slug);
+        }
+        saveCompare(list);
+        renderCompareBar();
+        syncCompareButtons();
+      });
+
+      /* Compare buttons on product cards */
+      productArticles().forEach((a) => {
+        const slug = articleSlug(a);
+        const addBtn = a.querySelector('.add-to-cart-btn');
+        if (!slug || !addBtn || a.dataset.adminHidden === '1') return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'compare-btn w-full inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface px-gutter-lg py-2 font-label text-label-lg text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors';
+        btn.setAttribute('data-slug', slug);
+        btn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span> مقایسه کن';
+        addBtn.before(btn);
+      });
+      renderCompareBar();
+      syncCompareButtons();
+
+      /* Search / filter / sort */
+      const searchEl = document.getElementById('shop-search');
+      const catEl = document.getElementById('shop-category');
+      const sortEl = document.getElementById('shop-sort');
+      const discountOnlyEl = document.getElementById('discount-only');
+      const resultCountEl = document.getElementById('shop-result-count');
+      const categoryOf = (slug) => slug.indexOf('package-') === 0 ? 'package' : (slug === 'nvr-8ch-4k' ? 'recorder' : 'camera');
+      const applyFilters = () => {
+        const q = (searchEl ? searchEl.value : '').trim();
+        const cat = catEl ? catEl.value : 'all';
+        const onlyDiscount = discountOnlyEl ? discountOnlyEl.checked : false;
+        let shown = 0;
+        productArticles().forEach((a) => {
+          let match = a.dataset.adminHidden !== '1';
+          if (match && q) match = a.textContent.includes(q);
+          if (match && cat !== 'all') match = categoryOf(articleSlug(a)) === cat;
+          if (match && onlyDiscount) match = articleDiscountPct(a) > 0;
+          a.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (resultCountEl) resultCountEl.textContent = toFa(shown) + ' محصول نمایش داده می‌شود';
+      };
+      const sortProducts = () => {
+        const mode = sortEl ? sortEl.value : 'default';
+        const byParent = new Map();
+        productArticles().forEach((a) => {
+          const parent = a.parentElement;
+          if (!parent) return;
+          if (!byParent.has(parent)) byParent.set(parent, []);
+          byParent.get(parent).push(a);
+        });
+        byParent.forEach((list, parent) => {
+          const sorted = [...list];
+          if (mode === 'price-asc') sorted.sort((x, y) => articlePrice(x) - articlePrice(y));
+          else if (mode === 'price-desc') sorted.sort((x, y) => articlePrice(y) - articlePrice(x));
+          else if (mode === 'discount') sorted.sort((x, y) => articleDiscountPct(y) - articleDiscountPct(x));
+          else sorted.sort((x, y) => parseInt(x.dataset.order || '0', 10) - parseInt(y.dataset.order || '0', 10));
+          sorted.forEach((a) => parent.appendChild(a));
+        });
+      };
+      [searchEl, catEl, sortEl, discountOnlyEl].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', () => { applyFilters(); });
+        el.addEventListener('change', () => { sortProducts(); applyFilters(); });
+      });
+      applyFilters();
+
+      /* Festival countdown (until 20 Jan 2027, end of Dey festival) */
+      const cdTarget = new Date('2027-01-20T23:59:59');
+      const cdEls = {
+        d: document.getElementById('cd-days'),
+        h: document.getElementById('cd-hours'),
+        m: document.getElementById('cd-mins'),
+        s: document.getElementById('cd-secs')
+      };
+      const tickCountdown = () => {
+        if (!cdEls.d) return;
+        let diff = Math.max(0, cdTarget.getTime() - Date.now());
+        const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+        const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+        const m = Math.floor(diff / 60000); diff -= m * 60000;
+        const s = Math.floor(diff / 1000);
+        cdEls.d.textContent = toFa(d);
+        cdEls.h.textContent = toFa(h);
+        cdEls.m.textContent = toFa(m);
+        cdEls.s.textContent = toFa(s);
+      };
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === COMPARE_KEY) { renderCompareBar(); syncCompareButtons(); }
       });
     })();
   </script>

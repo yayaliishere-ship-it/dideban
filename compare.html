@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مقایسه محصولات | فروشگاه دوربین مداربسته دیده‌بان</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0F766E',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#991B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEE2E2',
+        'light-on-primary-container': '#7F1D1D',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAFAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F5',
+        'light-surface-container': '#E4E4E7',
+        'light-surface-container-high': '#D4D4D8',
+        'light-on-surface': '#18181B',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FCA5A5',
+        'dark-on-primary': '#450A0A',
+        'dark-primary-container': '#7F1D1D',
+        'dark-on-primary-container': '#FECACA',
+        'dark-secondary': '#5EEAD4',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-background': '#121215',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#121215',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#27272A',
+        'dark-surface-container-high': '#3F3F46',
+        'dark-on-surface': '#F4F4F5',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Lalezar"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '64px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+
+  <meta name="description" content="قیمت، مشخصات فنی و موجودی محصولات دیده‌بان را کنار هم مقایسه کنید و بهترین دوربین یا پکیج را انتخاب کنید.">
+  <link rel="canonical" href="https://yayaliishere-ship-it.github.io/dideban/compare.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="مقایسه محصولات | فروشگاه دوربین مداربسته دیده‌بان">
+  <meta property="og:description" content="قیمت، مشخصات فنی و موجودی محصولات دیده‌بان را کنار هم مقایسه کنید و بهترین دوربین یا پکیج را انتخاب کنید.">
+  <meta property="og:url" content="https://yayaliishere-ship-it.github.io/dideban/compare.html">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+<header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b-2 border-light-primary">
+      <!-- Yalda Top Ribbon -->
+      <div class="bg-light-primary text-light-on-primary py-2 px-gutter-lg">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-gutter-md">
+          <!-- Inline SVG Pomegranate (انار) -->
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9.5 4L10.8 6H13.2L14.5 4L13.4 2.5L12 3.4L10.6 2.5L9.5 4Z" fill="#FEE2E2"></path>
+            <circle cx="12" cy="13.5" r="7.5" fill="#FEE2E2"></circle>
+            <circle cx="10" cy="12" r="1.1" fill="#991B1B"></circle>
+            <circle cx="13.5" cy="11.5" r="1.1" fill="#991B1B"></circle>
+            <circle cx="11.8" cy="14.8" r="1.2" fill="#991B1B"></circle>
+            <circle cx="14.5" cy="14.5" r="1" fill="#991B1B"></circle>
+            <circle cx="9.2" cy="15" r="1" fill="#991B1B"></circle>
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">
+            یلدای امن با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته
+          </span>
+          <!-- Inline SVG Watermelon Slice (هندوانه) -->
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 9C4.2 15.2 7.8 19 12 19C16.2 19 19.8 15.2 21 9H3Z" fill="#5EEAD4"></path>
+            <path d="M5 9C6 13.8 8.7 16.8 12 16.8C15.3 16.8 18 13.8 19 9H5Z" fill="#FCA5A5"></path>
+            <circle cx="9.5" cy="11.5" r="0.9" fill="#450A0A"></circle>
+            <circle cx="12" cy="13.2" r="0.9" fill="#450A0A"></circle>
+            <circle cx="14.5" cy="11.5" r="0.9" fill="#450A0A"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg bg-light-primary-container/25">
+        <!-- Brand with Yalda Pomegranate Accent -->
+        <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">videocam</span>
+          </span>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-none">دیده‌بان</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">ویژه یلدا</span>
+              </span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">تجهیزات نظارت تصویری</span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="منوی اصلی" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="index.html#packages" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">پکیج‌های آماده</span>
+          </a>
+          <a href="index.html#cameras" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">دوربین‌ها</span>
+          </a>
+          <a href="index.html#cameras" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">دستگاه ضبط NVR</span>
+          </a>
+          <a href="index.html#setup-guide" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">راهنمای نصب</span>
+          </a>
+          <a href="about.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">درباره ما</span>
+          </a>
+        </nav>
+
+        <!-- Actions + Decorative Yalda Icons -->
+        <div class="flex items-center gap-gutter-md">
+          <!-- Decorative Watermelon & Pomegranate Badge -->
+          <div class="hidden xl:flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M9.5 4L10.8 6H13.2L14.5 4L13.4 2.5L12 3.4L10.6 2.5L9.5 4Z" fill="#991B1B"></path>
+              <circle cx="12" cy="13.5" r="7.5" fill="#991B1B"></circle>
+              <circle cx="10" cy="12" r="1" fill="#FEE2E2"></circle>
+              <circle cx="13.5" cy="11.5" r="1" fill="#FEE2E2"></circle>
+              <circle cx="11.8" cy="14.8" r="1.1" fill="#FEE2E2"></circle>
+            </svg>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9C4.2 15.2 7.8 19 12 19C16.2 19 19.8 15.2 21 9H3Z" fill="#0F766E"></path>
+              <path d="M5 9C6 13.8 8.7 16.8 12 16.8C15.3 16.8 18 13.8 19 9H5Z" fill="#991B1B"></path>
+              <circle cx="9.5" cy="11.5" r="0.8" fill="#FFFFFF"></circle>
+              <circle cx="12" cy="13" r="0.8" fill="#FFFFFF"></circle>
+              <circle cx="14.5" cy="11.5" r="0.8" fill="#FFFFFF"></circle>
+            </svg>
+          </div>
+
+          <a href="tel:02191004580" class="hidden lg:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">۰۲۱-۹۱۰۰۴۵۸۰</span>
+          </a>
+
+          <a href="cart.html" id="cart-toggle-btn" data-component-id="button-icon" aria-label="سبد خرید" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -left-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">۰</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+  <main class="flex-1 w-full">
+    <section class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+      <nav aria-label="مسیر صفحه" class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface-variant flex-wrap"><a href="index.html" class="hover:text-light-primary transition-colors">صفحه اصلی</a><span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span><span class="text-light-on-surface">مقایسه محصولات</span></nav>
+      <div class="flex flex-col gap-gutter-sm max-w-3xl">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">مقایسه محصولات دیده‌بان</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">محصولاتی را که از دکمه «مقایسه» انتخاب کرده‌اید کنار هم ببینید. اگر چیزی انتخاب نکرده باشید، همه محصولات نمایش داده می‌شوند.</p>
+      </div>
+      <div id="compare-note" hidden class="bg-light-secondary-container text-light-on-secondary-container rounded-2xl px-gutter-lg py-gutter-md font-body text-body-md"></div>
+      <div id="compare-wrap" class="overflow-x-auto rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest"></div>
+      <div class="flex flex-wrap gap-gutter-md">
+        <a href="index.html#packages" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">بازگشت به فروشگاه</a>
+        <button type="button" id="compare-clear-btn" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-3 font-label text-label-lg hover:bg-light-surface-container-low transition-colors">پاک کردن فهرست مقایسه</button>
+      </div>
+    </section>
+  </main>
+
+<footer class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">videocam</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">فروشگاه دوربین مداربسته دیده‌بان</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+            تأمین و فروش مستقیم تجهیزات نظارت تصویری با گارانتی تعویض ۲۴ ماهه برای خانه‌ها، فروشگاه‌ها و دفاتر کار سراسر کشور.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">دسترسی سریع</span>
+          <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+            <li><a href="index.html#packages" class="font-body text-body-md hover:text-light-primary">پکیج‌های آماده</a></li>
+            <li><a href="index.html#cameras" class="font-body text-body-md hover:text-light-primary">دوربین بولت و دام</a></li>
+            <li><a href="index.html#setup-guide" class="font-body text-body-md hover:text-light-primary">راهنمای نصب و گارانتی</a></li>
+            <li><a href="about.html" class="font-body text-body-md hover:text-light-primary">درباره ما</a></li>
+            <li><a href="cart.html" class="font-body text-body-md hover:text-light-primary">سبد خرید</a></li>
+            <li><a href="trust.html" class="font-body text-body-md hover:text-light-primary">اعتماد و ضمانت‌ها</a></li>
+            <li><a href="blog.html" class="font-body text-body-md hover:text-light-primary">مقالات آموزشی</a></li>
+            <li><a href="trust.html#contact" class="font-body text-body-md hover:text-light-primary">تماس با ما</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ارتباط و فروشگاه مرکزی</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">تهران، خیابان جمهوری، پاساژ علاءالدین، طبقه سوم، واحد ۳۰۴</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">تلفن پشتیبانی: ۰۲۱-۹۱۰۰۴۵۸۰</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">© ۱۴۰۵ فروشگاه دیده‌بان — تمامی حقوق محفوظ است.</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ارسال به سراسر ایران</span>
+      </div>
+    </footer>
+
+  <script>
+    (function () {
+      const ALL = [{"slug": "package-2cam-apartment", "name": "پکیج ۲ دوربین آپارتمان و پارکینگ", "code": "KIT-H2-2MP", "cat": "پکیج آماده", "img": "https://lh3.googleusercontent.com/aida/ALJJyrDI5odYe4ICbkeXc7gWFB9enKVpB_fAYf4z6v_13r19Qgbr0nYe_3S3wbX9JjPSJ83r1sufFdidUiQ4w0pScekG3le8loJkYwit1w-lT2od2V1MHiHm4253rxz3wtFe49OegqBCPKIXNuUkqH8nVI3CY7rZNe8C8XsJKNjL_F5EP8VSEBDIoEmNIlQnRBB_RhlhOigxvLucvqJ5aLqp9iKhKrdIgm6P8ZYjFh4Vjj6cwuK2kP0Ij4M4clM", "price": 7450000, "old": 8460000, "pct": 12, "stock": 14, "feats": [".material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } یلدای امن با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته videocam دیده‌بان ویژه یلدا تجهیزات نظارت تصویری پکیج‌های آماده دوربین‌ها دستگاه ضبط NVR راهنمای نصب درباره ما call ۰۲۱-۹۱۰۰۴۵۸۰ shopping_cart ۰ صفحه اصلی chevron_left پکیج آماده chevron_left پکیج ۲ دوربین آپارتمان و پارکینگ  ۲ عدد دوربین دام Full HD دید در شب رنگی", "دستگاه DVR چهار کانال + هارد ۵۰۰ گیگابایت", "۲۰ متر کابل ترکیبی، آداپتور و فیش کامل"], "specs": [["نوع پکیج", "آنالوگ (AHD) — مناسب آپارتمان و پارکینگ"], ["دوربین‌ها", "۲ عدد دوربین دام Full HD"], ["دید در شب", "رنگی، مناسب نور کم"], ["دستگاه ضبط", "DVR چهار کانال + هارد ۵۰۰ گیگابایت"], ["کابل و اتصالات", "۲۰ متر کابل ترکیبی، آداپتور و فیش کامل"], ["مشاهده روی موبایل", "دارد (با اتصال دستگاه ضبط به اینترنت)"], ["گارانتی", "۲۴ ماه گارانتی تعویض"]]}, {"slug": "package-4cam-shop", "name": "پکیج ۴ دوربین مغازه و صندوق", "code": "KIT-S4-5MP", "cat": "پکیج آماده", "img": "https://lh3.googleusercontent.com/aida/ALJJyrB5audbCqVC4xRKfnU4gkF0Lfgf0szbvphrFQr4lSBd4j3ijUqKUA4f7uFYr2x0u9eaPrTbIg-XSnzniDjZYCN-AEe9KEx26w8HncFyU6fvA7v589NJmDNpLkqILB0gb1rBEVi0CTw607b30WkSI-71aPeFCArX-G8LPPYVKlL3SuvHMWfE1U3HzErNV7APKJGazXNuwn61wtlNqv7su-Cc2Pz4WuG_V4TfSLa4lXeOI-dgmt36a-FK", "price": 12800000, "old": 15050000, "pct": 15, "stock": 8, "feats": [".material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } یلدای امن با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته videocam دیده‌بان ویژه یلدا تجهیزات نظارت تصویری پکیج‌های آماده دوربین‌ها دستگاه ضبط NVR راهنمای نصب درباره ما call ۰۲۱-۹۱۰۰۴۵۸۰ shopping_cart ۰ صفحه اصلی chevron_left پکیج آماده chevron_left پکیج ۴ دوربین مغازه و صندوق  ۴ عدد دوربین ۵ مگاپیکسل (۲ بولت + ۲ دام)", "دستگاه DVR هوشمند + هارد ۱ ترابایت وسترن", "۴۰ متر کابل، منبع تغذیه مرکزی و اتصالات"], "specs": [["نوع پکیج", "آنالوگ (AHD) — مناسب مغازه و صندوق"], ["دوربین‌ها", "۴ عدد دوربین ۵ مگاپیکسل (۲ بولت + ۲ دام)"], ["بدنه بولت‌ها", "ضدآب IP67 با میکروفون داخلی برای ضبط صدا"], ["دستگاه ضبط", "DVR هوشمند + هارد ۱ ترابایت وسترن"], ["کابل و اتصالات", "۴۰ متر کابل، منبع تغذیه مرکزی و اتصالات کامل"], ["مشاهده روی موبایل", "دارد"], ["گارانتی", "۲۴ ماه گارانتی تعویض"]]}, {"slug": "package-4cam-office-4k", "name": "پکیج ۴ دوربین تحت شبکه 4K دفتر کار", "code": "KIT-O4-4K", "cat": "پکیج آماده", "img": "https://lh3.googleusercontent.com/aida/ALJJyrDg0ywpPE8gIg3Mlfn_g4xqYly7n8VqeszQp0JSAfpJnCSWAggzkf9NyV5mLqTWBcVgJfiiAUw41-21wqJaidilF3BEqHclQBra-ZYakg47OWkcYQ8fn622448jKpdmwEI65WbUmxJk_XT2iFuiSwTeBlTqQOKqM3QnTRT79qy7j9ybKIUm8UWqxBCtKTj_aJEO9kQdF6iaNb3jSTgX6GiNEjGxXndkis8qXNjLsHo4qzMB7BGoUkW4EA", "price": 18900000, "old": 22200000, "pct": 15, "stock": 5, "feats": [".material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } یلدای امن با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته videocam دیده‌بان ویژه یلدا تجهیزات نظارت تصویری پکیج‌های آماده دوربین‌ها دستگاه ضبط NVR راهنمای نصب درباره ما call ۰۲۱-۹۱۰۰۴۵۸۰ shopping_cart ۰ صفحه اصلی chevron_left پکیج آماده chevron_left پکیج ۴ دوربین تحت شبکه 4K دفتر کار  ۴ عدد دوربین تحت شبکه PoE کیفیت 4K", "دستگاه NVR هشت کانال + هارد ۲ ترابایت", "۵۰ متر کابل شبکه Cat6 + سوئیچ PoE"], "specs": [["نوع پکیج", "تحت شبکه (IP/PoE) — مناسب دفتر کار"], ["دوربین‌ها", "۴ عدد دوربین تحت شبکه PoE کیفیت 4K"], ["دستگاه ضبط", "NVR هشت کانال + هارد ۲ ترابایت"], ["کابل و اتصالات", "۵۰ متر کابل شبکه Cat6 + سوئیچ PoE"], ["تشخیص حرکت", "هوشمند؛ تشخیص انسان و خودرو"], ["مشاهده روی موبایل", "دارد"], ["گارانتی", "۲۴ ماه گارانتی تعویض"]]}, {"slug": "bullet-camera-5mp", "name": "دوربین بولت ۵ مگاپیکسل فضای باز", "code": "DB-B50 · IP67", "cat": "دوربین مداربسته", "img": "https://lh3.googleusercontent.com/aida/ALJJyrB5audbCqVC4xRKfnU4gkF0Lfgf0szbvphrFQr4lSBd4j3ijUqKUA4f7uFYr2x0u9eaPrTbIg-XSnzniDjZYCN-AEe9KEx26w8HncFyU6fvA7v589NJmDNpLkqILB0gb1rBEVi0CTw607b30WkSI-71aPeFCArX-G8LPPYVKlL3SuvHMWfE1U3HzErNV7APKJGazXNuwn61wtlNqv7su-Cc2Pz4WuG_V4TfSLa4lXeOI-dgmt36a-FK", "price": 2380000, "old": 2640000, "pct": 10, "stock": 32, "feats": [".material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } یلدای امن با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته videocam دیده‌بان ویژه یلدا تجهیزات نظارت تصویری پکیج‌های آماده دوربین‌ها دستگاه ضبط NVR راهنمای نصب درباره ما call ۰۲۱-۹۱۰۰۴۵۸۰ shopping_cart ۰ صفحه اصلی chevron_left دوربین مداربسته chevron_left دوربین بولت ۵ مگاپیکسل فضای باز  دید در شب ۳۰ متری، بدنه فلزی ضدباران", "تصویر ۵ مگاپیکسلی با جزئیات بالا برای تشخیص چهره و پلاک", "بدنه فلزی و استاندارد ضدآب IP67 مناسب فضای باز", "قابل اتصال به DVRهای رایج بازار"], "specs": [["رزولوشن تصویر", "۵ مگاپیکسل"], ["نوع دوربین", "بولت فضای باز"], ["دید در شب", "۳۰ متر مادون قرمز"], ["حفاظت بدنه", "فلزی، ضدآب و ضدگردوغبار IP67"], ["لنز", "۳.۶ میلی‌متری، زاویه دید عریض"], ["خروجی تصویر", "AHD / TVI / CVI / آنالوگ"], ["کاربرد", "نمای بیرونی ساختمان، حیاط و پارکینگ"]]}, {"slug": "dome-camera-night", "name": "دوربین دام سقفی دید در شب رنگی", "code": "DB-D20 · COLORVU", "cat": "دوربین مداربسته", "img": "https://lh3.googleusercontent.com/aida/ALJJyrDI5odYe4ICbkeXc7gWFB9enKVpB_fAYf4z6v_13r19Qgbr0nYe_3S3wbX9JjPSJ83r1sufFdidUiQ4w0pScekG3le8loJkYwit1w-lT2od2V1MHiHm4253rxz3wtFe49OegqBCPKIXNuUkqH8nVI3CY7rZNe8C8XsJKNjL_F5EP8VSEBDIoEmNIlQnRBB_RhlhOigxvLucvqJ5aLqp9iKhKrdIgm6P8ZYjFh4Vjj6cwuK2kP0Ij4M4clM", "price": 1950000, "old": null, "pct": 0, "stock": 27, "feats": [".material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } یلدای امن با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته videocam دیده‌بان ویژه یلدا تجهیزات نظارت تصویری پکیج‌های آماده دوربین‌ها دستگاه ضبط NVR راهنمای نصب درباره ما call ۰۲۱-۹۱۰۰۴۵۸۰ shopping_cart ۰ صفحه اصلی chevron_left دوربین مداربسته chevron_left دوربین دام سقفی دید در شب رنگی  تصویر رنگی در شب (ColorVu) حتی در نور کم", "زاویه دید عریض ۱۰۵ درجه برای پوشش بیشتر محیط", "میکروفون داخلی برای ضبط صدا", "نصب سقفی تمیز و مناسب فضای داخلی"], "specs": [["فناوری تصویر", "دید در شب رنگی ColorVu"], ["زاویه دید", "۱۰۵ درجه عریض"], ["صدا", "میکروفون داخلی"], ["نصب", "سقفی / دام داخلی"], ["کاربرد", "داخل منزل، مغازه و دفتر"], ["خروجی تصویر", "AHD / TVI / CVI / آنالوگ"], ["گارانتی", "۲۴ ماه گارانتی تعویض"]]}, {"slug": "wifi-360-camera", "name": "دوربین وای‌فای چرخشی ۳۶۰ درجه", "code": "DB-W360 · WI-FI", "cat": "دوربین مداربسته", "img": "images/wifi-360-camera.png", "price": 2690000, "old": null, "pct": 0, "stock": 3, "feats": [".material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } یلدای امن با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته videocam دیده‌بان ویژه یلدا تجهیزات نظارت تصویری پکیج‌های آماده دوربین‌ها دستگاه ضبط NVR راهنمای نصب درباره ما call ۰۲۱-۹۱۰۰۴۵۸۰ shopping_cart ۰ صفحه اصلی chevron_left دوربین مداربسته chevron_left دوربین وای‌فای چرخشی ۳۶۰ درجه  چرخش ۳۶۰ درجه برای پوشش کامل محیط", "اتصال بی‌سیم Wi-Fi بدون نیاز به کابل‌کشی", "مکالمه دوطرفه با میکروفون و بلندگوی داخلی", "مشاهده زنده روی موبایل از راه دور"], "specs": [["رزولوشن تصویر", "Full HD"], ["چرخش", "افقــی ۳۶۰ درجه"], ["اتصال", "Wi-Fi بی‌سیم (بدون کابل شبکه)"], ["صدا", "مکالمه دوطرفه (میکروفون + بلندگو)"], ["دید در شب", "مادون قرمز"], ["نصب", "سقفی / رومیزی، راه‌اندازی آسان با موبایل"], ["کاربرد", "منزل، اتاق کودک و مغازه کوچک"]]}, {"slug": "nvr-8ch-4k", "name": "دستگاه ضبط NVR هشت کانال 4K", "code": "DB-NVR8 · 4K H.265+", "cat": "دستگاه ضبط", "img": "https://lh3.googleusercontent.com/aida/ALJJyrDg0ywpPE8gIg3Mlfn_g4xqYly7n8VqeszQp0JSAfpJnCSWAggzkf9NyV5mLqTWBcVgJfiiAUw41-21wqJaidilF3BEqHclQBra-ZYakg47OWkcYQ8fn622448jKpdmwEI65WbUmxJk_XT2iFuiSwTeBlTqQOKqM3QnTRT79qy7j9ybKIUm8UWqxBCtKTj_aJEO9kQdF6iaNb3jSTgX6GiNEjGxXndkis8qXNjLsHo4qzMB7BGoUkW4EA", "price": 4150000, "old": 4610000, "pct": 10, "stock": 19, "feats": [".material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } یلدای امن با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته videocam دیده‌بان ویژه یلدا تجهیزات نظارت تصویری پکیج‌های آماده دوربین‌ها دستگاه ضبط NVR راهنمای نصب درباره ما call ۰۲۱-۹۱۰۰۴۵۸۰ shopping_cart ۰ صفحه اصلی chevron_left دستگاه ضبط chevron_left دستگاه ضبط NVR هشت کانال 4K  ضبط با کیفیت 4K برای ۸ کانال دوربین", "فشرده‌سازی H.265+ برای ضبط طولانی‌تر با همان هارد", "مشاهده هم‌زمان روی موبایل و مانیتور", "پشتیبانی از تشخیص حرکت و هشدار موبایل"], "specs": [["تعداد کانال", "۸ کانال"], ["حداکثر کیفیت ضبط", "4K"], ["فشرده‌سازی تصویر", "H.265+"], ["خروجی تصویر", "HDMI / VGA"], ["ذخیره‌سازی", "هارد داخلی (قابل ارتقا)"], ["مشاهده از راه دور", "موبایل و کامپیوتر"], ["کاربرد", "پکیج‌های IP و دوربین‌های تحت شبکه"]]}];
+      const COMPARE_KEY = 'dideban_compare_v1';
+      const CART_KEY = 'dideban_cart_v1';
+      const ADMIN_KEY = 'dideban_admin_products_v1';
+      const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const faPrice = (n) => toFa(Number(n || 0).toLocaleString('en-US'));
+      const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const loadJson = (key, fallback) => {
+        try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v === null ? fallback : v; }
+        catch (err) { return fallback; }
+      };
+      const withOverrides = (p) => {
+        const ov = (loadJson(ADMIN_KEY, {}) || {})[p.slug];
+        if (!ov) return Object.assign({}, p);
+        return Object.assign({}, p, {
+          price: typeof ov.price === 'number' ? ov.price : p.price,
+          old: typeof ov.oldPrice === 'number' && ov.oldPrice > 0 ? ov.oldPrice : p.old,
+          stock: typeof ov.stock === 'number' ? ov.stock : p.stock
+        });
+      };
+      const updateCartBadge = () => {
+        const badge = document.getElementById('cart-count-badge');
+        if (!badge) return;
+        const items = loadJson(CART_KEY, []);
+        const total = (Array.isArray(items) ? items : []).reduce((s, i) => s + (i.qty || 0), 0);
+        const span = badge.querySelector('span');
+        if (span) span.textContent = toFa(total);
+        badge.style.display = total > 0 ? '' : 'none';
+      };
+      const render = () => {
+        const selected = loadJson(COMPARE_KEY, []);
+        let list = (Array.isArray(selected) ? selected : [])
+          .map((slug) => ALL.find((p) => p.slug === slug))
+          .filter(Boolean)
+          .map(withOverrides);
+        const note = document.getElementById('compare-note');
+        if (!list.length) {
+          list = ALL.map(withOverrides);
+          note.hidden = false;
+          note.textContent = 'هنوز محصولی برای مقایسه انتخاب نشده است؛ همه محصولات نمایش داده می‌شوند. از صفحه اصلی با دکمه «مقایسه» کالاهای دلخواهتان را انتخاب کنید.';
+        } else {
+          note.hidden = true;
+        }
+        const specKeys = [];
+        list.forEach((p) => (p.specs || []).forEach((row) => { if (!specKeys.includes(row[0])) specKeys.push(row[0]); }));
+        const cell = 'px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant border-b border-light-outline-variant align-top';
+        const headCell = 'px-gutter-md py-gutter-sm font-title text-title-md text-light-on-surface border-b border-light-outline-variant min-w-56 align-top';
+        let html = '<table class="w-full border-collapse"><thead><tr><th class="' + headCell + ' bg-light-surface-container-low">مشخصه</th>';
+        list.forEach((p) => {
+          html += '<th class="' + headCell + '"><a href="' + p.slug + '.html" class="hover:text-light-primary transition-colors">' + escapeHtml(p.name) + '</a></th>';
+        });
+        html += '</tr></thead><tbody>';
+        html += '<tr><td class="' + cell + ' font-label text-light-on-surface-variant bg-light-surface-container-low">تصویر</td>';
+        list.forEach((p) => { html += '<td class="' + cell + '"><a href="' + p.slug + '.html"><img src="' + p.img + '" alt="' + escapeHtml(p.name) + '" class="w-full max-w-56 aspect-[4/3] object-cover rounded-xl"></a></td>'; });
+        html += '</tr>';
+        const rows = [
+          ['قیمت فعلی', (p) => '<span class="font-title text-title-md text-light-primary tabular-nums">' + faPrice(p.price) + ' تومان</span>'],
+          ['قیمت قبل از تخفیف', (p) => p.old ? '<span class="line-through tabular-nums">' + faPrice(p.old) + ' تومان</span>' + (p.pct ? ' <span class="rounded-full bg-light-primary text-light-on-primary px-2 py-0.5 font-label text-label-sm">' + toFa(p.pct) + '٪ تخفیف</span>' : '') : '—'],
+          ['موجودی انبار', (p) => p.stock <= 5 ? '<span class="text-amber-700 font-label">تنها ' + toFa(p.stock) + ' عدد باقی مانده</span>' : '<span class="text-green-700 font-label">موجود — ' + toFa(p.stock) + ' عدد</span>'],
+          ['دسته', (p) => escapeHtml(p.cat)],
+          ['ویژگی‌های اصلی', (p) => (p.feats || []).map(escapeHtml).join(' • ')],
+        ];
+        specKeys.forEach((key) => rows.push([key, (p) => {
+          const row = (p.specs || []).find((r) => r[0] === key);
+          return row ? escapeHtml(row[1]) : '—';
+        }]));
+        rows.forEach(([label, fn]) => {
+          html += '<tr><td class="' + cell + ' font-label text-light-on-surface-variant bg-light-surface-container-low">' + escapeHtml(label) + '</td>';
+          list.forEach((p) => { html += '<td class="' + cell + '">' + fn(p) + '</td>'; });
+          html += '</tr>';
+        });
+        html += '<tr><td class="' + cell + ' bg-light-surface-container-low"></td>';
+        list.forEach((p) => {
+          html += '<td class="' + cell + '"><div class="flex flex-col gap-gutter-xs"><a href="' + p.slug + '.html" class="font-label text-label-lg text-light-primary hover:underline underline-offset-4">مشاهده صفحه محصول</a>'
+            + '<button type="button" class="compare-add self-start rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity" data-name="' + escapeHtml(p.name) + '" data-price="' + p.price + '">افزودن به سبد خرید</button>'
+            + '<button type="button" class="compare-remove self-start font-label text-label-lg text-light-error hover:opacity-80 transition-opacity" data-slug="' + p.slug + '">حذف از مقایسه</button></div></td>';
+        });
+        html += '</tr></tbody></table>';
+        document.getElementById('compare-wrap').innerHTML = html;
+      };
+      render();
+      updateCartBadge();
+      document.getElementById('compare-wrap').addEventListener('click', (ev) => {
+        const addBtn = ev.target.closest('.compare-add');
+        if (addBtn) {
+          const name = addBtn.getAttribute('data-name');
+          const price = parseInt(addBtn.getAttribute('data-price'), 10) || 0;
+          const items = loadJson(CART_KEY, []);
+          const arr = Array.isArray(items) ? items : [];
+          const existing = arr.find((i) => i.name === name);
+          if (existing) existing.qty = (existing.qty || 0) + 1;
+          else arr.push({ name, price, qty: 1 });
+          try { localStorage.setItem(CART_KEY, JSON.stringify(arr)); } catch (err) {}
+          updateCartBadge();
+          const oldText = addBtn.textContent;
+          addBtn.textContent = 'اضافه شد ✓';
+          setTimeout(() => { addBtn.textContent = oldText; }, 1800);
+          return;
+        }
+        const remBtn = ev.target.closest('.compare-remove');
+        if (remBtn) {
+          const slug = remBtn.getAttribute('data-slug');
+          const selected = loadJson(COMPARE_KEY, []).filter((s) => s !== slug);
+          try { localStorage.setItem(COMPARE_KEY, JSON.stringify(selected)); } catch (err) {}
+          render();
+        }
+      });
+      document.getElementById('compare-clear-btn').addEventListener('click', () => {
+        try { localStorage.removeItem(COMPARE_KEY); } catch (err) {}
+        render();
+      });
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === COMPARE_KEY || ev.key === ADMIN_KEY) render();
+        if (ev.key === CART_KEY) updateCartBadge();
+      });
+    })();
+  </script>
+
+<!-- Online support chat widget -->
+  <button type="button" id="chat-open-btn" aria-label="چت با پشتیبان آنلاین" class="fixed bottom-6 right-6 z-[70] inline-flex items-center gap-gutter-sm rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-3 shadow-lg font-label text-label-lg hover:opacity-90 transition-opacity">
+    <span class="relative flex h-2.5 w-2.5 shrink-0">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-300 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
+    </span>
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+    چت با پشتیبان
+  </button>
+
+  <div id="chat-panel" hidden role="dialog" aria-label="چت با پشتیبان آنلاین" class="fixed bottom-24 right-6 z-[70] w-[min(92vw,360px)] max-w-[360px] bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+    <div class="flex items-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm">
+      <span class="w-10 h-10 rounded-full bg-light-on-primary/20 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+      </span>
+      <div class="flex flex-col flex-1">
+        <strong class="font-title text-title-md leading-none">پشتیبانی آنلاین</strong>
+        <span class="font-body text-body-md opacity-90">کارشناسان دیده‌بان آنلاین هستند</span>
+      </div>
+      <button type="button" id="chat-close-btn" aria-label="بستن چت" class="w-9 h-9 rounded-full inline-flex items-center justify-center hover:bg-light-on-primary/20 transition-colors">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div id="chat-start-view" class="flex flex-col gap-gutter-md p-gutter-md">
+      <p class="font-body text-body-md text-light-on-surface-variant">برای شروع گفتگو با پشتیبان، نام و شماره تلفن خود را وارد کنید تا مستقیم وصل شوید.</p>
+      <div>
+        <label for="chat-name" class="font-label text-label-lg text-light-on-surface">اسم شما</label>
+        <input id="chat-name" type="text" autocomplete="name" placeholder="مثلاً علی رضایی" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+      </div>
+      <div>
+        <label for="chat-phone" class="font-label text-label-lg text-light-on-surface">شماره تلفن</label>
+        <input id="chat-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+      </div>
+      <p id="chat-error" role="alert" hidden class="font-body text-body-md text-light-error"></p>
+      <button type="button" id="chat-connect-btn" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity w-full">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        اتصال به پشتیبان
+      </button>
+      <p class="font-body text-body-md text-light-on-surface-variant text-center">پاسخ پشتیبانی معمولاً در چند دقیقه ارسال می‌شود.</p>
+    </div>
+
+    <div id="chat-view" hidden class="flex-col">
+      <div id="chat-messages" class="h-72 overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm bg-light-surface-container-low" aria-live="polite"></div>
+      <div class="flex flex-wrap gap-gutter-xs px-gutter-md py-gutter-sm border-t border-light-outline-variant">
+        <button type="button" class="chat-quick rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors" data-q="قیمت پکیج‌ها چقدر است؟">قیمت پکیج‌ها</button>
+        <button type="button" class="chat-quick rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors" data-q="راهنمای نصب چطور است؟">راهنمای نصب</button>
+        <button type="button" class="chat-quick rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors" data-q="ارسال و گارانتی چطور است؟">ارسال و گارانتی</button>
+      </div>
+      <form id="chat-form" class="flex items-center gap-gutter-xs border-t border-light-outline-variant p-gutter-sm">
+        <input id="chat-input" type="text" placeholder="پیام خود را بنویسید…" autocomplete="off" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+        <button type="submit" aria-label="ارسال پیام" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:opacity-90 transition-opacity shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const USER_KEY = 'dideban_chat_user_v1';
+      const MSGS_KEY = 'dideban_chat_messages_v1';
+      const openBtn = document.getElementById('chat-open-btn');
+      const panel = document.getElementById('chat-panel');
+      const closeBtn = document.getElementById('chat-close-btn');
+      const startView = document.getElementById('chat-start-view');
+      const chatView = document.getElementById('chat-view');
+      const messagesEl = document.getElementById('chat-messages');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatError = document.getElementById('chat-error');
+      if (!openBtn || !panel) return;
+
+      const normalizeDigits = (s) => String(s || '')
+        .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      const loadUser = () => {
+        try { return JSON.parse(sessionStorage.getItem(USER_KEY) || 'null'); }
+        catch (err) { return null; }
+      };
+      const loadMsgs = () => {
+        try { const v = JSON.parse(localStorage.getItem(MSGS_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (err) { return []; }
+      };
+      const saveMsgs = (msgs) => {
+        try { localStorage.setItem(MSGS_KEY, JSON.stringify(msgs)); } catch (err) {}
+      };
+      let currentUser = loadUser();
+
+      const scrollMsgs = () => { messagesEl.scrollTop = messagesEl.scrollHeight; };
+      const appendMsg = (role, text, save) => {
+        const bubble = document.createElement('div');
+        bubble.className = role === 'user'
+          ? 'self-end max-w-[82%] rounded-2xl rounded-bl-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-body text-body-md shadow-sm'
+          : 'self-start max-w-[82%] rounded-2xl rounded-br-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-body text-body-md shadow-sm';
+        bubble.textContent = text;
+        messagesEl.appendChild(bubble);
+        scrollMsgs();
+        if (save) {
+          const msgs = loadMsgs();
+          msgs.push({ role, text });
+          saveMsgs(msgs);
+        }
+        return bubble;
+      };
+
+      const supportReply = (text) => {
+        const t = String(text || '');
+        if (/قیمت|پکیج|هزینه|چند تومان|چقدر/.test(t)) return 'قیمت پکیج‌های آماده از ۷,۴۵۰,۰۰۰ تومان شروع می‌شود و روی هر پکیج در صفحه اصلی نوشته شده است. دو کالا هم تخفیف ۱۰٪ دارند: دوربین بولت ۵ مگاپیکسل و دستگاه NVR هشت کانال 4K. اگر مدل خاصی مدنظرتان است بفرمایید تا دقیق راهنمایی کنم.';
+        if (/نصب|راه‌اندازی|راه اندازی/.test(t)) return 'نصب پکیج‌ها ساده طراحی شده؛ سیم‌ها آماده و فیش‌ها مشخص هستند و راهنمای نصب قدم‌به‌قدم داخل سایت هم هست. اگر وسط نصب سوالی پیش آمد همین‌جا بپرسید، یا با شماره ۰۲۱-۹۱۰۰۴۵۸۰ تماس بگیرید.';
+        if (/ارسال|گارانتی|ضمانت/.test(t)) return 'ارسال به سراسر ایران رایگان است و همه کالاها ۲۴ ماه گارانتی تعویض دیده‌بان دارند. سفارش شما پس از ثبت در سبد خرید و تأیید پرداخت، آماده ارسال می‌شود.';
+        if (/پرداخت|خرید|ثبت سفارش|سبد/.test(t)) return 'کافی است از صفحه اصلی کالا را به سبد خرید اضافه کنید، در صفحه سبد خرید نام، نام خانوادگی و آدرس را وارد کنید و «تأیید و ادامه برای پرداخت» را بزنید. اگر در هر مرحله گیر کردید همین‌جا راهنمایی‌تان می‌کنم.';
+        if (/بولت|دام|وای.?فای|چرخشی|nvr|ضبط/i.test(t)) return 'حتماً. دوربین بولت ۵ مگاپیکسل برای فضای باز (IP67 و دید در شب ۳۰ متر) و دوربین دام برای داخل ساختمان مناسب است و NVR هشت کانال 4K قلب پکیج‌های تحت شبکه است. صفحه هر کالا را باز کنید؛ مشخصات، موجودی انبار و نظرات کاربران آنجا هست.';
+        if (/تلفن|تماس|شماره/.test(t)) return 'می‌توانید با پشتیبانی فروش با شماره ۰۲۱-۹۱۰۰۴۵۸۰ تماس بگیرید. اینجا در چت هم در خدمتم!';
+        return 'ممنون از پیام‌تان. سوالتان را دریافت کردم و کارشناس پشتیبانی به‌زودی پاسخ دقیق می‌دهد. اگر سوال‌تان درباره قیمت، نصب، ارسال یا مدل خاصی از دوربین‌هاست بنویسید تا سریع‌تر راهنمایی کنم.';
+      };
+
+      const sendUserText = (text) => {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        appendMsg('user', clean, true);
+        const typing = appendMsg('support', 'پشتیبان در حال تایپ است…', false);
+        typing.classList.add('animate-pulse');
+        setTimeout(() => {
+          typing.remove();
+          appendMsg('support', supportReply(clean), true);
+        }, 1200);
+      };
+
+      const showChatView = (withWelcome) => {
+        startView.hidden = true;
+        chatView.hidden = false;
+        chatView.classList.add('flex');
+        if (withWelcome && currentUser) {
+          appendMsg('support', 'سلام ' + currentUser.name + ' عزیز، به پشتیبانی آنلاین دیده‌بان خوش آمدید. چطور می‌توانم کمکتان کنم؟', true);
+        }
+        if (chatInput) chatInput.focus();
+      };
+
+      /* Restore previous conversation if user already connected this session */
+      if (currentUser) {
+        const saved = loadMsgs();
+        saved.forEach((m) => appendMsg(m.role, m.text, false));
+      }
+
+      openBtn.addEventListener('click', () => {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) {
+          if (currentUser) {
+            const hasMsgs = loadMsgs().length > 0;
+            showChatView(false);
+            if (!hasMsgs && currentUser) appendMsg('support', 'سلام ' + currentUser.name + ' عزیز، به پشتیبانی آنلاین دیده‌بان خوش آمدید. چطور می‌توانم کمکتان کنم؟', true);
+          } else {
+            const nameInput = document.getElementById('chat-name');
+            if (nameInput) nameInput.focus();
+          }
+        }
+      });
+      closeBtn.addEventListener('click', () => { panel.hidden = true; });
+
+      const showChatError = (msg) => {
+        chatError.textContent = msg;
+        chatError.hidden = !msg;
+      };
+
+      document.getElementById('chat-connect-btn').addEventListener('click', () => {
+        const name = document.getElementById('chat-name').value.trim();
+        let phone = normalizeDigits(document.getElementById('chat-phone').value).replace(/[\s-]/g, '');
+        if (phone.indexOf('+98') === 0) phone = '0' + phone.slice(3);
+        else if (phone.indexOf('0098') === 0) phone = '0' + phone.slice(4);
+        if (name.length < 2) { showChatError('لطفاً اسم خود را وارد کنید.'); return; }
+        if (!/^09\d{9}$/.test(phone)) { showChatError('لطفاً یک شماره موبایل معتبر ۱۱ رقمی وارد کنید (مثل ۰۹۱۲۳۴۵۶۷۸۹).'); return; }
+        showChatError('');
+        currentUser = { name, phone };
+        try { sessionStorage.setItem(USER_KEY, JSON.stringify(currentUser)); } catch (err) {}
+        const isFirst = loadMsgs().length === 0;
+        showChatView(isFirst);
+      });
+
+      chatForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const text = chatInput.value;
+        chatInput.value = '';
+        sendUserText(text);
+      });
+      document.querySelectorAll('.chat-quick').forEach((chip) => {
+        chip.addEventListener('click', () => sendUserText(chip.getAttribute('data-q')));
+      });
+    })();
+  </script>
+</body></html>
