@@ -188,6 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Navigation Links -->
         <nav aria-label="منوی اصلی" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="products.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">همه محصولات</span></a>
           <a href="index.html#packages" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
             <span data-design-text-token="label-lg">پکیج‌های آماده</span>
           </a>
@@ -392,6 +393,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="md:col-span-3 flex flex-col gap-gutter-sm">
           <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">دسترسی سریع</span>
           <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+            <li><a href="products.html" class="font-body text-body-md hover:text-light-primary">همه محصولات</a></li>
             <li><a href="index.html#packages" class="font-body text-body-md hover:text-light-primary">پکیج‌های آماده</a></li>
             <li><a href="index.html#cameras" class="font-body text-body-md hover:text-light-primary">دوربین بولت و دام</a></li>
             <li><a href="index.html#setup-guide" class="font-body text-body-md hover:text-light-primary">راهنمای نصب و گارانتی</a></li>
@@ -413,6 +415,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
         <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">© ۱۴۰۵ فروشگاه دیده‌بان — تمامی حقوق محفوظ است.</span>
         <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ارسال به سراسر ایران</span>
+      </div>
+    <div id="footer-trust-badges" class="border-t border-light-outline-variant mt-gutter-xl pt-gutter-lg">
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="trust.html" class="flex items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl px-gutter-lg py-gutter-md hover:border-light-primary transition-colors" aria-label="نماد اعتماد الکترونیکی دیده‌بان">
+            <span class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </span>
+            <span class="flex flex-col">
+              <strong class="font-title text-title-md text-light-on-surface">نماد اعتماد الکترونیکی</strong>
+              <span class="font-label text-label-sm text-light-on-surface-variant">eNAMAD</span>
+            </span>
+          </a>
+          <a href="trust.html" class="flex items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl px-gutter-lg py-gutter-md hover:border-light-primary transition-colors" aria-label="درگاه پرداخت زرین‌پال دیده‌بان">
+            <span class="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">payments</span>
+            </span>
+            <span class="flex flex-col">
+              <strong class="font-title text-title-md text-light-on-surface">درگاه پرداخت زرین‌پال</strong>
+              <span class="font-label text-label-sm text-light-on-surface-variant">پرداخت امن آنلاین بانکی</span>
+            </span>
+          </a>
+        </div>
+        <p class="text-center font-body text-body-md text-light-on-surface-variant mt-gutter-sm">نشان‌های بالا پس از صدور کد رسمی نماد اعتماد و اتصال درگاه پرداخت بانکی، با کد فعال رسمی نمایش داده می‌شوند؛ جزئیات در صفحه «اعتماد و ضمانت‌ها».</p>
       </div>
     </footer>
 
