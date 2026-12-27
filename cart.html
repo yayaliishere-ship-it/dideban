@@ -129,6 +129,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
   </style>
+
+  <meta name="description" content="سبد خرید فروشگاه دیده‌بان؛ اقلام انتخابی، کد تخفیف، وارد کردن نام و آدرس و تأیید پرداخت سفارش دوربین مداربسته.">
+  <link rel="canonical" href="https://yayaliishere-ship-it.github.io/dideban/cart.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="سبد خرید | فروشگاه دوربین مداربسته دیده‌بان">
+  <meta property="og:description" content="سبد خرید فروشگاه دیده‌بان؛ اقلام انتخابی، کد تخفیف، وارد کردن نام و آدرس و تأیید پرداخت سفارش دوربین مداربسته.">
+  <meta property="og:url" content="https://yayaliishere-ship-it.github.io/dideban/cart.html">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
 <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b-2 border-light-primary">
@@ -287,6 +296,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="cart-total" class="font-title text-title-lg text-light-primary tabular-nums">۰ تومان</span>
           </div>
 
+          <div id="cart-discount-row" hidden class="flex items-center justify-between font-body text-body-md text-light-secondary">
+            <span id="cart-discount-label">تخفیف</span>
+            <span id="cart-discount-amount" class="tabular-nums">۰ تومان</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-t border-light-outline-variant pt-gutter-md">
+            <label for="discount-code" class="font-label text-label-lg text-light-on-surface">کد تخفیف دارید؟</label>
+            <div class="flex items-center gap-gutter-xs">
+              <input id="discount-code" type="text" placeholder="مثلاً DIDEBAN10" dir="ltr" class="flex-1 min-w-0 rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-mono text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+              <button type="button" id="discount-apply-btn" class="rounded-full border border-light-primary text-light-primary px-gutter-md py-2 font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors shrink-0">اعمال</button>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">کدهای فعال: <span class="font-mono" dir="ltr">DIDEBAN10</span> (۱۰٪) و <span class="font-mono" dir="ltr">YALDA15</span> (۱۵٪)</p>
+            <p id="discount-message" role="status" hidden class="font-body text-body-md"></p>
+          </div>
+
           <form id="checkout-form" class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
             <div>
               <label for="first-name" class="font-label text-label-lg text-light-on-surface">نام</label>
@@ -389,6 +412,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <li><a href="index.html#setup-guide" class="font-body text-body-md hover:text-light-primary">راهنمای نصب و گارانتی</a></li>
             <li><a href="about.html" class="font-body text-body-md hover:text-light-primary">درباره ما</a></li>
             <li><a href="cart.html" class="font-body text-body-md hover:text-light-primary">سبد خرید</a></li>
+            <li><a href="trust.html" class="font-body text-body-md hover:text-light-primary">اعتماد و ضمانت‌ها</a></li>
+            <li><a href="blog.html" class="font-body text-body-md hover:text-light-primary">مقالات آموزشی</a></li>
+            <li><a href="trust.html#contact" class="font-body text-body-md hover:text-light-primary">تماس با ما</a></li>
           </ul>
         </div>
 
@@ -422,12 +448,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch (err) {}
       };
 
+      const DISCOUNT_KEY = 'dideban_discount_v1';
+      const DISCOUNT_CODES = { DIDEBAN10: 10, YALDA15: 15 };
+      const loadDiscount = () => {
+        try { return JSON.parse(localStorage.getItem(DISCOUNT_KEY) || 'null'); }
+        catch (err) { return null; }
+      };
+      const discountAmountFor = (subtotal) => {
+        const d = loadDiscount();
+        if (!d || !DISCOUNT_CODES[d.code]) return 0;
+        return Math.round(subtotal * DISCOUNT_CODES[d.code] / 100);
+      };
+
       const itemsEl = document.getElementById('cart-items');
       const emptyEl = document.getElementById('cart-empty');
       const contentEl = document.getElementById('cart-content');
       const countEl = document.getElementById('cart-items-count');
       const subtotalEl = document.getElementById('cart-subtotal');
       const totalEl = document.getElementById('cart-total');
+      const discountRowEl = document.getElementById('cart-discount-row');
+      const discountAmountEl = document.getElementById('cart-discount-amount');
+      const discountLabelEl = document.getElementById('cart-discount-label');
       const form = document.getElementById('checkout-form');
       const formError = document.getElementById('form-error');
       const confirmEl = document.getElementById('payment-confirmation');
@@ -453,6 +494,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           countEl.textContent = '';
           subtotalEl.textContent = '۰ تومان';
           totalEl.textContent = '۰ تومان';
+          if (discountRowEl) discountRowEl.hidden = true;
           return;
         }
         emptyEl.hidden = true;
@@ -478,11 +520,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           itemsEl.appendChild(row);
         });
         const totalQty = items.reduce((sum, i) => sum + (i.qty || 0), 0);
+        const discountAmt = discountAmountFor(subtotal);
+        const applied = loadDiscount();
+        if (discountRowEl) {
+          discountRowEl.hidden = discountAmt <= 0;
+          if (discountAmt > 0) {
+            discountLabelEl.textContent = 'تخفیف (' + toFa(applied.code) + ' ـ ' + toFa(applied.pct) + '٪)';
+            discountAmountEl.textContent = '− ' + toFaPrice(discountAmt) + ' تومان';
+          }
+        }
         countEl.textContent = toFa(totalQty) + ' قلم';
         subtotalEl.textContent = toFaPrice(subtotal) + ' تومان';
-        totalEl.textContent = toFaPrice(subtotal) + ' تومان';
+        totalEl.textContent = toFaPrice(subtotal - discountAmt) + ' تومان';
         return subtotal;
       };
+
+      const discountMsgEl = document.getElementById('discount-message');
+      const showDiscountMsg = (msg, isError) => {
+        discountMsgEl.textContent = msg;
+        discountMsgEl.hidden = !msg;
+        discountMsgEl.className = 'font-body text-body-md ' + (isError ? 'text-light-error' : 'text-light-secondary');
+      };
+      document.getElementById('discount-apply-btn').addEventListener('click', () => {
+        const input = document.getElementById('discount-code');
+        const code = input.value.trim().toUpperCase();
+        if (!code) { showDiscountMsg('کد تخفیف را وارد کنید.', true); return; }
+        if (!DISCOUNT_CODES[code]) {
+          try { localStorage.removeItem(DISCOUNT_KEY); } catch (err) {}
+          showDiscountMsg('این کد تخفیف معتبر نیست.', true);
+          renderCart();
+          return;
+        }
+        try { localStorage.setItem(DISCOUNT_KEY, JSON.stringify({ code, pct: DISCOUNT_CODES[code] })); } catch (err) {}
+        showDiscountMsg('کد تخفیف ' + code + ' با موفقیت اعمال شد (' + toFa(DISCOUNT_CODES[code]) + '٪ تخفیف).', false);
+        renderCart();
+      });
 
       itemsEl.addEventListener('click', (ev) => {
         const btn = ev.target.closest('[data-action]');
@@ -521,7 +593,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const subtotal = items.reduce((sum, i) => sum + (i.price || 0) * (i.qty || 0), 0);
         document.getElementById('confirm-name').textContent = first + ' ' + last;
         document.getElementById('confirm-address').textContent = address;
-        document.getElementById('confirm-total').textContent = toFaPrice(subtotal) + ' تومان';
+        document.getElementById('confirm-total').textContent = toFaPrice(subtotal - discountAmountFor(subtotal)) + ' تومان';
         const list = document.getElementById('confirm-items');
         list.innerHTML = '';
         items.forEach((item) => {
@@ -546,6 +618,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('pay-now-btn').addEventListener('click', () => {
         const code = 'DB-' + Math.floor(100000 + Math.random() * 900000);
         document.getElementById('order-code').textContent = code;
+        try {
+          const itemsNow = loadCart();
+          const subNow = itemsNow.reduce((s, i) => s + (i.price || 0) * (i.qty || 0), 0);
+          const orders = JSON.parse(localStorage.getItem('dideban_orders_v1') || '[]');
+          orders.push({
+            code,
+            date: new Date().toLocaleString('fa-IR'),
+            buyer: document.getElementById('confirm-name').textContent,
+            address: document.getElementById('confirm-address').textContent,
+            items: itemsNow,
+            subtotal: subNow,
+            discount: discountAmountFor(subNow),
+            total: subNow - discountAmountFor(subNow)
+          });
+          localStorage.setItem('dideban_orders_v1', JSON.stringify(orders));
+        } catch (err) {}
+        try { localStorage.removeItem(DISCOUNT_KEY); } catch (err) {}
         saveCart([]);
         updateCartBadge();
         confirmEl.hidden = true;
@@ -556,8 +645,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       renderCart();
+      const restoreDiscountMsg = () => {
+        const applied = loadDiscount();
+        if (applied && applied.code) {
+          document.getElementById('discount-code').value = applied.code;
+          showDiscountMsg('کد تخفیف ' + applied.code + ' اعمال شده است (' + toFa(applied.pct) + '٪ تخفیف).', false);
+        }
+      };
+      restoreDiscountMsg();
       window.addEventListener('storage', (ev) => {
-        if (ev.key === CART_KEY) renderCart();
+        if (ev.key === CART_KEY || ev.key === DISCOUNT_KEY) renderCart();
       });
     })();
   </script>

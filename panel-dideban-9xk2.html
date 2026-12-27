@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت دیده‌بان</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0F766E',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#991B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEE2E2',
+        'light-on-primary-container': '#7F1D1D',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAFAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F5',
+        'light-surface-container': '#E4E4E7',
+        'light-surface-container-high': '#D4D4D8',
+        'light-on-surface': '#18181B',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FCA5A5',
+        'dark-on-primary': '#450A0A',
+        'dark-primary-container': '#7F1D1D',
+        'dark-on-primary-container': '#FECACA',
+        'dark-secondary': '#5EEAD4',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-background': '#121215',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#121215',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#27272A',
+        'dark-surface-container-high': '#3F3F46',
+        'dark-on-surface': '#F4F4F5',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Lalezar"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '64px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- Admin login gate -->
+  <main id="admin-gate" class="flex-1 flex items-center justify-center px-gutter-lg py-section">
+    <div class="w-full max-w-md flex flex-col items-center gap-gutter-md text-center bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-xl shadow-lg">
+      <span class="w-16 h-16 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">lock</span>
+      </span>
+      <h1 class="font-headline text-headline-md text-light-on-surface">پنل مدیریت دیده‌بان</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant">این صفحه فقط برای مدیر فروشگاه است. برای ورود رمز پنل را وارد کنید.</p>
+      <div class="w-full text-start">
+        <label for="admin-password" class="font-label text-label-lg text-light-on-surface">رمز ورود</label>
+        <input id="admin-password" type="password" autocomplete="current-password" placeholder="رمز پنل مدیریت" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+      </div>
+      <p id="admin-login-error" role="alert" hidden class="font-body text-body-md text-light-error"></p>
+      <button type="button" id="admin-login-btn" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+        ورود به پنل
+      </button>
+      <p class="font-body text-body-md text-light-on-surface-variant">آدرس این پنل را با کسی به اشتراک نگذارید.</p>
+    </div>
+  </main>
+
+  <!-- Admin panel -->
+  <div id="admin-panel" hidden class="flex-1 flex flex-col">
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b-2 border-light-primary">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-lg text-light-on-surface leading-none">پنل مدیریت دیده‌بان</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">مدیریت فروشگاه</span>
+          </div>
+        </div>
+        <button type="button" id="admin-logout-btn" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span> خروج
+        </button>
+      </div>
+      <nav class="max-w-7xl mx-auto px-gutter-lg pb-gutter-sm flex flex-wrap gap-gutter-xs" aria-label="بخش‌های پنل">
+        <button type="button" class="admin-tab rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg" data-tab="dashboard">داشبورد</button>
+        <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="products">محصولات و قیمت‌ها</button>
+        <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="orders">سفارش‌ها</button>
+        <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="reviews">نظرات کاربران</button>
+        <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="chats">گفتگوهای چت</button>
+      </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <section id="tab-dashboard" class="admin-section flex flex-col gap-gutter-lg">
+        <h2 class="font-headline text-headline-md text-light-on-surface">داشبورد فروشگاه</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">تعداد محصولات</span><strong id="stat-products" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">محصولات فعال</span><strong id="stat-active" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">رو به اتمام (۵ عدد یا کمتر)</span><strong id="stat-lowstock" class="font-headline text-headline-md text-amber-600 tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">سفارش‌های ثبت‌شده در این دستگاه</span><strong id="stat-orders" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">نظرات کاربران در این دستگاه</span><strong id="stat-reviews" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">اقلام سبد خرید فعلی</span><strong id="stat-cart" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+        </div>
+        <div class="bg-light-secondary-container text-light-on-secondary-container rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md">
+          <p><strong>توجه:</strong> این پنل نسخه استاتیک سایت است و داده‌ها (قیمت/موجودی، سفارش‌ها، نظرات و گفتگوها) در حافظه مرورگر همین دستگاه ذخیره می‌شوند. برای مدیریت واقعی از راه دور و بین همه کاربران، باید به دیتابیس و احراز هویت سمت سرور وصل شود.</p>
+          <p>آدرس این پنل را فقط خودتان داشته باشید و در هیچ‌کجای سایت لینک نشده است.</p>
+        </div>
+        <div>
+          <button type="button" id="admin-export-btn" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span> دانلود خروجی داده‌ها (JSON)
+          </button>
+        </div>
+      </section>
+
+      <section id="tab-products" class="admin-section flex-col gap-gutter-md" hidden>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">محصولات، قیمت و موجودی</h2>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" id="admin-save-all-btn" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity">ذخیره همه</button>
+            <button type="button" id="admin-reset-products-btn" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors">بازنشانی به پیش‌فرض</button>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant">قیمت قبل از تخفیف را «۰» بگذارید تا خط‌خورده نمایش داده نشود. غیرفعال کردن محصول، آن را از صفحه اصلی و صفحه محصول مخفی/غیرقابل خرید می‌کند (در همین دستگاه).</p>
+        <p id="admin-products-msg" role="status" hidden class="font-body text-body-md text-light-secondary"></p>
+        <div class="overflow-x-auto rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest">
+          <table class="w-full border-collapse min-w-[760px]">
+            <thead>
+              <tr class="bg-light-surface-container-low">
+                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">کالا</th>
+                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">قیمت فعلی (تومان)</th>
+                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">قیمت قبل تخفیف</th>
+                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">موجودی انبار</th>
+                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">فعال</th>
+                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">ذخیره</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-orders" class="admin-section flex-col gap-gutter-md" hidden>
+        <h2 class="font-headline text-headline-md text-light-on-surface">سفارش‌های ثبت‌شده در این دستگاه</h2>
+        <div id="admin-orders-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <section id="tab-reviews" class="admin-section flex-col gap-gutter-md" hidden>
+        <h2 class="font-headline text-headline-md text-light-on-surface">نظرات کاربران</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">نظراتی که کاربران در این دستگاه ثبت کرده‌اند. نظرهای نمونه پیش‌فرض داخل صفحات محصولات، در این فهرست نمی‌آیند.</p>
+        <div id="admin-reviews-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <section id="tab-chats" class="admin-section flex-col gap-gutter-md" hidden>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">گفتگوهای پشتیبانی در این دستگاه</h2>
+          <button type="button" id="admin-clear-chat-btn" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg text-light-error hover:border-light-error transition-colors">پاک کردن تاریخچه گفتگو</button>
+        </div>
+        <p id="admin-chat-user-info" class="font-body text-body-md text-light-on-surface-variant"></p>
+        <div id="admin-chat-messages" class="flex flex-col gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md"></div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <script>
+    (function () {
+      const PASSWORD_HASH = '66f65e47a2338dda73a38dfec55a68ea40839611728f50c34c277d4a66756750';
+      const PRODUCTS = [{"slug": "package-2cam-apartment", "name": "پکیج ۲ دوربین آپارتمان و پارکینگ", "cat": "پکیج آماده", "price": 7450000, "old": 8460000, "stock": 14}, {"slug": "package-4cam-shop", "name": "پکیج ۴ دوربین مغازه و صندوق", "cat": "پکیج آماده", "price": 12800000, "old": 15050000, "stock": 8}, {"slug": "package-4cam-office-4k", "name": "پکیج ۴ دوربین تحت شبکه 4K دفتر کار", "cat": "پکیج آماده", "price": 18900000, "old": 22200000, "stock": 5}, {"slug": "bullet-camera-5mp", "name": "دوربین بولت ۵ مگاپیکسل فضای باز", "cat": "دوربین مداربسته", "price": 2380000, "old": 2640000, "stock": 32}, {"slug": "dome-camera-night", "name": "دوربین دام سقفی دید در شب رنگی", "cat": "دوربین مداربسته", "price": 1950000, "old": 0, "stock": 27}, {"slug": "wifi-360-camera", "name": "دوربین وای‌فای چرخشی ۳۶۰ درجه", "cat": "دوربین مداربسته", "price": 2690000, "old": 0, "stock": 3}, {"slug": "nvr-8ch-4k", "name": "دستگاه ضبط NVR هشت کانال 4K", "cat": "دستگاه ضبط", "price": 4150000, "old": 4610000, "stock": 19}];
+      const OV_KEY = 'dideban_admin_products_v1';
+      const ORDERS_KEY = 'dideban_orders_v1';
+      const CART_KEY = 'dideban_cart_v1';
+      const CHAT_MSGS_KEY = 'dideban_chat_messages_v1';
+      const CHAT_USER_KEY = 'dideban_chat_user_v1';
+      const UNLOCK_KEY = 'dideban_admin_unlocked';
+      const REV_PREFIX = 'dideban_reviews_';
+      const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const faPrice = (n) => toFa(Number(n || 0).toLocaleString('en-US'));
+      const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const loadJson = (key, fallback) => {
+        try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v === null ? fallback : v; }
+        catch (err) { return fallback; }
+      };
+      const saveJson = (key, val) => {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (err) {}
+      };
+
+      const gate = document.getElementById('admin-gate');
+      const panel = document.getElementById('admin-panel');
+      const mergedProducts = () => {
+        const ovAll = loadJson(OV_KEY, {}) || {};
+        return PRODUCTS.map((p) => {
+          const ov = ovAll[p.slug] || {};
+          return Object.assign({}, p, {
+            price: typeof ov.price === 'number' ? ov.price : p.price,
+            old: typeof ov.oldPrice === 'number' ? ov.oldPrice : p.old,
+            stock: typeof ov.stock === 'number' ? ov.stock : p.stock,
+            active: ov.active !== false
+          });
+        });
+      };
+      const allUserReviews = () => {
+        const out = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.indexOf(REV_PREFIX) === 0) {
+            const slug = key.slice(REV_PREFIX.length);
+            const prod = PRODUCTS.find((p) => p.slug === slug);
+            const revs = loadJson(key, []);
+            (Array.isArray(revs) ? revs : []).forEach((r, idx) => out.push({
+              key, idx, slug, productName: prod ? prod.name : slug,
+              name: r.name, rating: r.rating, text: r.text, date: r.date || ''
+            }));
+          }
+        }
+        return out;
+      };
+
+      const renderStats = () => {
+        const list = mergedProducts();
+        const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = toFa(val); };
+        set('stat-products', list.length);
+        set('stat-active', list.filter((p) => p.active).length);
+        set('stat-lowstock', list.filter((p) => p.active && p.stock <= 5).length);
+        set('stat-orders', (loadJson(ORDERS_KEY, []) || []).length);
+        set('stat-reviews', allUserReviews().length);
+        const cart = loadJson(CART_KEY, []);
+        set('stat-cart', (Array.isArray(cart) ? cart : []).reduce((s, i) => s + (i.qty || 0), 0));
+      };
+
+      const renderProducts = () => {
+        const tbody = document.getElementById('admin-products-body');
+        tbody.innerHTML = '';
+        mergedProducts().forEach((p) => {
+          const tr = document.createElement('tr');
+          tr.className = 'border-t border-light-outline-variant';
+          tr.innerHTML =
+            '<td class="px-gutter-md py-gutter-sm"><div class="flex flex-col"><a href="' + p.slug + '.html" class="font-title text-title-md text-light-on-surface hover:text-light-primary transition-colors">' + escapeHtml(p.name) + '</a><span class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(p.cat) + '</span></div></td>'
+            + '<td class="px-gutter-md py-gutter-sm"><input type="number" min="0" step="10000" class="admin-price w-36 rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-body text-body-md tabular-nums" data-slug="' + p.slug + '" value="' + p.price + '"></td>'
+            + '<td class="px-gutter-md py-gutter-sm"><input type="number" min="0" step="10000" class="admin-old w-36 rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-body text-body-md tabular-nums" data-slug="' + p.slug + '" value="' + (p.old || 0) + '"></td>'
+            + '<td class="px-gutter-md py-gutter-sm"><input type="number" min="0" step="1" class="admin-stock w-24 rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-body text-body-md tabular-nums" data-slug="' + p.slug + '" value="' + p.stock + '"></td>'
+            + '<td class="px-gutter-md py-gutter-sm"><input type="checkbox" class="admin-active w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary" data-slug="' + p.slug + '"' + (p.active ? ' checked' : '') + '></td>'
+            + '<td class="px-gutter-md py-gutter-sm"><button type="button" class="admin-save-one rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity" data-slug="' + p.slug + '">ذخیره</button></td>';
+          tbody.appendChild(tr);
+        });
+      };
+
+      const showProductsMsg = (msg) => {
+        const el = document.getElementById('admin-products-msg');
+        el.textContent = msg;
+        el.hidden = !msg;
+      };
+      const readRow = (slug) => {
+        const priceEl = document.querySelector('.admin-price[data-slug="' + slug + '"]');
+        const oldEl = document.querySelector('.admin-old[data-slug="' + slug + '"]');
+        const stockEl = document.querySelector('.admin-stock[data-slug="' + slug + '"]');
+        const activeEl = document.querySelector('.admin-active[data-slug="' + slug + '"]');
+        return {
+          price: Math.max(0, parseInt(priceEl ? priceEl.value : '0', 10) || 0),
+          oldPrice: Math.max(0, parseInt(oldEl ? oldEl.value : '0', 10) || 0),
+          stock: Math.max(0, parseInt(stockEl ? stockEl.value : '0', 10) || 0),
+          active: activeEl ? activeEl.checked : true
+        };
+      };
+      const saveProduct = (slug) => {
+        const ovAll = loadJson(OV_KEY, {}) || {};
+        ovAll[slug] = readRow(slug);
+        saveJson(OV_KEY, ovAll);
+        renderStats();
+        showProductsMsg('تغییرات «' + ((PRODUCTS.find((p) => p.slug === slug) || {}).name || slug) + '» ذخیره شد. در همین مرورگر روی صفحات فروشگاه اعمال می‌شود.');
+      };
+
+      const renderOrders = () => {
+        const wrap = document.getElementById('admin-orders-list');
+        const orders = loadJson(ORDERS_KEY, []);
+        const list = Array.isArray(orders) ? [...orders].reverse() : [];
+        if (!list.length) {
+          wrap.innerHTML = '<p class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg font-body text-body-md text-light-on-surface-variant">هنوز سفارشی در این دستگاه ثبت نشده است. سفارش‌های ثبت‌شده از صفحه سبد خرید این مرورگر اینجا نمایش داده می‌شوند.</p>';
+          return;
+        }
+        wrap.innerHTML = '';
+        list.forEach((o) => {
+          const card = document.createElement('article');
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm';
+          const itemsText = (o.items || []).map((i) => escapeHtml(i.name) + ' × ' + toFa(i.qty || 0)).join('، ');
+          card.innerHTML =
+            '<div class="flex flex-wrap items-center gap-gutter-md justify-between"><strong class="font-title text-title-md text-light-primary tabular-nums">' + escapeHtml(o.code || '') + '</strong>'
+            + '<span class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(o.date || '') + '</span></div>'
+            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">خریدار:</span> ' + escapeHtml(o.buyer || '—') + '</p>'
+            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">آدرس:</span> ' + escapeHtml(o.address || '—') + '</p>'
+            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">اقلام:</span> ' + itemsText + '</p>'
+            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">جمع:</span> <span class="tabular-nums">' + faPrice(o.subtotal || 0) + ' تومان</span>'
+            + (o.discount ? ' · <span class="text-light-secondary">تخفیف: <span class="tabular-nums">− ' + faPrice(o.discount) + ' تومان</span></span>' : '')
+            + ' · <span class="text-light-on-surface-variant">قابل پرداخت:</span> <strong class="text-light-primary tabular-nums">' + faPrice(o.total || 0) + ' تومان</strong></p>';
+          wrap.appendChild(card);
+        });
+      };
+
+      const renderReviews = () => {
+        const wrap = document.getElementById('admin-reviews-list');
+        const all = allUserReviews();
+        if (!all.length) {
+          wrap.innerHTML = '<p class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg font-body text-body-md text-light-on-surface-variant">هنوز نظری توسط کاربران در این دستگاه ثبت نشده است.</p>';
+          return;
+        }
+        wrap.innerHTML = '';
+        all.forEach((r) => {
+          const card = document.createElement('article');
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm';
+          card.innerHTML =
+            '<div class="flex flex-wrap items-center justify-between gap-gutter-md"><strong class="font-title text-title-md text-light-on-surface">' + escapeHtml(r.name || '—') + '</strong>'
+            + '<button type="button" class="admin-delete-review rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '">حذف نظر</button></div>'
+            + '<p class="font-body text-body-md text-light-on-surface-variant">برای: ' + escapeHtml(r.productName) + ' · امتیاز: ' + toFa(r.rating || 0) + ' از ۵' + (r.date ? ' · ' + escapeHtml(r.date) : '') + '</p>'
+            + '<p class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(r.text || '') + '</p>';
+          wrap.appendChild(card);
+        });
+      };
+      document.getElementById('admin-reviews-list').addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.admin-delete-review');
+        if (!btn) return;
+        const key = btn.getAttribute('data-key');
+        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+        const revs = loadJson(key, []);
+        if (Array.isArray(revs)) { revs.splice(idx, 1); saveJson(key, revs); }
+        renderReviews();
+        renderStats();
+      });
+
+      const renderChats = () => {
+        const info = document.getElementById('admin-chat-user-info');
+        const wrap = document.getElementById('admin-chat-messages');
+        let user = null;
+        try { user = JSON.parse(sessionStorage.getItem(CHAT_USER_KEY) || 'null'); } catch (err) {}
+        info.textContent = user
+          ? 'کاربر متصل این جلسه: ' + user.name + ' — ' + user.phone
+          : 'در این جلسه (تب مرورگر) کاربری از فرم چت وارد نشده است؛ پیام‌های ذخیره‌شده در این دستگاه در ادامه آمده‌اند.';
+        const msgs = loadJson(CHAT_MSGS_KEY, []);
+        const list = Array.isArray(msgs) ? msgs : [];
+        if (!list.length) {
+          wrap.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">هنوز گفتگویی در این دستگاه ثبت نشده است.</p>';
+          return;
+        }
+        wrap.innerHTML = '';
+        list.forEach((m) => {
+          const row = document.createElement('div');
+          row.className = m.role === 'user'
+            ? 'self-end max-w-[85%] rounded-2xl bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-body text-body-md'
+            : 'self-start max-w-[85%] rounded-2xl bg-light-surface-container border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-body text-body-md';
+          row.textContent = (m.role === 'user' ? 'کاربر: ' : 'پشتیبان: ') + (m.text || '');
+          wrap.appendChild(row);
+        });
+      };
+
+      const renderAll = () => { renderStats(); renderProducts(); renderOrders(); renderReviews(); renderChats(); };
+
+      const unlock = () => {
+        gate.hidden = true;
+        panel.hidden = false;
+        renderAll();
+      };
+      const sha256Hex = async (text) => {
+        if (!window.crypto || !crypto.subtle) return null;
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      };
+      const loginError = (msg) => {
+        const el = document.getElementById('admin-login-error');
+        el.textContent = msg;
+        el.hidden = !msg;
+      };
+      const doLogin = async () => {
+        const pw = document.getElementById('admin-password').value;
+        const hash = await sha256Hex(pw);
+        if (!hash) { loginError('مرورگر امن (HTTPS) برای ورود لازم است.'); return; }
+        if (hash !== PASSWORD_HASH) { loginError('رمز ورود اشتباه است.'); return; }
+        loginError('');
+        try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (err) {}
+        unlock();
+      };
+      document.getElementById('admin-login-btn').addEventListener('click', doLogin);
+      document.getElementById('admin-password').addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') doLogin();
+      });
+      document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        try { sessionStorage.removeItem(UNLOCK_KEY); } catch (err) {}
+        panel.hidden = true;
+        gate.hidden = false;
+        document.getElementById('admin-password').value = '';
+      });
+
+      document.querySelectorAll('.admin-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const name = tab.getAttribute('data-tab');
+          document.querySelectorAll('.admin-tab').forEach((t) => {
+            const active = t === tab;
+            t.className = 'admin-tab rounded-full px-gutter-md py-2 font-label text-label-lg ' + (active
+              ? 'bg-light-primary text-light-on-primary'
+              : 'border border-light-outline-variant hover:border-light-primary hover:text-light-primary transition-colors');
+          });
+          document.querySelectorAll('.admin-section').forEach((sec) => {
+            const show = sec.id === 'tab-' + name;
+            sec.hidden = !show;
+            sec.classList.toggle('flex', show);
+          });
+          if (name === 'orders') renderOrders();
+          if (name === 'reviews') renderReviews();
+          if (name === 'chats') renderChats();
+          if (name === 'dashboard') renderStats();
+        });
+      });
+
+      document.getElementById('admin-products-body').addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.admin-save-one');
+        if (btn) saveProduct(btn.getAttribute('data-slug'));
+      });
+      document.getElementById('admin-save-all-btn').addEventListener('click', () => {
+        PRODUCTS.forEach((p) => saveProduct(p.slug));
+        showProductsMsg('همه تغییرات ذخیره شد.');
+      });
+      document.getElementById('admin-reset-products-btn').addEventListener('click', () => {
+        try { localStorage.removeItem(OV_KEY); } catch (err) {}
+        renderProducts();
+        renderStats();
+        showProductsMsg('قیمت‌ها، موجودی و وضعیت محصولات به مقادیر پیش‌فرض برگشت.');
+      });
+      document.getElementById('admin-clear-chat-btn').addEventListener('click', () => {
+        try { localStorage.removeItem(CHAT_MSGS_KEY); } catch (err) {}
+        renderChats();
+      });
+      document.getElementById('admin-export-btn').addEventListener('click', () => {
+        const reviews = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.indexOf(REV_PREFIX) === 0) reviews[key] = loadJson(key, []);
+        }
+        const data = {
+          exportedAt: new Date().toISOString(),
+          productsOverrides: loadJson(OV_KEY, {}),
+          orders: loadJson(ORDERS_KEY, []),
+          reviews,
+          chatMessages: loadJson(CHAT_MSGS_KEY, [])
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dideban-export.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      let alreadyUnlocked = false;
+      try { alreadyUnlocked = sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (err) {}
+      if (alreadyUnlocked) unlock();
+    })();
+  </script>
+
+</body></html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اعتماد و ضمانت‌ها | فروشگاه دوربین مداربسته دیده‌بان</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0F766E',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#991B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEE2E2',
+        'light-on-primary-container': '#7F1D1D',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAFAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F5',
+        'light-surface-container': '#E4E4E7',
+        'light-surface-container-high': '#D4D4D8',
+        'light-on-surface': '#18181B',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FCA5A5',
+        'dark-on-primary': '#450A0A',
+        'dark-primary-container': '#7F1D1D',
+        'dark-on-primary-container': '#FECACA',
+        'dark-secondary': '#5EEAD4',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-background': '#121215',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#121215',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#27272A',
+        'dark-surface-container-high': '#3F3F46',
+        'dark-on-surface': '#F4F4F5',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Lalezar"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '64px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+
+  <meta name="description" content="ضمانت‌های دیده‌بان: گارانتی ۲۴ ماهه تعویض، ۷ روز ضمانت بازگشت، پرداخت امن بانکی، ارسال رایگان و تماس با فروشگاه مرکزی.">
+  <link rel="canonical" href="https://yayaliishere-ship-it.github.io/dideban/trust.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="اعتماد و ضمانت‌ها | فروشگاه دوربین مداربسته دیده‌بان">
+  <meta property="og:description" content="ضمانت‌های دیده‌بان: گارانتی ۲۴ ماهه تعویض، ۷ روز ضمانت بازگشت، پرداخت امن بانکی، ارسال رایگان و تماس با فروشگاه مرکزی.">
+  <meta property="og:url" content="https://yayaliishere-ship-it.github.io/dideban/trust.html">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "آیا کالاها گارانتی دارند؟", "acceptedAnswer": {"@type": "Answer", "text": "بله؛ همه محصولات دیده‌بان ۲۴ ماه گارانتی تعویض دارند. در صورت بروز خرابی فنی در دوره گارانتی، کالا تعویض یا تعمیر می‌شود."}}, {"@type": "Question", "name": "اگر کالا به دستم رسید و راضی نبودم چه کار کنم؟", "acceptedAnswer": {"@type": "Answer", "text": "تا ۷ روز پس از تحویل، در صورتی که کالا سالم، بدون نصب و در بسته‌بندی اولیه باشد، می‌توانید آن را بازگردانید و مبلغ پرداختی را پس بگیرید."}}, {"@type": "Question", "name": "ارسال سفارش چقدر طول می‌کشد؟", "acceptedAnswer": {"@type": "Answer", "text": "سفارش‌ها پس از ثبت و تأیید پرداخت، بین ۲ تا ۴ روز کاری به سراسر ایران ارسال می‌شوند و هزینه ارسال رایگان است."}}, {"@type": "Question", "name": "آیا نصب دوربین‌ها سخت است؟", "acceptedAnswer": {"@type": "Answer", "text": "پکیج‌ها به‌صورت آماده و همراه راهنمای نصب قدم‌به‌قدم ارسال می‌شوند و بیشتر کاربران بدون نصاب آن را راه‌اندازی می‌کنند. پشتیبانی ما هم در تمام مراحل کنار شماست."}}]}</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+<header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b-2 border-light-primary">
+      <!-- Yalda Top Ribbon -->
+      <div class="bg-light-primary text-light-on-primary py-2 px-gutter-lg">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-gutter-md">
+          <!-- Inline SVG Pomegranate (انار) -->
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9.5 4L10.8 6H13.2L14.5 4L13.4 2.5L12 3.4L10.6 2.5L9.5 4Z" fill="#FEE2E2"></path>
+            <circle cx="12" cy="13.5" r="7.5" fill="#FEE2E2"></circle>
+            <circle cx="10" cy="12" r="1.1" fill="#991B1B"></circle>
+            <circle cx="13.5" cy="11.5" r="1.1" fill="#991B1B"></circle>
+            <circle cx="11.8" cy="14.8" r="1.2" fill="#991B1B"></circle>
+            <circle cx="14.5" cy="14.5" r="1" fill="#991B1B"></circle>
+            <circle cx="9.2" cy="15" r="1" fill="#991B1B"></circle>
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">
+            یلدای امن با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته
+          </span>
+          <!-- Inline SVG Watermelon Slice (هندوانه) -->
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 9C4.2 15.2 7.8 19 12 19C16.2 19 19.8 15.2 21 9H3Z" fill="#5EEAD4"></path>
+            <path d="M5 9C6 13.8 8.7 16.8 12 16.8C15.3 16.8 18 13.8 19 9H5Z" fill="#FCA5A5"></path>
+            <circle cx="9.5" cy="11.5" r="0.9" fill="#450A0A"></circle>
+            <circle cx="12" cy="13.2" r="0.9" fill="#450A0A"></circle>
+            <circle cx="14.5" cy="11.5" r="0.9" fill="#450A0A"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg bg-light-primary-container/25">
+        <!-- Brand with Yalda Pomegranate Accent -->
+        <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">videocam</span>
+          </span>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-none">دیده‌بان</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">ویژه یلدا</span>
+              </span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">تجهیزات نظارت تصویری</span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="منوی اصلی" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="index.html#packages" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">پکیج‌های آماده</span>
+          </a>
+          <a href="index.html#cameras" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">دوربین‌ها</span>
+          </a>
+          <a href="index.html#cameras" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">دستگاه ضبط NVR</span>
+          </a>
+          <a href="index.html#setup-guide" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">راهنمای نصب</span>
+          </a>
+          <a href="about.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">درباره ما</span>
+          </a>
+        </nav>
+
+        <!-- Actions + Decorative Yalda Icons -->
+        <div class="flex items-center gap-gutter-md">
+          <!-- Decorative Watermelon & Pomegranate Badge -->
+          <div class="hidden xl:flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M9.5 4L10.8 6H13.2L14.5 4L13.4 2.5L12 3.4L10.6 2.5L9.5 4Z" fill="#991B1B"></path>
+              <circle cx="12" cy="13.5" r="7.5" fill="#991B1B"></circle>
+              <circle cx="10" cy="12" r="1" fill="#FEE2E2"></circle>
+              <circle cx="13.5" cy="11.5" r="1" fill="#FEE2E2"></circle>
+              <circle cx="11.8" cy="14.8" r="1.1" fill="#FEE2E2"></circle>
+            </svg>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9C4.2 15.2 7.8 19 12 19C16.2 19 19.8 15.2 21 9H3Z" fill="#0F766E"></path>
+              <path d="M5 9C6 13.8 8.7 16.8 12 16.8C15.3 16.8 18 13.8 19 9H5Z" fill="#991B1B"></path>
+              <circle cx="9.5" cy="11.5" r="0.8" fill="#FFFFFF"></circle>
+              <circle cx="12" cy="13" r="0.8" fill="#FFFFFF"></circle>
+              <circle cx="14.5" cy="11.5" r="0.8" fill="#FFFFFF"></circle>
+            </svg>
+          </div>
+
+          <a href="tel:02191004580" class="hidden lg:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">۰۲۱-۹۱۰۰۴۵۸۰</span>
+          </a>
+
+          <a href="cart.html" id="cart-toggle-btn" data-component-id="button-icon" aria-label="سبد خرید" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -left-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">۰</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+  <main class="flex-1 w-full">
+    <section class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+      <nav aria-label="مسیر صفحه" class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface-variant flex-wrap"><a href="index.html" class="hover:text-light-primary transition-colors">صفحه اصلی</a><span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span><span class="text-light-on-surface">اعتماد و ضمانت‌ها</span></nav>
+      <div class="flex flex-col gap-gutter-sm max-w-3xl">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">اعتماد و ضمانت‌های دیده‌بان</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">خرید تجهیزات امنیتی یعنی اعتماد به فروشنده. اینجا شفاف می‌گوییم چه ضمانت‌هایی می‌دهیم، چطور پول‌تان امن است و چطور می‌توانید با ما در تماس باشید.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        <article class="flex flex-col gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg"><span class="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span></span><h3 class="font-title text-title-lg text-light-on-surface">گارانتی ۲۴ ماهه تعویض</h3><p class="font-body text-body-md text-light-on-surface-variant">همه کالاها با گارانتی تعویض ۲۴ ماهه دیده‌بان عرضه می‌شوند و در صورت خرابی فنی در دوره گارانتی، تعویض یا تعمیر می‌شوند.</p></article>
+<article class="flex flex-col gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg"><span class="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment_return</span></span><h3 class="font-title text-title-lg text-light-on-surface">۷ روز ضمانت بازگشت</h3><p class="font-body text-body-md text-light-on-surface-variant">اگر از خریدتان راضی نبودید، تا ۷ روز پس از تحویل می‌توانید کالا را در شرایط اولیه بازگردانید و وجه‌تان را پس بگیرید.</p></article>
+<article class="flex flex-col gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg"><span class="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span></span><h3 class="font-title text-title-lg text-light-on-surface">پرداخت امن بانکی</h3><p class="font-body text-body-md text-light-on-surface-variant">پرداخت آنلاین از طریق درگاه پرداخت معتبر بانکی و با رمزنگاری انجام می‌شود؛ اطلاعات کارت شما نزد ما ذخیره نمی‌شود.</p></article>
+<article class="flex flex-col gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg"><span class="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_shipping</span></span><h3 class="font-title text-title-lg text-light-on-surface">ارسال رایگان سراسری</h3><p class="font-body text-body-md text-light-on-surface-variant">ارسال به سراسر ایران رایگان است و سفارش‌ها معمولاً بین ۲ تا ۴ روز کاری به دست‌تان می‌رسد.</p></article>
+<article class="flex flex-col gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg"><span class="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">support_agent</span></span><h3 class="font-title text-title-lg text-light-on-surface">پشتیبانی ۷ روز هفته</h3><p class="font-body text-body-md text-light-on-surface-variant">کارشناسان دیده‌بان از طریق چت آنلاین، تلفن و پیام‌رسان‌ها پاسخ‌گوی سوالات فنی و خرید شما هستند.</p></article>
+<article class="flex flex-col gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg"><span class="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">science</span></span><h3 class="font-title text-title-lg text-light-on-surface">تست کامل پیش از ارسال</h3><p class="font-body text-body-md text-light-on-surface-variant">هر پکیج پیش از ارسال در آزمایشگاه فنی دیده‌بان تست می‌شود تا با خیال راحت نصب کنید.</p></article>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg">
+          <span class="w-16 h-16 rounded-2xl bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">verified_user</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-lg text-light-on-surface">نماد اعتماد الکترونیکی</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">کد نماد اعتماد پس از صدور این قسمت قرار می‌گیرد و با کلیک روی آن می‌توانید اعتبار فروشگاه را در سایت رسمی نماد اعتماد استعلام کنید.</p>
+            <!-- eNAMAD: بعد از دریافت کد نماد اعتماد از enamad.ir، کد رسمی نماد این‌جا قرار گیرد -->
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg">
+          <span class="w-16 h-16 rounded-2xl bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">lock</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-lg text-light-on-surface">پرداخت امن بانکی</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">پرداخت سفارش از طریق درگاه پرداخت معتبر بانکی انجام می‌شود و اطلاعات کارت بانکی شما نزد فروشگاه ذخیره نخواهد شد.</p>
+          </div>
+        </div>
+      </div>
+
+      <section id="terms" class="flex flex-col gap-gutter-md" aria-label="شرایط فروش و بازگشت">
+        <h2 class="font-headline text-headline-md text-light-on-surface">شرایط فروش، گارانتی و حریم خصوصی</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">شرایط بازگشت کالا</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant list-disc ps-5">
+              <li>مهلت بازگشت: ۷ روز پس از تحویل سفارش</li>
+              <li>کالا باید سالم، بدون نصب و همراه متعلقات و بسته‌بندی اولیه باشد</li>
+              <li>پس از بررسی سلامت کالا، مبلغ پرداختی ظرف چند روز کاری بازگردانده می‌شود</li>
+            </ul>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">شرایط گارانتی</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant list-disc ps-5">
+              <li>۲۴ ماه گارانتی تعویض برای خرابی‌های فنی</li>
+              <li>آسیب فیزیکی، نفوذ آب به قطعات داخلی و دستکاری غیرمجاز شامل گارانتی نیست</li>
+              <li>برای استفاده از گارانتی با پشتیبانی در تماس باشید تا راهنمایی‌تان کنیم</li>
+            </ul>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">ارسال و تحویل</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant list-disc ps-5">
+              <li>ارسال به سراسر ایران رایگان است</li>
+              <li>زمان تحویل معمولاً ۲ تا ۴ روز کاری پس از ثبت سفارش</li>
+              <li>کد رهگیری سفارش پس از ارسال در پیامک اطلاع‌رسانی می‌شود</li>
+            </ul>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">حریم خصوصی</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant list-disc ps-5">
+              <li>نام، شماره تماس و آدرس فقط برای ثبت و ارسال سفارش استفاده می‌شود</li>
+              <li>اطلاعات شما به شخص ثالث فروخته یا واگذار نمی‌شود</li>
+              <li>اطلاعات کارت بانکی هرگز در سایت ذخیره نمی‌شود</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md" aria-label="سوالات متداول">
+        <h2 class="font-headline text-headline-md text-light-on-surface">سوالات متداول</h2>
+        <div class="flex flex-col gap-gutter-md">
+          <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl px-gutter-lg py-gutter-md"><summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-light-on-surface list-none">آیا کالاها گارانتی دارند؟<span class="material-symbols-outlined text-light-primary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">بله؛ همه محصولات دیده‌بان ۲۴ ماه گارانتی تعویض دارند. در صورت بروز خرابی فنی در دوره گارانتی، کالا تعویض یا تعمیر می‌شود.</p></details>
+<details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl px-gutter-lg py-gutter-md"><summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-light-on-surface list-none">اگر کالا به دستم رسید و راضی نبودم چه کار کنم؟<span class="material-symbols-outlined text-light-primary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">تا ۷ روز پس از تحویل، در صورتی که کالا سالم، بدون نصب و در بسته‌بندی اولیه باشد، می‌توانید آن را بازگردانید و مبلغ پرداختی را پس بگیرید.</p></details>
+<details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl px-gutter-lg py-gutter-md"><summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-light-on-surface list-none">ارسال سفارش چقدر طول می‌کشد؟<span class="material-symbols-outlined text-light-primary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">سفارش‌ها پس از ثبت و تأیید پرداخت، بین ۲ تا ۴ روز کاری به سراسر ایران ارسال می‌شوند و هزینه ارسال رایگان است.</p></details>
+<details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl px-gutter-lg py-gutter-md"><summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-light-on-surface list-none">آیا نصب دوربین‌ها سخت است؟<span class="material-symbols-outlined text-light-primary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">پکیج‌ها به‌صورت آماده و همراه راهنمای نصب قدم‌به‌قدم ارسال می‌شوند و بیشتر کاربران بدون نصاب آن را راه‌اندازی می‌کنند. پشتیبانی ما هم در تمام مراحل کنار شماست.</p></details>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md" aria-label="نمونه کارها">
+        <h2 class="font-headline text-headline-md text-light-on-surface">نمونه پوشش و نصب دوربین‌ها</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <figure class="flex flex-col gap-gutter-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB5audbCqVC4xRKfnU4gkF0Lfgf0szbvphrFQr4lSBd4j3ijUqKUA4f7uFYr2x0u9eaPrTbIg-XSnzniDjZYCN-AEe9KEx26w8HncFyU6fvA7v589NJmDNpLkqILB0gb1rBEVi0CTw607b30WkSI-71aPeFCArX-G8LPPYVKlL3SuvHMWfE1U3HzErNV7APKJGazXNuwn61wtlNqv7su-Cc2Pz4WuG_V4TfSLa4lXeOI-dgmt36a-FK" alt="پوشش کامل مغازه و صندوق — پکیج ۴ دوربین" class="w-full aspect-[4/3] object-cover rounded-2xl border border-light-outline-variant"><figcaption class="font-body text-body-md text-light-on-surface-variant">پوشش کامل مغازه و صندوق — پکیج ۴ دوربین</figcaption></figure>
+<figure class="flex flex-col gap-gutter-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB5audbCqVC4xRKfnU4gkF0Lfgf0szbvphrFQr4lSBd4j3ijUqKUA4f7uFYr2x0u9eaPrTbIg-XSnzniDjZYCN-AEe9KEx26w8HncFyU6fvA7v589NJmDNpLkqILB0gb1rBEVi0CTw607b30WkSI-71aPeFCArX-G8LPPYVKlL3SuvHMWfE1U3HzErNV7APKJGazXNuwn61wtlNqv7su-Cc2Pz4WuG_V4TfSLa4lXeOI-dgmt36a-FK" alt="دوربین بولت فضای باز برای نمای بیرونی ساختمان" class="w-full aspect-[4/3] object-cover rounded-2xl border border-light-outline-variant"><figcaption class="font-body text-body-md text-light-on-surface-variant">دوربین بولت فضای باز برای نمای بیرونی ساختمان</figcaption></figure>
+<figure class="flex flex-col gap-gutter-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDg0ywpPE8gIg3Mlfn_g4xqYly7n8VqeszQp0JSAfpJnCSWAggzkf9NyV5mLqTWBcVgJfiiAUw41-21wqJaidilF3BEqHclQBra-ZYakg47OWkcYQ8fn622448jKpdmwEI65WbUmxJk_XT2iFuiSwTeBlTqQOKqM3QnTRT79qy7j9ybKIUm8UWqxBCtKTj_aJEO9kQdF6iaNb3jSTgX6GiNEjGxXndkis8qXNjLsHo4qzMB7BGoUkW4EA" alt="دفتر کار با پکیج تحت شبکه 4K" class="w-full aspect-[4/3] object-cover rounded-2xl border border-light-outline-variant"><figcaption class="font-body text-body-md text-light-on-surface-variant">دفتر کار با پکیج تحت شبکه 4K</figcaption></figure>
+<figure class="flex flex-col gap-gutter-sm"><img src="images/wifi-360-camera.png" alt="دوربین وای‌فای چرخشی برای داخل منزل" class="w-full aspect-[4/3] object-cover rounded-2xl border border-light-outline-variant"><figcaption class="font-body text-body-md text-light-on-surface-variant">دوربین وای‌فای چرخشی برای داخل منزل</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="contact" class="flex flex-col gap-gutter-md" aria-label="تماس با ما">
+        <h2 class="font-headline text-headline-md text-light-on-surface">تماس با ما</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+          <div class="flex flex-col gap-gutter-md">
+            <article class="flex gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg">
+              <span class="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface">آدرس فروشگاه مرکزی</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">تهران، خیابان جمهوری، پاساژ علاءالدین، طبقه سوم، واحد ۳۰۴</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">حضوری هم می‌توانید کیفیت دوربین‌ها را از نزدیک ببینید و تست کنید.</p>
+              </div>
+            </article>
+            <article class="flex gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg">
+              <span class="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">call</span></span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface">تلفن و ساعات کاری</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">تلفن فروش و پشتیبانی: <a href="tel:02191004580" class="text-light-primary font-label">۰۲۱-۹۱۰۰۴۵۸۰</a></p>
+                <p class="font-body text-body-md text-light-on-surface-variant">شنبه تا پنجشنبه ۹ تا ۱۹ — پاسخگویی چت آنلاین ۷ روز هفته</p>
+              </div>
+            </article>
+            <div class="flex flex-col sm:flex-row gap-gutter-md">
+              <button type="button" onclick="document.getElementById('chat-open-btn').click()" class="flex-1 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span> گفتگو با پشتیبان آنلاین
+              </button>
+              <a href="https://www.google.com/maps/search/?api=1&query=%D9%BE%D8%A7%D8%B3%D8%A7%DA%98+%D8%B9%D9%84%D8%A7%D8%A1%D8%A7%D9%84%D8%AF%DB%8C%D9%86+%D8%AA%D9%87%D8%B1%D8%A7%D9%86" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-3 font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span> مسیریابی با گوگل‌مپ
+              </a>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+            <iframe title="نقشه موقعیت فروشگاه مرکزی دیده‌بان" src="https://www.openstreetmap.org/export/embed.html?bbox=51.4100%2C35.6900%2C51.4350%2C35.7050&layer=mapnik&marker=35.6975%2C51.4225" class="w-full h-80" loading="lazy"></iframe>
+            <p class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant">محدوده خیابان جمهوری و پاساژ علاءالدین تهران</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+<footer class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">videocam</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">فروشگاه دوربین مداربسته دیده‌بان</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+            تأمین و فروش مستقیم تجهیزات نظارت تصویری با گارانتی تعویض ۲۴ ماهه برای خانه‌ها، فروشگاه‌ها و دفاتر کار سراسر کشور.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">دسترسی سریع</span>
+          <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+            <li><a href="index.html#packages" class="font-body text-body-md hover:text-light-primary">پکیج‌های آماده</a></li>
+            <li><a href="index.html#cameras" class="font-body text-body-md hover:text-light-primary">دوربین بولت و دام</a></li>
+            <li><a href="index.html#setup-guide" class="font-body text-body-md hover:text-light-primary">راهنمای نصب و گارانتی</a></li>
+            <li><a href="about.html" class="font-body text-body-md hover:text-light-primary">درباره ما</a></li>
+            <li><a href="cart.html" class="font-body text-body-md hover:text-light-primary">سبد خرید</a></li>
+            <li><a href="trust.html" class="font-body text-body-md hover:text-light-primary">اعتماد و ضمانت‌ها</a></li>
+            <li><a href="blog.html" class="font-body text-body-md hover:text-light-primary">مقالات آموزشی</a></li>
+            <li><a href="trust.html#contact" class="font-body text-body-md hover:text-light-primary">تماس با ما</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ارتباط و فروشگاه مرکزی</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">تهران، خیابان جمهوری، پاساژ علاءالدین، طبقه سوم، واحد ۳۰۴</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">تلفن پشتیبانی: ۰۲۱-۹۱۰۰۴۵۸۰</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">© ۱۴۰۵ فروشگاه دیده‌بان — تمامی حقوق محفوظ است.</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ارسال به سراسر ایران</span>
+      </div>
+    </footer>
+
+<!-- Online support chat widget -->
+  <button type="button" id="chat-open-btn" aria-label="چت با پشتیبان آنلاین" class="fixed bottom-6 right-6 z-[70] inline-flex items-center gap-gutter-sm rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-3 shadow-lg font-label text-label-lg hover:opacity-90 transition-opacity">
+    <span class="relative flex h-2.5 w-2.5 shrink-0">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-300 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
+    </span>
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+    چت با پشتیبان
+  </button>
+
+  <div id="chat-panel" hidden role="dialog" aria-label="چت با پشتیبان آنلاین" class="fixed bottom-24 right-6 z-[70] w-[min(92vw,360px)] max-w-[360px] bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+    <div class="flex items-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm">
+      <span class="w-10 h-10 rounded-full bg-light-on-primary/20 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+      </span>
+      <div class="flex flex-col flex-1">
+        <strong class="font-title text-title-md leading-none">پشتیبانی آنلاین</strong>
+        <span class="font-body text-body-md opacity-90">کارشناسان دیده‌بان آنلاین هستند</span>
+      </div>
+      <button type="button" id="chat-close-btn" aria-label="بستن چت" class="w-9 h-9 rounded-full inline-flex items-center justify-center hover:bg-light-on-primary/20 transition-colors">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div id="chat-start-view" class="flex flex-col gap-gutter-md p-gutter-md">
+      <p class="font-body text-body-md text-light-on-surface-variant">برای شروع گفتگو با پشتیبان، نام و شماره تلفن خود را وارد کنید تا مستقیم وصل شوید.</p>
+      <div>
+        <label for="chat-name" class="font-label text-label-lg text-light-on-surface">اسم شما</label>
+        <input id="chat-name" type="text" autocomplete="name" placeholder="مثلاً علی رضایی" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+      </div>
+      <div>
+        <label for="chat-phone" class="font-label text-label-lg text-light-on-surface">شماره تلفن</label>
+        <input id="chat-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+      </div>
+      <p id="chat-error" role="alert" hidden class="font-body text-body-md text-light-error"></p>
+      <button type="button" id="chat-connect-btn" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity w-full">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        اتصال به پشتیبان
+      </button>
+      <p class="font-body text-body-md text-light-on-surface-variant text-center">پاسخ پشتیبانی معمولاً در چند دقیقه ارسال می‌شود.</p>
+    </div>
+
+    <div id="chat-view" hidden class="flex-col">
+      <div id="chat-messages" class="h-72 overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm bg-light-surface-container-low" aria-live="polite"></div>
+      <div class="flex flex-wrap gap-gutter-xs px-gutter-md py-gutter-sm border-t border-light-outline-variant">
+        <button type="button" class="chat-quick rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors" data-q="قیمت پکیج‌ها چقدر است؟">قیمت پکیج‌ها</button>
+        <button type="button" class="chat-quick rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors" data-q="راهنمای نصب چطور است؟">راهنمای نصب</button>
+        <button type="button" class="chat-quick rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors" data-q="ارسال و گارانتی چطور است؟">ارسال و گارانتی</button>
+      </div>
+      <form id="chat-form" class="flex items-center gap-gutter-xs border-t border-light-outline-variant p-gutter-sm">
+        <input id="chat-input" type="text" placeholder="پیام خود را بنویسید…" autocomplete="off" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+        <button type="submit" aria-label="ارسال پیام" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:opacity-90 transition-opacity shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const USER_KEY = 'dideban_chat_user_v1';
+      const MSGS_KEY = 'dideban_chat_messages_v1';
+      const openBtn = document.getElementById('chat-open-btn');
+      const panel = document.getElementById('chat-panel');
+      const closeBtn = document.getElementById('chat-close-btn');
+      const startView = document.getElementById('chat-start-view');
+      const chatView = document.getElementById('chat-view');
+      const messagesEl = document.getElementById('chat-messages');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatError = document.getElementById('chat-error');
+      if (!openBtn || !panel) return;
+
+      const normalizeDigits = (s) => String(s || '')
+        .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      const loadUser = () => {
+        try { return JSON.parse(sessionStorage.getItem(USER_KEY) || 'null'); }
+        catch (err) { return null; }
+      };
+      const loadMsgs = () => {
+        try { const v = JSON.parse(localStorage.getItem(MSGS_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (err) { return []; }
+      };
+      const saveMsgs = (msgs) => {
+        try { localStorage.setItem(MSGS_KEY, JSON.stringify(msgs)); } catch (err) {}
+      };
+      let currentUser = loadUser();
+
+      const scrollMsgs = () => { messagesEl.scrollTop = messagesEl.scrollHeight; };
+      const appendMsg = (role, text, save) => {
+        const bubble = document.createElement('div');
+        bubble.className = role === 'user'
+          ? 'self-end max-w-[82%] rounded-2xl rounded-bl-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-body text-body-md shadow-sm'
+          : 'self-start max-w-[82%] rounded-2xl rounded-br-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-body text-body-md shadow-sm';
+        bubble.textContent = text;
+        messagesEl.appendChild(bubble);
+        scrollMsgs();
+        if (save) {
+          const msgs = loadMsgs();
+          msgs.push({ role, text });
+          saveMsgs(msgs);
+        }
+        return bubble;
+      };
+
+      const supportReply = (text) => {
+        const t = String(text || '');
+        if (/قیمت|پکیج|هزینه|چند تومان|چقدر/.test(t)) return 'قیمت پکیج‌های آماده از ۷,۴۵۰,۰۰۰ تومان شروع می‌شود و روی هر پکیج در صفحه اصلی نوشته شده است. دو کالا هم تخفیف ۱۰٪ دارند: دوربین بولت ۵ مگاپیکسل و دستگاه NVR هشت کانال 4K. اگر مدل خاصی مدنظرتان است بفرمایید تا دقیق راهنمایی کنم.';
+        if (/نصب|راه‌اندازی|راه اندازی/.test(t)) return 'نصب پکیج‌ها ساده طراحی شده؛ سیم‌ها آماده و فیش‌ها مشخص هستند و راهنمای نصب قدم‌به‌قدم داخل سایت هم هست. اگر وسط نصب سوالی پیش آمد همین‌جا بپرسید، یا با شماره ۰۲۱-۹۱۰۰۴۵۸۰ تماس بگیرید.';
+        if (/ارسال|گارانتی|ضمانت/.test(t)) return 'ارسال به سراسر ایران رایگان است و همه کالاها ۲۴ ماه گارانتی تعویض دیده‌بان دارند. سفارش شما پس از ثبت در سبد خرید و تأیید پرداخت، آماده ارسال می‌شود.';
+        if (/پرداخت|خرید|ثبت سفارش|سبد/.test(t)) return 'کافی است از صفحه اصلی کالا را به سبد خرید اضافه کنید، در صفحه سبد خرید نام، نام خانوادگی و آدرس را وارد کنید و «تأیید و ادامه برای پرداخت» را بزنید. اگر در هر مرحله گیر کردید همین‌جا راهنمایی‌تان می‌کنم.';
+        if (/بولت|دام|وای.?فای|چرخشی|nvr|ضبط/i.test(t)) return 'حتماً. دوربین بولت ۵ مگاپیکسل برای فضای باز (IP67 و دید در شب ۳۰ متر) و دوربین دام برای داخل ساختمان مناسب است و NVR هشت کانال 4K قلب پکیج‌های تحت شبکه است. صفحه هر کالا را باز کنید؛ مشخصات، موجودی انبار و نظرات کاربران آنجا هست.';
+        if (/تلفن|تماس|شماره/.test(t)) return 'می‌توانید با پشتیبانی فروش با شماره ۰۲۱-۹۱۰۰۴۵۸۰ تماس بگیرید. اینجا در چت هم در خدمتم!';
+        return 'ممنون از پیام‌تان. سوالتان را دریافت کردم و کارشناس پشتیبانی به‌زودی پاسخ دقیق می‌دهد. اگر سوال‌تان درباره قیمت، نصب، ارسال یا مدل خاصی از دوربین‌هاست بنویسید تا سریع‌تر راهنمایی کنم.';
+      };
+
+      const sendUserText = (text) => {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        appendMsg('user', clean, true);
+        const typing = appendMsg('support', 'پشتیبان در حال تایپ است…', false);
+        typing.classList.add('animate-pulse');
+        setTimeout(() => {
+          typing.remove();
+          appendMsg('support', supportReply(clean), true);
+        }, 1200);
+      };
+
+      const showChatView = (withWelcome) => {
+        startView.hidden = true;
+        chatView.hidden = false;
+        chatView.classList.add('flex');
+        if (withWelcome && currentUser) {
+          appendMsg('support', 'سلام ' + currentUser.name + ' عزیز، به پشتیبانی آنلاین دیده‌بان خوش آمدید. چطور می‌توانم کمکتان کنم؟', true);
+        }
+        if (chatInput) chatInput.focus();
+      };
+
+      /* Restore previous conversation if user already connected this session */
+      if (currentUser) {
+        const saved = loadMsgs();
+        saved.forEach((m) => appendMsg(m.role, m.text, false));
+      }
+
+      openBtn.addEventListener('click', () => {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) {
+          if (currentUser) {
+            const hasMsgs = loadMsgs().length > 0;
+            showChatView(false);
+            if (!hasMsgs && currentUser) appendMsg('support', 'سلام ' + currentUser.name + ' عزیز، به پشتیبانی آنلاین دیده‌بان خوش آمدید. چطور می‌توانم کمکتان کنم؟', true);
+          } else {
+            const nameInput = document.getElementById('chat-name');
+            if (nameInput) nameInput.focus();
+          }
+        }
+      });
+      closeBtn.addEventListener('click', () => { panel.hidden = true; });
+
+      const showChatError = (msg) => {
+        chatError.textContent = msg;
+        chatError.hidden = !msg;
+      };
+
+      document.getElementById('chat-connect-btn').addEventListener('click', () => {
+        const name = document.getElementById('chat-name').value.trim();
+        let phone = normalizeDigits(document.getElementById('chat-phone').value).replace(/[\s-]/g, '');
+        if (phone.indexOf('+98') === 0) phone = '0' + phone.slice(3);
+        else if (phone.indexOf('0098') === 0) phone = '0' + phone.slice(4);
+        if (name.length < 2) { showChatError('لطفاً اسم خود را وارد کنید.'); return; }
+        if (!/^09\d{9}$/.test(phone)) { showChatError('لطفاً یک شماره موبایل معتبر ۱۱ رقمی وارد کنید (مثل ۰۹۱۲۳۴۵۶۷۸۹).'); return; }
+        showChatError('');
+        currentUser = { name, phone };
+        try { sessionStorage.setItem(USER_KEY, JSON.stringify(currentUser)); } catch (err) {}
+        const isFirst = loadMsgs().length === 0;
+        showChatView(isFirst);
+      });
+
+      chatForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const text = chatInput.value;
+        chatInput.value = '';
+        sendUserText(text);
+      });
+      document.querySelectorAll('.chat-quick').forEach((chip) => {
+        chip.addEventListener('click', () => sendUserText(chip.getAttribute('data-q')));
+      });
+    })();
+  </script>
+</body></html>
