@@ -447,4 +447,196 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     })();
   </script>
+
+  <!-- Online support chat widget -->
+  <button type="button" id="chat-open-btn" aria-label="چت با پشتیبان آنلاین" class="fixed bottom-6 right-6 z-[70] inline-flex items-center gap-gutter-sm rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-3 shadow-lg font-label text-label-lg hover:opacity-90 transition-opacity">
+    <span class="relative flex h-2.5 w-2.5 shrink-0">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-300 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
+    </span>
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+    چت با پشتیبان
+  </button>
+
+  <div id="chat-panel" hidden role="dialog" aria-label="چت با پشتیبان آنلاین" class="fixed bottom-24 right-6 z-[70] w-[min(92vw,360px)] max-w-[360px] bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+    <div class="flex items-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm">
+      <span class="w-10 h-10 rounded-full bg-light-on-primary/20 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+      </span>
+      <div class="flex flex-col flex-1">
+        <strong class="font-title text-title-md leading-none">پشتیبانی آنلاین</strong>
+        <span class="font-body text-body-md opacity-90">کارشناسان دیده‌بان آنلاین هستند</span>
+      </div>
+      <button type="button" id="chat-close-btn" aria-label="بستن چت" class="w-9 h-9 rounded-full inline-flex items-center justify-center hover:bg-light-on-primary/20 transition-colors">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div id="chat-start-view" class="flex flex-col gap-gutter-md p-gutter-md">
+      <p class="font-body text-body-md text-light-on-surface-variant">برای شروع گفتگو با پشتیبان، نام و شماره تلفن خود را وارد کنید تا مستقیم وصل شوید.</p>
+      <div>
+        <label for="chat-name" class="font-label text-label-lg text-light-on-surface">اسم شما</label>
+        <input id="chat-name" type="text" autocomplete="name" placeholder="مثلاً علی رضایی" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+      </div>
+      <div>
+        <label for="chat-phone" class="font-label text-label-lg text-light-on-surface">شماره تلفن</label>
+        <input id="chat-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+      </div>
+      <p id="chat-error" role="alert" hidden class="font-body text-body-md text-light-error"></p>
+      <button type="button" id="chat-connect-btn" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity w-full">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        اتصال به پشتیبان
+      </button>
+      <p class="font-body text-body-md text-light-on-surface-variant text-center">پاسخ پشتیبانی معمولاً در چند دقیقه ارسال می‌شود.</p>
+    </div>
+
+    <div id="chat-view" hidden class="flex-col">
+      <div id="chat-messages" class="h-72 overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm bg-light-surface-container-low" aria-live="polite"></div>
+      <div class="flex flex-wrap gap-gutter-xs px-gutter-md py-gutter-sm border-t border-light-outline-variant">
+        <button type="button" class="chat-quick rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors" data-q="قیمت پکیج‌ها چقدر است؟">قیمت پکیج‌ها</button>
+        <button type="button" class="chat-quick rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors" data-q="راهنمای نصب چطور است؟">راهنمای نصب</button>
+        <button type="button" class="chat-quick rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors" data-q="ارسال و گارانتی چطور است؟">ارسال و گارانتی</button>
+      </div>
+      <form id="chat-form" class="flex items-center gap-gutter-xs border-t border-light-outline-variant p-gutter-sm">
+        <input id="chat-input" type="text" placeholder="پیام خود را بنویسید…" autocomplete="off" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+        <button type="submit" aria-label="ارسال پیام" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:opacity-90 transition-opacity shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const USER_KEY = 'dideban_chat_user_v1';
+      const MSGS_KEY = 'dideban_chat_messages_v1';
+      const openBtn = document.getElementById('chat-open-btn');
+      const panel = document.getElementById('chat-panel');
+      const closeBtn = document.getElementById('chat-close-btn');
+      const startView = document.getElementById('chat-start-view');
+      const chatView = document.getElementById('chat-view');
+      const messagesEl = document.getElementById('chat-messages');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatError = document.getElementById('chat-error');
+      if (!openBtn || !panel) return;
+
+      const normalizeDigits = (s) => String(s || '')
+        .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      const loadUser = () => {
+        try { return JSON.parse(sessionStorage.getItem(USER_KEY) || 'null'); }
+        catch (err) { return null; }
+      };
+      const loadMsgs = () => {
+        try { const v = JSON.parse(localStorage.getItem(MSGS_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (err) { return []; }
+      };
+      const saveMsgs = (msgs) => {
+        try { localStorage.setItem(MSGS_KEY, JSON.stringify(msgs)); } catch (err) {}
+      };
+      let currentUser = loadUser();
+
+      const scrollMsgs = () => { messagesEl.scrollTop = messagesEl.scrollHeight; };
+      const appendMsg = (role, text, save) => {
+        const bubble = document.createElement('div');
+        bubble.className = role === 'user'
+          ? 'self-end max-w-[82%] rounded-2xl rounded-bl-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-body text-body-md shadow-sm'
+          : 'self-start max-w-[82%] rounded-2xl rounded-br-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-body text-body-md shadow-sm';
+        bubble.textContent = text;
+        messagesEl.appendChild(bubble);
+        scrollMsgs();
+        if (save) {
+          const msgs = loadMsgs();
+          msgs.push({ role, text });
+          saveMsgs(msgs);
+        }
+        return bubble;
+      };
+
+      const supportReply = (text) => {
+        const t = String(text || '');
+        if (/قیمت|پکیج|هزینه|چند تومان|چقدر/.test(t)) return 'قیمت پکیج‌های آماده از ۷,۴۵۰,۰۰۰ تومان شروع می‌شود و روی هر پکیج در صفحه اصلی نوشته شده است. دو کالا هم تخفیف ۱۰٪ دارند: دوربین بولت ۵ مگاپیکسل و دستگاه NVR هشت کانال 4K. اگر مدل خاصی مدنظرتان است بفرمایید تا دقیق راهنمایی کنم.';
+        if (/نصب|راه‌اندازی|راه اندازی/.test(t)) return 'نصب پکیج‌ها ساده طراحی شده؛ سیم‌ها آماده و فیش‌ها مشخص هستند و راهنمای نصب قدم‌به‌قدم داخل سایت هم هست. اگر وسط نصب سوالی پیش آمد همین‌جا بپرسید، یا با شماره ۰۲۱-۹۱۰۰۴۵۸۰ تماس بگیرید.';
+        if (/ارسال|گارانتی|ضمانت/.test(t)) return 'ارسال به سراسر ایران رایگان است و همه کالاها ۲۴ ماه گارانتی تعویض دیده‌بان دارند. سفارش شما پس از ثبت در سبد خرید و تأیید پرداخت، آماده ارسال می‌شود.';
+        if (/پرداخت|خرید|ثبت سفارش|سبد/.test(t)) return 'کافی است از صفحه اصلی کالا را به سبد خرید اضافه کنید، در صفحه سبد خرید نام، نام خانوادگی و آدرس را وارد کنید و «تأیید و ادامه برای پرداخت» را بزنید. اگر در هر مرحله گیر کردید همین‌جا راهنمایی‌تان می‌کنم.';
+        if (/بولت|دام|وای.?فای|چرخشی|nvr|ضبط/i.test(t)) return 'حتماً. دوربین بولت ۵ مگاپیکسل برای فضای باز (IP67 و دید در شب ۳۰ متر) و دوربین دام برای داخل ساختمان مناسب است و NVR هشت کانال 4K قلب پکیج‌های تحت شبکه است. صفحه هر کالا را باز کنید؛ مشخصات، موجودی انبار و نظرات کاربران آنجا هست.';
+        if (/تلفن|تماس|شماره/.test(t)) return 'می‌توانید با پشتیبانی فروش با شماره ۰۲۱-۹۱۰۰۴۵۸۰ تماس بگیرید. اینجا در چت هم در خدمتم!';
+        return 'ممنون از پیام‌تان. سوالتان را دریافت کردم و کارشناس پشتیبانی به‌زودی پاسخ دقیق می‌دهد. اگر سوال‌تان درباره قیمت، نصب، ارسال یا مدل خاصی از دوربین‌هاست بنویسید تا سریع‌تر راهنمایی کنم.';
+      };
+
+      const sendUserText = (text) => {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        appendMsg('user', clean, true);
+        const typing = appendMsg('support', 'پشتیبان در حال تایپ است…', false);
+        typing.classList.add('animate-pulse');
+        setTimeout(() => {
+          typing.remove();
+          appendMsg('support', supportReply(clean), true);
+        }, 1200);
+      };
+
+      const showChatView = (withWelcome) => {
+        startView.hidden = true;
+        chatView.hidden = false;
+        chatView.classList.add('flex');
+        if (withWelcome && currentUser) {
+          appendMsg('support', 'سلام ' + currentUser.name + ' عزیز، به پشتیبانی آنلاین دیده‌بان خوش آمدید. چطور می‌توانم کمکتان کنم؟', true);
+        }
+        if (chatInput) chatInput.focus();
+      };
+
+      /* Restore previous conversation if user already connected this session */
+      if (currentUser) {
+        const saved = loadMsgs();
+        saved.forEach((m) => appendMsg(m.role, m.text, false));
+      }
+
+      openBtn.addEventListener('click', () => {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) {
+          if (currentUser) {
+            const hasMsgs = loadMsgs().length > 0;
+            showChatView(false);
+            if (!hasMsgs && currentUser) appendMsg('support', 'سلام ' + currentUser.name + ' عزیز، به پشتیبانی آنلاین دیده‌بان خوش آمدید. چطور می‌توانم کمکتان کنم؟', true);
+          } else {
+            const nameInput = document.getElementById('chat-name');
+            if (nameInput) nameInput.focus();
+          }
+        }
+      });
+      closeBtn.addEventListener('click', () => { panel.hidden = true; });
+
+      const showChatError = (msg) => {
+        chatError.textContent = msg;
+        chatError.hidden = !msg;
+      };
+
+      document.getElementById('chat-connect-btn').addEventListener('click', () => {
+        const name = document.getElementById('chat-name').value.trim();
+        let phone = normalizeDigits(document.getElementById('chat-phone').value).replace(/[\s-]/g, '');
+        if (phone.indexOf('+98') === 0) phone = '0' + phone.slice(3);
+        else if (phone.indexOf('0098') === 0) phone = '0' + phone.slice(4);
+        if (name.length < 2) { showChatError('لطفاً اسم خود را وارد کنید.'); return; }
+        if (!/^09\d{9}$/.test(phone)) { showChatError('لطفاً یک شماره موبایل معتبر ۱۱ رقمی وارد کنید (مثل ۰۹۱۲۳۴۵۶۷۸۹).'); return; }
+        showChatError('');
+        currentUser = { name, phone };
+        try { sessionStorage.setItem(USER_KEY, JSON.stringify(currentUser)); } catch (err) {}
+        const isFirst = loadMsgs().length === 0;
+        showChatView(isFirst);
+      });
+
+      chatForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const text = chatInput.value;
+        chatInput.value = '';
+        sendUserText(text);
+      });
+      document.querySelectorAll('.chat-quick').forEach((chip) => {
+        chip.addEventListener('click', () => sendUserText(chip.getAttribute('data-q')));
+      });
+    })();
+  </script>
+
 </body></html>
