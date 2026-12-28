@@ -288,6 +288,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       #home-hero-slider [data-hero-slide] { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s ease; pointer-events: none; z-index: 1; }
       #home-hero-slider [data-hero-slide].is-active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 2; }
       #home-hero-slider [data-hero-dot] { transition: all .3s ease; }
+      #hero-progress { transform-origin: right center; transform: scaleX(0); }
+      #hero-progress.hero-progress-run { animation: heroProgressFill 10s linear forwards; }
+      @keyframes heroProgressFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     </style>
     <section id="home-hero-slider" class="relative overflow-hidden min-h-[460px] md:min-h-[400px] bg-light-surface-container-low" aria-label="بنرهای اصلی فروشگاه" aria-roledescription="carousel">
         <div data-hero-slide class="absolute inset-0 is-active" role="group" aria-label="تبریک کریسمس و تخفیف‌های جشنواره">
@@ -414,6 +417,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <button type="button" id="hero-next-btn" aria-label="بنر بعدی" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 text-white backdrop-blur flex items-center justify-center transition-colors">
         <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
       </button>
+      <div id="hero-progress" class="absolute bottom-0 right-0 left-0 h-1 bg-amber-400 z-20" aria-hidden="true"></div>
       <div data-hero-dots class="absolute bottom-4 inset-x-0 z-20 flex items-center justify-center gap-gutter-xs" role="tablist" aria-label="انتخاب بنر"></div>
     </section>
 
@@ -1446,6 +1450,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         saved.forEach((m) => appendMsg(m.role, m.text, false));
       }
 
+      /* Live sync: admin panel replies appear instantly in this chat (same browser, other tabs) */
+      const renderAllStored = () => {
+        messagesEl.innerHTML = '';
+        loadMsgs().forEach((m) => appendMsg(m.role, m.text, false));
+      };
+      const countSupportMsgs = () => loadMsgs().filter((m) => m.role !== 'user').length;
+      let seenSupportCount = countSupportMsgs();
+      const ensureChatBadge = () => {
+        let badge = document.getElementById('chat-unread-badge');
+        if (!badge && openBtn) {
+          badge = document.createElement('span');
+          badge.id = 'chat-unread-badge';
+          badge.className = 'absolute -top-1 -left-1 min-w-5 h-5 px-1 rounded-full bg-light-primary text-white text-xs font-bold flex items-center justify-center shadow';
+          badge.setAttribute('aria-hidden', 'true');
+          badge.style.display = 'none';
+          openBtn.appendChild(badge);
+        }
+        return badge;
+      };
+      const syncChatBadge = () => {
+        const badge = ensureChatBadge();
+        if (!badge) return;
+        const panelOpen = panel && !panel.hidden;
+        if (panelOpen) seenSupportCount = countSupportMsgs();
+        const unread = Math.max(0, countSupportMsgs() - seenSupportCount);
+        badge.style.display = unread > 0 ? '' : 'none';
+        if (unread > 0) badge.textContent = String(unread).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      };
+      window.addEventListener('storage', (ev) => {
+        if (ev.key !== MSGS_KEY) return;
+        renderAllStored();
+        syncChatBadge();
+      });
+      openBtn.addEventListener('click', () => { setTimeout(syncChatBadge, 0); });
+      syncChatBadge();
+
       openBtn.addEventListener('click', () => {
         panel.hidden = !panel.hidden;
         if (!panel.hidden) {
@@ -2215,7 +2255,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const restart = () => {
         if (timer) clearInterval(timer);
         timer = null;
-        if (slides.length > 1) timer = setInterval(() => go(idx + 1), 5500);
+        if (slides.length > 1) timer = setInterval(() => go(idx + 1), 10000);
       };
       const go = (n) => {
         idx = ((n % slides.length) + slides.length) % slides.length;
@@ -2232,6 +2272,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             d.removeAttribute('aria-current');
           }
         });
+        const progressEl = document.getElementById('hero-progress');
+        if (progressEl) { progressEl.classList.remove('hero-progress-run'); void progressEl.offsetWidth; progressEl.classList.add('hero-progress-run'); }
         restart();
       };
 
@@ -2240,8 +2282,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (prevBtn) prevBtn.addEventListener('click', () => go(idx - 1));
       if (nextBtn) nextBtn.addEventListener('click', () => go(idx + 1));
 
-      slider.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); timer = null; });
-      slider.addEventListener('mouseleave', restart);
+      slider.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); timer = null; const p = document.getElementById('hero-progress'); if (p) p.style.animationPlayState = 'paused'; });
+      slider.addEventListener('mouseleave', () => go(idx));
 
       let touchStartX = null;
       slider.addEventListener('touchstart', (ev) => { touchStartX = ev.touches[0].clientX; }, { passive: true });

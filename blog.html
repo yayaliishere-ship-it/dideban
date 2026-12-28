@@ -521,6 +521,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         saved.forEach((m) => appendMsg(m.role, m.text, false));
       }
 
+      /* Live sync: admin panel replies appear instantly in this chat (same browser, other tabs) */
+      const renderAllStored = () => {
+        messagesEl.innerHTML = '';
+        loadMsgs().forEach((m) => appendMsg(m.role, m.text, false));
+      };
+      const countSupportMsgs = () => loadMsgs().filter((m) => m.role !== 'user').length;
+      let seenSupportCount = countSupportMsgs();
+      const ensureChatBadge = () => {
+        let badge = document.getElementById('chat-unread-badge');
+        if (!badge && openBtn) {
+          badge = document.createElement('span');
+          badge.id = 'chat-unread-badge';
+          badge.className = 'absolute -top-1 -left-1 min-w-5 h-5 px-1 rounded-full bg-light-primary text-white text-xs font-bold flex items-center justify-center shadow';
+          badge.setAttribute('aria-hidden', 'true');
+          badge.style.display = 'none';
+          openBtn.appendChild(badge);
+        }
+        return badge;
+      };
+      const syncChatBadge = () => {
+        const badge = ensureChatBadge();
+        if (!badge) return;
+        const panelOpen = panel && !panel.hidden;
+        if (panelOpen) seenSupportCount = countSupportMsgs();
+        const unread = Math.max(0, countSupportMsgs() - seenSupportCount);
+        badge.style.display = unread > 0 ? '' : 'none';
+        if (unread > 0) badge.textContent = String(unread).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      };
+      window.addEventListener('storage', (ev) => {
+        if (ev.key !== MSGS_KEY) return;
+        renderAllStored();
+        syncChatBadge();
+      });
+      openBtn.addEventListener('click', () => { setTimeout(syncChatBadge, 0); });
+      syncChatBadge();
+
       openBtn.addEventListener('click', () => {
         panel.hidden = !panel.hidden;
         if (!panel.hidden) {
