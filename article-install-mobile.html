@@ -194,19 +194,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Navigation Links -->
         <nav aria-label="منوی اصلی" class="hidden md:flex items-center gap-gutter-xl">
-          <a href="products.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">همه محصولات</span></a>
-          <a href="index.html#packages" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">پکیج‌های آماده</span>
-          </a>
-          <a href="index.html#cameras" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">دوربین‌ها</span>
-          </a>
-          <a href="index.html#cameras" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">دستگاه ضبط NVR</span>
-          </a>
-          <a href="index.html#setup-guide" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">راهنمای نصب</span>
-          </a>
+          <div class="relative" id="categories-dropdown-wrap">
+            <button type="button" id="categories-menu-btn" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+              دسته بندی کالاها
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="categories-dropdown" hidden class="absolute top-full right-0 mt-gutter-sm w-60 rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest shadow-2xl p-gutter-xs z-50">
+              <a href="products.html" class="flex items-center gap-gutter-sm rounded-xl px-gutter-md py-3 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors"><span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">grid_view</span>همه محصولات</a>
+              <a href="index.html#packages" class="flex items-center gap-gutter-sm rounded-xl px-gutter-md py-3 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors"><span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">inventory_2</span>پکیج آماده</a>
+              <a href="index.html#cameras" class="flex items-center gap-gutter-sm rounded-xl px-gutter-md py-3 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors"><span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">videocam</span>دوربین‌ها</a>
+              <a href="index.html#cameras" class="flex items-center gap-gutter-sm rounded-xl px-gutter-md py-3 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors"><span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">dns</span>دستگاه ضبط NVR</a>
+              <a href="index.html#setup-guide" class="flex items-center gap-gutter-sm rounded-xl px-gutter-md py-3 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors"><span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">build</span>راهنمای نصب</a>
+            </div>
+          </div>
           <a href="about.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
             <span data-design-text-token="label-lg">درباره ما</span>
           </a>
@@ -877,6 +878,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         });
       } catch (err) {}
+    })();
+  </script>
+<script>
+    /* Categories dropdown (header) */
+    (function () {
+      var btn = document.getElementById('categories-menu-btn');
+      var menu = document.getElementById('categories-dropdown');
+      var wrap = document.getElementById('categories-dropdown-wrap');
+      if (!btn || !menu || !wrap) return;
+      var setOpen = function (open) {
+        menu.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+      };
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        setOpen(menu.hidden);
+      });
+      document.addEventListener('click', function (ev) {
+        if (!menu.hidden && !wrap.contains(ev.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') setOpen(false);
+      });
+      menu.addEventListener('click', function (ev) {
+        if (ev.target.closest && ev.target.closest('a')) setOpen(false);
+      });
     })();
   </script>
 </body></html>
