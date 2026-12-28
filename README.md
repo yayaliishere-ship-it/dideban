@@ -35,7 +35,7 @@ bullet-camera-5mp.html      ← صفحه دوربین بولت ۵ مگاپیکس
 dome-camera-night.html      ← صفحه دوربین دام دید در شب رنگی
 wifi-360-camera.html        ← صفحه دوربین وای‌فای چرخشی ۳۶۰ درجه
 nvr-8ch-4k.html             ← صفحه دستگاه NVR هشت کانال 4K (۱۰٪ تخفیف)
-images/wifi-360-camera.png  ← عکس دوربین وای‌فای
+images/wifi-360-camera.webp  ← عکس دوربین وای‌فای
 trust.html                  ← اعتماد و ضمانت‌ها، شرایط فروش/گارانتی/بازگشت و تماس با ما
 blog.html                   ← مجله و فهرست مقالات آموزشی
 article-*.html              ← مقالات آموزشی (راهنمای خرید، نصب و موبایل، IP و آنالوگ)
@@ -45,7 +45,7 @@ account.html                ← حساب کاربری: پروفایل، تنظی
 orders.html                 ← سفارش‌های من (بر اساس شماره موبایل)
 consultation.html           ← صفحه درخواست مشاوره رایگان نصب (فرم کامل؛ ثبت در پنل مدیریت)
 images/gallery/*.jpg        ← عکس‌های گالری صفحات محصولات (نصب، دفتر، فروشگاه، پارکینگ و...)
-images/christmas-welcome.jpg ← عکس پاپ‌آپ تبریک کریسمس
+images/christmas-welcome.webp ← عکس پاپ‌آپ تبریک کریسمس
 sitemap.xml / robots.txt    ← فایل‌های سئو برای موتورهای جستجو
 .nojekyll                   ← انتشار مستقیم روی GitHub Pages
 README.md                   ← همین راهنما
