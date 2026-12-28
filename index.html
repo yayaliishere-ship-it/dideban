@@ -284,6 +284,139 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </aside>
 
     <main class="flex-1">
+    <style>
+      #home-hero-slider [data-hero-slide] { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s ease; pointer-events: none; z-index: 1; }
+      #home-hero-slider [data-hero-slide].is-active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 2; }
+      #home-hero-slider [data-hero-dot] { transition: all .3s ease; }
+    </style>
+    <section id="home-hero-slider" class="relative overflow-hidden min-h-[460px] md:min-h-[400px] bg-light-surface-container-low" aria-label="بنرهای اصلی فروشگاه" aria-roledescription="carousel">
+        <div data-hero-slide class="absolute inset-0 is-active" role="group" aria-label="تبریک کریسمس و تخفیف‌های جشنواره">
+          <img src="images/christmas-welcome.jpg" alt="تبریک کریسمس فروشگاه دیده‌بان" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-red-950/55 to-transparent"></div>
+          <div class="relative z-10 h-full max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col items-start justify-center gap-gutter-md text-white">
+            <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-label text-label-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">celebration</span>جشنواره کریسمس دیده‌بان</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg leading-tight">کریسمس مبارک 🎄</h2>
+            <p class="font-body text-body-lg text-red-50 max-w-xl">تا ۱۵٪ تخفیف روی پکیج‌ها و دوربین‌های مداربسته به همین مناسبت؛ با کد <strong class="font-mono" dir="ltr">XMAS15</strong> در سبد خرید، ۱۵٪ تخفیف اضافه بگیرید.</p>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <a href="products.html" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">مشاهده محصولات تخفیف‌دار</a>
+              <a href="consultation.html" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border-2 border-white/80 text-white px-gutter-lg py-3 font-label text-label-lg hover:bg-white/10 transition-colors">درخواست مشاوره رایگان</a>
+            </div>
+          </div>
+        </div>
+        <div data-hero-slide data-slug="package-4cam-office-4k" class="absolute inset-0" role="group" aria-label="پکیج ۴ دوربین تحت شبکه 4K دفتر کار">
+          <div class="h-full grid md:grid-cols-2">
+            <div class="relative h-44 md:h-full overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDg0ywpPE8gIg3Mlfn_g4xqYly7n8VqeszQp0JSAfpJnCSWAggzkf9NyV5mLqTWBcVgJfiiAUw41-21wqJaidilF3BEqHclQBra-ZYakg47OWkcYQ8fn622448jKpdmwEI65WbUmxJk_XT2iFuiSwTeBlTqQOKqM3QnTRT79qy7j9ybKIUm8UWqxBCtKTj_aJEO9kQdF6iaNb3jSTgX6GiNEjGxXndkis8qXNjLsHo4qzMB7BGoUkW4EA" alt="پکیج ۴ دوربین تحت شبکه 4K دفتر کار" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col items-start justify-center gap-gutter-sm p-gutter-lg lg:p-gutter-xl text-white" style="background:linear-gradient(135deg,#450a0a 0%,#7f1d1d 45%,#991b1b 100%)">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-amber-400 text-red-950 px-3 py-1 font-label text-label-lg font-bold" data-hero-pct>٪۱۵ تخفیف</span>
+              <h3 class="font-headline text-headline-md lg:text-headline-lg leading-snug">پکیج ۴ دوربین تحت شبکه 4K دفتر کار</h3>
+              <span class="font-mono text-mono-sm text-red-200" dir="ltr">KIT-O4-4K</span>
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <span class="font-body text-body-md text-red-200 line-through tabular-nums" data-old-for>۲۲,۲۰۰,۰۰۰ تومان</span>
+                <strong class="font-headline text-headline-md lg:text-headline-lg tabular-nums" data-price-for>۱۸,۹۰۰,۰۰۰ تومان</strong>
+              </div>
+              <p class="font-body text-body-md text-red-100">گارانتی ۲۴ ماهه · ارسال رایگان · آماده نصب</p>
+              <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                <a href="package-4cam-office-4k.html" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-white text-red-900 px-gutter-lg py-3 font-label text-label-lg hover:bg-red-50 transition-colors">مشاهده و خرید</a>
+                <button type="button" class="hero-add-btn inline-flex items-center justify-center gap-gutter-sm rounded-full border-2 border-white/80 text-white px-gutter-lg py-3 font-label text-label-lg hover:bg-white/10 transition-colors" data-name="پکیج ۴ دوربین تحت شبکه 4K دفتر کار" data-price="18900000" data-slug="package-4cam-office-4k">افزودن به سبد خرید</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-hero-slide data-slug="package-4cam-shop" class="absolute inset-0" role="group" aria-label="پکیج ۴ دوربین مغازه و صندوق">
+          <div class="h-full grid md:grid-cols-2">
+            <div class="relative h-44 md:h-full overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5audbCqVC4xRKfnU4gkF0Lfgf0szbvphrFQr4lSBd4j3ijUqKUA4f7uFYr2x0u9eaPrTbIg-XSnzniDjZYCN-AEe9KEx26w8HncFyU6fvA7v589NJmDNpLkqILB0gb1rBEVi0CTw607b30WkSI-71aPeFCArX-G8LPPYVKlL3SuvHMWfE1U3HzErNV7APKJGazXNuwn61wtlNqv7su-Cc2Pz4WuG_V4TfSLa4lXeOI-dgmt36a-FK" alt="پکیج ۴ دوربین مغازه و صندوق" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col items-start justify-center gap-gutter-sm p-gutter-lg lg:p-gutter-xl text-white" style="background:linear-gradient(135deg,#450a0a 0%,#7f1d1d 45%,#991b1b 100%)">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-amber-400 text-red-950 px-3 py-1 font-label text-label-lg font-bold" data-hero-pct>٪۱۵ تخفیف</span>
+              <h3 class="font-headline text-headline-md lg:text-headline-lg leading-snug">پکیج ۴ دوربین مغازه و صندوق</h3>
+              <span class="font-mono text-mono-sm text-red-200" dir="ltr">KIT-S4-5MP</span>
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <span class="font-body text-body-md text-red-200 line-through tabular-nums" data-old-for>۱۵,۰۵۰,۰۰۰ تومان</span>
+                <strong class="font-headline text-headline-md lg:text-headline-lg tabular-nums" data-price-for>۱۲,۸۰۰,۰۰۰ تومان</strong>
+              </div>
+              <p class="font-body text-body-md text-red-100">گارانتی ۲۴ ماهه · ارسال رایگان · آماده نصب</p>
+              <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                <a href="package-4cam-shop.html" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-white text-red-900 px-gutter-lg py-3 font-label text-label-lg hover:bg-red-50 transition-colors">مشاهده و خرید</a>
+                <button type="button" class="hero-add-btn inline-flex items-center justify-center gap-gutter-sm rounded-full border-2 border-white/80 text-white px-gutter-lg py-3 font-label text-label-lg hover:bg-white/10 transition-colors" data-name="پکیج ۴ دوربین مغازه و صندوق" data-price="12800000" data-slug="package-4cam-shop">افزودن به سبد خرید</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-hero-slide data-slug="package-2cam-apartment" class="absolute inset-0" role="group" aria-label="پکیج ۲ دوربین آپارتمان و پارکینگ">
+          <div class="h-full grid md:grid-cols-2">
+            <div class="relative h-44 md:h-full overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDI5odYe4ICbkeXc7gWFB9enKVpB_fAYf4z6v_13r19Qgbr0nYe_3S3wbX9JjPSJ83r1sufFdidUiQ4w0pScekG3le8loJkYwit1w-lT2od2V1MHiHm4253rxz3wtFe49OegqBCPKIXNuUkqH8nVI3CY7rZNe8C8XsJKNjL_F5EP8VSEBDIoEmNIlQnRBB_RhlhOigxvLucvqJ5aLqp9iKhKrdIgm6P8ZYjFh4Vjj6cwuK2kP0Ij4M4clM" alt="پکیج ۲ دوربین آپارتمان و پارکینگ" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col items-start justify-center gap-gutter-sm p-gutter-lg lg:p-gutter-xl text-white" style="background:linear-gradient(135deg,#450a0a 0%,#7f1d1d 45%,#991b1b 100%)">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-amber-400 text-red-950 px-3 py-1 font-label text-label-lg font-bold" data-hero-pct>٪۱۲ تخفیف</span>
+              <h3 class="font-headline text-headline-md lg:text-headline-lg leading-snug">پکیج ۲ دوربین آپارتمان و پارکینگ</h3>
+              <span class="font-mono text-mono-sm text-red-200" dir="ltr">KIT-H2-2MP</span>
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <span class="font-body text-body-md text-red-200 line-through tabular-nums" data-old-for>۸,۴۶۰,۰۰۰ تومان</span>
+                <strong class="font-headline text-headline-md lg:text-headline-lg tabular-nums" data-price-for>۷,۴۵۰,۰۰۰ تومان</strong>
+              </div>
+              <p class="font-body text-body-md text-red-100">گارانتی ۲۴ ماهه · ارسال رایگان · آماده نصب</p>
+              <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                <a href="package-2cam-apartment.html" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-white text-red-900 px-gutter-lg py-3 font-label text-label-lg hover:bg-red-50 transition-colors">مشاهده و خرید</a>
+                <button type="button" class="hero-add-btn inline-flex items-center justify-center gap-gutter-sm rounded-full border-2 border-white/80 text-white px-gutter-lg py-3 font-label text-label-lg hover:bg-white/10 transition-colors" data-name="پکیج ۲ دوربین آپارتمان و پارکینگ" data-price="7450000" data-slug="package-2cam-apartment">افزودن به سبد خرید</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-hero-slide data-slug="nvr-8ch-4k" class="absolute inset-0" role="group" aria-label="دستگاه ضبط NVR هشت کانال 4K">
+          <div class="h-full grid md:grid-cols-2">
+            <div class="relative h-44 md:h-full overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDg0ywpPE8gIg3Mlfn_g4xqYly7n8VqeszQp0JSAfpJnCSWAggzkf9NyV5mLqTWBcVgJfiiAUw41-21wqJaidilF3BEqHclQBra-ZYakg47OWkcYQ8fn622448jKpdmwEI65WbUmxJk_XT2iFuiSwTeBlTqQOKqM3QnTRT79qy7j9ybKIUm8UWqxBCtKTj_aJEO9kQdF6iaNb3jSTgX6GiNEjGxXndkis8qXNjLsHo4qzMB7BGoUkW4EA" alt="دستگاه ضبط NVR هشت کانال 4K" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col items-start justify-center gap-gutter-sm p-gutter-lg lg:p-gutter-xl text-white" style="background:linear-gradient(135deg,#450a0a 0%,#7f1d1d 45%,#991b1b 100%)">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-amber-400 text-red-950 px-3 py-1 font-label text-label-lg font-bold" data-hero-pct>٪۱۰ تخفیف</span>
+              <h3 class="font-headline text-headline-md lg:text-headline-lg leading-snug">دستگاه ضبط NVR هشت کانال 4K</h3>
+              <span class="font-mono text-mono-sm text-red-200" dir="ltr">DB-NVR8 · 4K H.265+</span>
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <span class="font-body text-body-md text-red-200 line-through tabular-nums" data-old-for>۴,۶۱۰,۰۰۰ تومان</span>
+                <strong class="font-headline text-headline-md lg:text-headline-lg tabular-nums" data-price-for>۴,۱۵۰,۰۰۰ تومان</strong>
+              </div>
+              <p class="font-body text-body-md text-red-100">گارانتی ۲۴ ماهه · ارسال رایگان · آماده نصب</p>
+              <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                <a href="nvr-8ch-4k.html" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-white text-red-900 px-gutter-lg py-3 font-label text-label-lg hover:bg-red-50 transition-colors">مشاهده و خرید</a>
+                <button type="button" class="hero-add-btn inline-flex items-center justify-center gap-gutter-sm rounded-full border-2 border-white/80 text-white px-gutter-lg py-3 font-label text-label-lg hover:bg-white/10 transition-colors" data-name="دستگاه ضبط NVR هشت کانال 4K" data-price="4150000" data-slug="nvr-8ch-4k">افزودن به سبد خرید</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-hero-slide data-slug="bullet-camera-5mp" class="absolute inset-0" role="group" aria-label="دوربین بولت ۵ مگاپیکسل فضای باز">
+          <div class="h-full grid md:grid-cols-2">
+            <div class="relative h-44 md:h-full overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5audbCqVC4xRKfnU4gkF0Lfgf0szbvphrFQr4lSBd4j3ijUqKUA4f7uFYr2x0u9eaPrTbIg-XSnzniDjZYCN-AEe9KEx26w8HncFyU6fvA7v589NJmDNpLkqILB0gb1rBEVi0CTw607b30WkSI-71aPeFCArX-G8LPPYVKlL3SuvHMWfE1U3HzErNV7APKJGazXNuwn61wtlNqv7su-Cc2Pz4WuG_V4TfSLa4lXeOI-dgmt36a-FK" alt="دوربین بولت ۵ مگاپیکسل فضای باز" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col items-start justify-center gap-gutter-sm p-gutter-lg lg:p-gutter-xl text-white" style="background:linear-gradient(135deg,#450a0a 0%,#7f1d1d 45%,#991b1b 100%)">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-amber-400 text-red-950 px-3 py-1 font-label text-label-lg font-bold" data-hero-pct>٪۱۰ تخفیف</span>
+              <h3 class="font-headline text-headline-md lg:text-headline-lg leading-snug">دوربین بولت ۵ مگاپیکسل فضای باز</h3>
+              <span class="font-mono text-mono-sm text-red-200" dir="ltr">DB-B50 · IP67</span>
+              <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                <span class="font-body text-body-md text-red-200 line-through tabular-nums" data-old-for>۲,۶۴۰,۰۰۰ تومان</span>
+                <strong class="font-headline text-headline-md lg:text-headline-lg tabular-nums" data-price-for>۲,۳۸۰,۰۰۰ تومان</strong>
+              </div>
+              <p class="font-body text-body-md text-red-100">گارانتی ۲۴ ماهه · ارسال رایگان · آماده نصب</p>
+              <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                <a href="bullet-camera-5mp.html" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-white text-red-900 px-gutter-lg py-3 font-label text-label-lg hover:bg-red-50 transition-colors">مشاهده و خرید</a>
+                <button type="button" class="hero-add-btn inline-flex items-center justify-center gap-gutter-sm rounded-full border-2 border-white/80 text-white px-gutter-lg py-3 font-label text-label-lg hover:bg-white/10 transition-colors" data-name="دوربین بولت ۵ مگاپیکسل فضای باز" data-price="2380000" data-slug="bullet-camera-5mp">افزودن به سبد خرید</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      <button type="button" id="hero-prev-btn" aria-label="بنر قبلی" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 text-white backdrop-blur flex items-center justify-center transition-colors">
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+      </button>
+      <button type="button" id="hero-next-btn" aria-label="بنر بعدی" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 text-white backdrop-blur flex items-center justify-center transition-colors">
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+      </button>
+      <div data-hero-dots class="absolute bottom-4 inset-x-0 z-20 flex items-center justify-center gap-gutter-xs" role="tablist" aria-label="انتخاب بنر"></div>
+    </section>
+
 
       <!-- Guided Home/Shop Selector Hero -->
       <section class="py-12 lg:py-section bg-light-surface">
@@ -2028,6 +2161,125 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       menu.addEventListener('click', function (ev) {
         if (ev.target.closest && ev.target.closest('a')) setOpen(false);
       });
+    })();
+  </script>
+<script>
+    /* Homepage hero slider */
+    (function () {
+      const slider = document.getElementById('home-hero-slider');
+      if (!slider) return;
+      const FA = '۰۱۲۳۴۵۶۷۸۹';
+      const toFa = (n) => String(n).replace(/\d/g, (d) => FA[d]);
+      const toFaPrice = (n) => String(Math.round(Number(n) || 0).toLocaleString('en-US')).replace(/\d/g, (d) => FA[d]);
+
+      /* Admin overrides: prices + visibility */
+      let overrides = {};
+      try { overrides = JSON.parse(localStorage.getItem('dideban_admin_products_v1') || '{}') || {}; } catch (err) {}
+      slider.querySelectorAll('[data-hero-slide][data-slug]').forEach((slide) => {
+        const slug = slide.getAttribute('data-slug');
+        const ov = overrides[slug];
+        if (!ov) return;
+        if (ov.active === false) { slide.hidden = true; return; }
+        const priceEl = slide.querySelector('[data-price-for]');
+        const oldEl = slide.querySelector('[data-old-for]');
+        const pctEl = slide.querySelector('[data-hero-pct]');
+        const price = typeof ov.price === 'number' ? ov.price : null;
+        const oldPrice = typeof ov.oldPrice === 'number' ? ov.oldPrice : null;
+        if (priceEl && price !== null) priceEl.textContent = toFaPrice(price) + ' تومان';
+        if (oldEl && oldPrice !== null) {
+          if (price !== null && oldPrice > price) oldEl.textContent = toFaPrice(oldPrice) + ' تومان';
+          else if (price === null) oldEl.textContent = toFaPrice(oldPrice) + ' تومان';
+          else oldEl.style.display = 'none';
+        }
+        if (pctEl && price !== null && oldPrice !== null && oldPrice > price) {
+          pctEl.textContent = '٪' + toFa(Math.round((oldPrice - price) / oldPrice * 100)) + ' تخفیف';
+        }
+      });
+
+      const slides = [...slider.querySelectorAll('[data-hero-slide]')].filter((s) => !s.hidden);
+      const dotsWrap = slider.querySelector('[data-hero-dots]');
+      if (!slides.length) return;
+      let idx = 0;
+      let timer = null;
+
+      slides.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-hero-dot', '');
+        b.setAttribute('aria-label', 'بنر ' + toFa(i + 1));
+        b.className = 'w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white/80';
+        b.addEventListener('click', () => go(i));
+        dotsWrap.appendChild(b);
+      });
+
+      const restart = () => {
+        if (timer) clearInterval(timer);
+        timer = null;
+        if (slides.length > 1) timer = setInterval(() => go(idx + 1), 5500);
+      };
+      const go = (n) => {
+        idx = ((n % slides.length) + slides.length) % slides.length;
+        slides.forEach((s, i) => {
+          s.classList.toggle('is-active', i === idx);
+          s.setAttribute('aria-hidden', i === idx ? 'false' : 'true');
+        });
+        [...dotsWrap.children].forEach((d, i) => {
+          if (i === idx) {
+            d.className = 'w-7 h-2.5 rounded-full bg-white';
+            d.setAttribute('aria-current', 'true');
+          } else {
+            d.className = 'w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white/80';
+            d.removeAttribute('aria-current');
+          }
+        });
+        restart();
+      };
+
+      const prevBtn = document.getElementById('hero-prev-btn');
+      const nextBtn = document.getElementById('hero-next-btn');
+      if (prevBtn) prevBtn.addEventListener('click', () => go(idx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => go(idx + 1));
+
+      slider.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); timer = null; });
+      slider.addEventListener('mouseleave', restart);
+
+      let touchStartX = null;
+      slider.addEventListener('touchstart', (ev) => { touchStartX = ev.touches[0].clientX; }, { passive: true });
+      slider.addEventListener('touchend', (ev) => {
+        if (touchStartX === null) return;
+        const dx = ev.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+        touchStartX = null;
+      }, { passive: true });
+
+      slider.querySelectorAll('.hero-add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-name');
+          const slug = btn.getAttribute('data-slug');
+          const ov = overrides[slug];
+          const price = (ov && typeof ov.price === 'number') ? ov.price : (parseInt(btn.getAttribute('data-price'), 10) || 0);
+          try {
+            const cart = JSON.parse(localStorage.getItem('dideban_cart_v1') || '[]');
+            const arr = Array.isArray(cart) ? cart : [];
+            const ex = arr.find((i) => i.name === name);
+            if (ex) ex.qty = (ex.qty || 0) + 1;
+            else arr.push({ name: name, price: price, qty: 1 });
+            localStorage.setItem('dideban_cart_v1', JSON.stringify(arr));
+            const badge = document.getElementById('cart-count-badge');
+            if (badge) {
+              const span = badge.querySelector('span');
+              const total = arr.reduce((s, i) => s + (i.qty || 0), 0);
+              if (span) span.textContent = toFa(total);
+              badge.style.display = total > 0 ? '' : 'none';
+            }
+          } catch (err) {}
+          const oldText = btn.textContent;
+          btn.textContent = 'به سبد اضافه شد ✓';
+          setTimeout(() => { btn.textContent = oldText; }, 1600);
+        });
+      });
+
+      go(0);
     })();
   </script>
 </body></html>
