@@ -132,12 +132,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <meta name="robots" content="noindex, nofollow">
 </head>
+
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
 
   <!-- Admin login gate -->
   <main id="admin-gate" class="flex-1 flex items-center justify-center px-gutter-lg py-section">
     <div class="w-full max-w-md flex flex-col items-center gap-gutter-md text-center bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-xl shadow-lg">
-      <span class="w-16 h-16 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center">
+      <span class="w-16 h-16 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center">
         <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">lock</span>
       </span>
       <h1 class="font-headline text-headline-md text-light-on-surface">پنل مدیریت دیده‌بان</h1>
@@ -172,92 +173,270 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span> خروج
         </button>
       </div>
-      <nav class="max-w-7xl mx-auto px-gutter-lg pb-gutter-sm flex flex-wrap gap-gutter-xs" aria-label="بخش‌های پنل">
-        <button type="button" class="admin-tab rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg" data-tab="dashboard">داشبورد</button>
-        <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="products">محصولات و قیمت‌ها</button>
-        <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="orders">سفارش‌ها</button>
-        <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="reviews">نظرات کاربران</button>
-        <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="chats">گفتگوهای چت</button>
+      <nav class="max-w-7xl mx-auto px-gutter-lg pb-gutter-sm flex flex-col gap-gutter-sm" aria-label="بخش‌های پنل">
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" class="admin-tab rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg" data-tab="dashboard">داشبورد</button>
+          <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="products">محصولات و قیمت‌ها</button>
+          <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="orders">سفارش‌ها</button>
+          <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="reviews">نظرات کاربران</button>
+          <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="chats">گفتگوهای چت</button>
+          <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="customers">مشتریان و درخواست‌ها</button>
+          <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="festival">تخفیف و جشنواره</button>
+          <button type="button" class="admin-tab rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-tab="backup">خروجی و بکاپ</button>
+        </div>
+        <div class="relative max-w-md">
+          <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="admin-global-search" type="search" placeholder="جستجوی سراسری در سفارش‌ها، نظرات، مشتریان و گفتگوها…" aria-label="جستجوی سراسری پنل" class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-xl py-2 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+        </div>
       </nav>
     </header>
 
     <main class="max-w-7xl mx-auto w-full px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
 
+      <!-- Dashboard -->
       <section id="tab-dashboard" class="admin-section flex flex-col gap-gutter-lg">
         <h2 class="font-headline text-headline-md text-light-on-surface">داشبورد فروشگاه</h2>
         <div class="grid grid-cols-2 lg:grid-cols-3 gap-gutter-md">
           <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">تعداد محصولات</span><strong id="stat-products" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
           <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">محصولات فعال</span><strong id="stat-active" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">رو به اتمام (۵ عدد یا کمتر)</span><strong id="stat-lowstock" class="font-headline text-headline-md text-amber-600 tabular-nums">۰</strong></div>
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">سفارش‌های ثبت‌شده در این دستگاه</span><strong id="stat-orders" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">نظرات کاربران در این دستگاه</span><strong id="stat-reviews" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">رو به اتمام (۵ عدد یا کمتر)</span><strong id="stat-lowstock" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">سفارش‌های ثبت‌شده</span><strong id="stat-orders" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">نظرات کاربران</span><strong id="stat-reviews" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
           <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">اقلام سبد خرید فعلی</span><strong id="stat-cart" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">جمع مبلغ فروش (تومان)</span><strong id="stat-sales-total" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">سفارش امروز</span><strong id="stat-orders-today" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">سفارش ۷ روز اخیر</span><strong id="stat-orders-week" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">درخواست مشاوره</span><strong id="stat-consults" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">عضو خبرنامه</span><strong id="stat-newsletter" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">خبرم کن (ناموجودها)</span><strong id="stat-notify" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">کاربران ثبت‌نامی</span><strong id="stat-users" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
         </div>
-        <div class="bg-light-secondary-container text-light-on-secondary-container rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md">
-          <p><strong>توجه:</strong> این پنل نسخه استاتیک سایت است و داده‌ها (قیمت/موجودی، سفارش‌ها، نظرات و گفتگوها) در حافظه مرورگر همین دستگاه ذخیره می‌شوند. برای مدیریت واقعی از راه دور و بین همه کاربران، باید به دیتابیس و احراز هویت سمت سرور وصل شود.</p>
-          <p>آدرس این پنل را فقط خودتان داشته باشید و در هیچ‌کجای سایت لینک نشده است.</p>
-        </div>
-        <div>
-          <button type="button" id="admin-export-btn" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span> دانلود خروجی داده‌ها (JSON)
-          </button>
-        </div>
-      </section>
 
-      <section id="tab-products" class="admin-section flex-col gap-gutter-md" hidden>
-        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-          <h2 class="font-headline text-headline-md text-light-on-surface">محصولات، قیمت و موجودی</h2>
-          <div class="flex flex-wrap gap-gutter-sm">
-            <button type="button" id="admin-save-all-btn" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity">ذخیره همه</button>
-            <button type="button" id="admin-reset-products-btn" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors">بازنشانی به پیش‌فرض</button>
+        <div class="grid lg:grid-cols-2 gap-gutter-lg items-start">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface">فروش ۷ روز اخیر</h3>
+            <div id="admin-week-chart" class="flex items-end gap-gutter-sm h-40" role="img" aria-label="نمودار فروش هفت روز اخیر"></div>
+            <p class="font-body text-body-md text-light-on-surface-variant">مبلغ فروش هر روز (تومان). سفارش‌های قدیمی‌تر از ۷ روز در نمودار نیامده‌اند.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface">پرفروش‌ترین محصولات</h3>
+            <ol id="admin-top-products" class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant"></ol>
           </div>
         </div>
-        <p class="font-body text-body-md text-light-on-surface-variant">قیمت قبل از تخفیف را «۰» بگذارید تا خط‌خورده نمایش داده نشود. غیرفعال کردن محصول، آن را از صفحه اصلی و صفحه محصول مخفی/غیرقابل خرید می‌کند (در همین دستگاه).</p>
-        <p id="admin-products-msg" role="status" hidden class="font-body text-body-md text-light-secondary"></p>
-        <div class="overflow-x-auto rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest">
-          <table class="w-full border-collapse min-w-[760px]">
+
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" id="admin-export-btn" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span> خروجی کامل داده‌ها (JSON)
+          </button>
+          <button type="button" id="admin-export-orders-csv-top" class="inline-flex items-center gap-gutter-sm rounded-full border border-light-outline-variant px-gutter-lg py-3 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">table</span> خروجی سفارش‌ها (CSV)
+          </button>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant">توجه: داده‌های این پنل (سفارش‌ها، نظرات، پیام‌ها و…) در حافظه مرورگر **همین دستگاه** ذخیره می‌شوند. برای دیدن داده‌های مشتریان واقعی روی دستگاه‌های دیگر، سایت نیاز به بک‌اند/دیتابیس دارد.</p>
+      </section>
+
+      <!-- Products -->
+      <section id="tab-products" class="admin-section flex flex-col gap-gutter-lg" hidden>
+        <h2 class="font-headline text-headline-md text-light-on-surface">محصولات، قیمت و موجودی</h2>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl overflow-x-auto">
+          <table class="w-full text-start min-w-[720px]">
             <thead>
-              <tr class="bg-light-surface-container-low">
-                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">کالا</th>
-                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">قیمت فعلی (تومان)</th>
-                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">قیمت قبل تخفیف</th>
-                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">موجودی انبار</th>
-                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">فعال</th>
-                <th class="px-gutter-md py-gutter-sm text-start font-title text-title-md text-light-on-surface">ذخیره</th>
+              <tr class="font-label text-label-lg text-light-on-surface-variant">
+                <th class="px-gutter-md py-gutter-sm text-start">محصول</th>
+                <th class="px-gutter-md py-gutter-sm text-start">قیمت (تومان)</th>
+                <th class="px-gutter-md py-gutter-sm text-start">قیمت قبلی (تومان)</th>
+                <th class="px-gutter-md py-gutter-sm text-start">موجودی</th>
+                <th class="px-gutter-md py-gutter-sm text-start">فعال</th>
+                <th class="px-gutter-md py-gutter-sm text-start">ذخیره</th>
               </tr>
             </thead>
             <tbody id="admin-products-body"></tbody>
           </table>
         </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" id="admin-save-all-btn" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">ذخیره همه</button>
+          <button type="button" id="admin-reset-products-btn" class="inline-flex items-center gap-gutter-sm rounded-full border border-light-outline-variant px-gutter-lg py-3 font-label text-label-lg hover:border-light-error hover:text-light-error transition-colors">بازنشانی به پیش‌فرض</button>
+        </div>
+        <p id="admin-products-msg" role="status" class="font-body text-body-md text-light-secondary"></p>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-md text-light-on-surface">افزودن محصول جدید</h3>
+          <div class="grid md:grid-cols-2 gap-gutter-md">
+            <div><label for="cp-name" class="font-label text-label-lg text-light-on-surface">نام محصول *</label><input id="cp-name" type="text" placeholder="مثلاً دوربین بولت ۲ مگاپیکسل اقتصادی" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <div><label for="cp-cat" class="font-label text-label-lg text-light-on-surface">دسته‌بندی</label>
+              <select id="cp-cat" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+                <option value="پکیج آماده">پکیج آماده</option>
+                <option value="دوربین مداربسته">دوربین مداربسته</option>
+                <option value="دستگاه ضبط">دستگاه ضبط</option>
+                <option value="سایر">سایر</option>
+              </select>
+            </div>
+            <div><label for="cp-price" class="font-label text-label-lg text-light-on-surface">قیمت (تومان) *</label><input id="cp-price" type="number" min="0" step="10000" placeholder="۲۳۸۰۰۰۰" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <div><label for="cp-old" class="font-label text-label-lg text-light-on-surface">قیمت قبلی (تومان) — برای تخفیف</label><input id="cp-old" type="number" min="0" step="10000" placeholder="۰ اگر تخفیف ندارد" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <div><label for="cp-stock" class="font-label text-label-lg text-light-on-surface">موجودی انبار</label><input id="cp-stock" type="number" min="0" step="1" value="10" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <div><label for="cp-code" class="font-label text-label-lg text-light-on-surface">کد کالا (اختیاری)</label><input id="cp-code" type="text" placeholder="مثلاً DB-B20" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <div><label for="cp-img-url" class="font-label text-label-lg text-light-on-surface">آدرس عکس (URL)</label><input id="cp-img-url" type="url" placeholder="https://… یا خالی اگر فایل انتخاب می‌کنید" dir="ltr" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <div><label for="cp-img-file" class="font-label text-label-lg text-light-on-surface">یا آپلود عکس محصول</label><input id="cp-img-file" type="file" accept="image/*" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">عکس آپلودشده در حافظه مرورگر ذخیره می‌شود (حجم عکس بهتر است کمتر از ۳۰۰ کیلوبایت باشد). محصول جدید بلافاصله در صفحه «همه محصولات» و صفحه اصلیِ همین مرورگر نمایش داده می‌شود.</p>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="admin-add-custom-btn" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span> افزودن محصول</button>
+            <p id="admin-custom-msg" role="status" class="font-body text-body-md"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-md text-light-on-surface">محصولات اضافه‌شده از پنل</h3>
+          <div id="admin-custom-list" class="flex flex-col gap-gutter-md"></div>
+        </div>
       </section>
 
-      <section id="tab-orders" class="admin-section flex-col gap-gutter-md" hidden>
+      <!-- Orders -->
+      <section id="tab-orders" class="admin-section flex-col gap-gutter-lg" hidden>
         <h2 class="font-headline text-headline-md text-light-on-surface">سفارش‌های ثبت‌شده در این دستگاه</h2>
+        <div class="flex flex-col lg:flex-row gap-gutter-md lg:items-end">
+          <div class="flex-1">
+            <label for="admin-orders-search" class="font-label text-label-lg text-light-on-surface">جستجو در سفارش‌ها</label>
+            <input id="admin-orders-search" type="search" placeholder="نام خریدار، شماره موبایل، کد سفارش یا کالا…" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+          </div>
+          <div>
+            <label for="admin-orders-status-filter" class="font-label text-label-lg text-light-on-surface">وضعیت</label>
+            <select id="admin-orders-status-filter" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+              <option value="">همه وضعیت‌ها</option>
+              <option value="ثبت‌شده">ثبت‌شده</option>
+              <option value="در حال آماده‌سازی">در حال آماده‌سازی</option>
+              <option value="ارسال‌شده">ارسال‌شده</option>
+              <option value="تحویل‌شده">تحویل‌شده</option>
+              <option value="لغوشده">لغوشده</option>
+            </select>
+          </div>
+          <button type="button" id="admin-export-orders-csv" class="inline-flex items-center gap-gutter-sm rounded-full border border-light-outline-variant px-gutter-lg py-3 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">table</span> خروجی CSV سفارش‌ها</button>
+        </div>
+        <p id="admin-orders-msg" role="status" class="font-body text-body-md text-light-secondary"></p>
         <div id="admin-orders-list" class="flex flex-col gap-gutter-md"></div>
       </section>
 
-      <section id="tab-reviews" class="admin-section flex-col gap-gutter-md" hidden>
+      <!-- Reviews -->
+      <section id="tab-reviews" class="admin-section flex-col gap-gutter-lg" hidden>
         <h2 class="font-headline text-headline-md text-light-on-surface">نظرات کاربران</h2>
-        <p class="font-body text-body-md text-light-on-surface-variant">نظراتی که کاربران در این دستگاه ثبت کرده‌اند. نظرهای نمونه پیش‌فرض داخل صفحات محصولات، در این فهرست نمی‌آیند.</p>
+        <p class="font-body text-body-md text-light-on-surface-variant">هر نظر را می‌توانید تأیید یا پنهان کنید (نظرات پنهان در سایت نمایش داده نمی‌شوند)، برایش «پاسخ مدیریت» بنویسید یا کامل حذفش کنید.</p>
         <div id="admin-reviews-list" class="flex flex-col gap-gutter-md"></div>
       </section>
 
-      <section id="tab-chats" class="admin-section flex-col gap-gutter-md" hidden>
+      <!-- Chats -->
+      <section id="tab-chats" class="admin-section flex-col gap-gutter-lg" hidden>
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <h2 class="font-headline text-headline-md text-light-on-surface">گفتگوهای پشتیبانی در این دستگاه</h2>
           <button type="button" id="admin-clear-chat-btn" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg text-light-error hover:border-light-error transition-colors">پاک کردن تاریخچه گفتگو</button>
         </div>
         <p id="admin-chat-user-info" class="font-body text-body-md text-light-on-surface-variant"></p>
-        <div id="admin-chat-messages" class="flex flex-col gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md"></div>
+        <div id="admin-chat-messages" class="flex flex-col gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md min-h-40"></div>
+        <form id="admin-chat-reply-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+          <input id="admin-chat-reply" type="text" placeholder="پاسخ پشتیبانی را بنویسید…" aria-label="متن پاسخ پشتیبانی" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+          <button type="submit" id="admin-chat-send-btn" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span> ارسال پاسخ</button>
+        </form>
+        <p id="admin-chat-msg" role="status" class="font-body text-body-md text-light-secondary"></p>
+        <p class="font-body text-body-md text-light-on-surface-variant">پاسخ شما با نام «پشتیبان» در چت آنلاین همین مرورگر نمایش داده می‌شود.</p>
+      </section>
+
+      <!-- Customers -->
+      <section id="tab-customers" class="admin-section flex-col gap-gutter-lg" hidden>
+        <h2 class="font-headline text-headline-md text-light-on-surface">مشتریان و درخواست‌ها</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">این فهرست‌ها از فرم‌های سایت (مشاوره، خبرنامه، «خبرم کن» و ثبت‌نام کاربران) در همین مرورگر جمع شده‌اند.</p>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface">درخواست‌های مشاوره رایگان</h3>
+            <button type="button" id="admin-export-consults-csv" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">table</span> خروجی CSV</button>
+          </div>
+          <div id="admin-consults-list" class="flex flex-col gap-gutter-md"></div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface">کاربران ثبت‌نام‌شده</h3>
+            <button type="button" id="admin-export-users-csv" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">table</span> خروجی CSV</button>
+          </div>
+          <div id="admin-users-list" class="flex flex-col gap-gutter-md"></div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface">عضویت‌های خبرنامه</h3>
+            <button type="button" id="admin-export-newsletter-csv" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">table</span> خروجی CSV</button>
+          </div>
+          <div id="admin-newsletter-list" class="flex flex-col gap-gutter-md"></div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-md text-light-on-surface">درخواست «خبرم کن» هنگام ناموجودی</h3>
+          <div id="admin-notify-list" class="flex flex-col gap-gutter-md"></div>
+        </div>
+      </section>
+
+      <!-- Festival -->
+      <section id="tab-festival" class="admin-section flex-col gap-gutter-lg" hidden>
+        <h2 class="font-headline text-headline-md text-light-on-surface">تخفیف‌ها و جشنواره</h2>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-md text-light-on-surface">کدهای تخفیف اختصاصی فروشگاه</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">کدهای ثابت سایت: <span class="font-mono" dir="ltr">DIDEBAN10</span> (۱۰٪) و <span class="font-mono" dir="ltr">XMAS15</span> (۱۵٪). کدهای زیر را خودتان بسازید؛ در سبد خرید همین مرورگر قابل استفاده می‌شوند.</p>
+          <div class="grid md:grid-cols-4 gap-gutter-md items-end">
+            <div><label for="dc-code" class="font-label text-label-lg text-light-on-surface">کد تخفیف</label><input id="dc-code" type="text" placeholder="مثلاً OFF20" dir="ltr" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <div><label for="dc-percent" class="font-label text-label-lg text-light-on-surface">درصد تخفیف</label><input id="dc-percent" type="number" min="1" max="100" step="1" placeholder="۲۰" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <label class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface cursor-pointer pb-3"><input type="checkbox" id="dc-active" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary"> کد فعال باشد</label>
+            <button type="button" id="dc-add-btn" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span> ساخت کد تخفیف</button>
+          </div>
+          <p id="dc-msg" role="status" class="font-body text-body-md"></p>
+          <div id="admin-discount-list" class="flex flex-col gap-gutter-sm"></div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-md text-light-on-surface">تنظیمات جشنواره و نمایش سایت</h3>
+          <div class="grid md:grid-cols-2 gap-gutter-md">
+            <div><label for="set-announcement" class="font-label text-label-lg text-light-on-surface">متن نوار اطلاع‌رسانی بالای سایت</label><input id="set-announcement" type="text" placeholder="کریسمس مبارک با دیده‌بان — تا ۱۵٪ تخفیف…" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <div><label for="set-phone" class="font-label text-label-lg text-light-on-surface">شماره تماس فروشگاه (نمایشی)</label><input id="set-phone" type="text" placeholder="۰۲۱-۹۱۰۰۴۵۸۰" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <div><label for="set-countdown" class="font-label text-label-lg text-light-on-surface">تاریخ پایان شمارش معکوس جشنواره</label><input id="set-countdown" type="datetime-local" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-gutter-md">
+            <label class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface cursor-pointer"><input type="checkbox" id="set-popup-enabled" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary"> پاپ‌آپ تبریک کریسمس هنگام ورود نمایش داده شود</label>
+            <label class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface cursor-pointer"><input type="checkbox" id="set-snow-enabled" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary"> بارش برف فعال باشد</label>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="admin-save-settings-btn" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity">ذخیره تنظیمات سایت</button>
+            <p id="admin-settings-msg" role="status" class="font-body text-body-md"></p>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">تغییرات این بخش روی همه صفحات فروشگاه در همین مرورگر اعمال می‌شود (شماره تماس، متن نوار بالا، شمارش معکوس صفحه اصلی، پاپ‌آپ و برف).</p>
+        </div>
+      </section>
+
+      <!-- Backup -->
+      <section id="tab-backup" class="admin-section flex-col gap-gutter-lg" hidden>
+        <h2 class="font-headline text-headline-md text-light-on-surface">خروجی و پشتیبان‌گیری</h2>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-md text-light-on-surface">بکاپ کامل داده‌های فروشگاه</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">از همه داده‌های ذخیره‌شده در این مرورگر (سفارش‌ها، نظرات، پیام‌های چت، کاربران، مشاوره‌ها، خبرنامه، کدهای تخفیف، تنظیمات جشنواره و تغییرات قیمت‌ها) یک فایل JSON می‌سازد. آن را نگه دارید؛ برای بازگردانی، فایل را در کادر زیر انتخاب کنید.</p>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="admin-backup-export-btn" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span> دانلود بکاپ (JSON)</button>
+          </div>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-md text-light-on-surface">بازگردانی بکاپ</h3>
+          <div><label for="admin-import-file" class="font-label text-label-lg text-light-on-surface">فایل بکاپ JSON</label><input id="admin-import-file" type="file" accept="application/json,.json" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="admin-import-btn" class="inline-flex items-center gap-gutter-sm rounded-full border border-light-primary text-light-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span> بازگردانی</button>
+            <p id="admin-backup-msg" role="status" class="font-body text-body-md"></p>
+          </div>
+          <p class="font-body text-body-md text-light-error">هشدار: بازگردانی، داده‌های فعلی این مرورگر را با محتوای فایل جایگزین می‌کند.</p>
+        </div>
       </section>
 
     </main>
   </div>
 
-
-  <script>
-    (function () {
+  <script>(function () {
       const PASSWORD_HASH = '66f65e47a2338dda73a38dfec55a68ea40839611728f50c34c277d4a66756750';
+      const PASSWORD_HASH_FALLBACK = 'c5c41772d149a80f56b697903b859fe1a83f1e3d48bf8e13546cee552d348a5b';
       const PRODUCTS = [{"slug": "package-2cam-apartment", "name": "پکیج ۲ دوربین آپارتمان و پارکینگ", "cat": "پکیج آماده", "price": 7450000, "old": 8460000, "stock": 14}, {"slug": "package-4cam-shop", "name": "پکیج ۴ دوربین مغازه و صندوق", "cat": "پکیج آماده", "price": 12800000, "old": 15050000, "stock": 8}, {"slug": "package-4cam-office-4k", "name": "پکیج ۴ دوربین تحت شبکه 4K دفتر کار", "cat": "پکیج آماده", "price": 18900000, "old": 22200000, "stock": 5}, {"slug": "bullet-camera-5mp", "name": "دوربین بولت ۵ مگاپیکسل فضای باز", "cat": "دوربین مداربسته", "price": 2380000, "old": 2640000, "stock": 32}, {"slug": "dome-camera-night", "name": "دوربین دام سقفی دید در شب رنگی", "cat": "دوربین مداربسته", "price": 1950000, "old": 0, "stock": 27}, {"slug": "wifi-360-camera", "name": "دوربین وای‌فای چرخشی ۳۶۰ درجه", "cat": "دوربین مداربسته", "price": 2690000, "old": 0, "stock": 3}, {"slug": "nvr-8ch-4k", "name": "دستگاه ضبط NVR هشت کانال 4K", "cat": "دستگاه ضبط", "price": 4150000, "old": 4610000, "stock": 19}];
       const OV_KEY = 'dideban_admin_products_v1';
       const ORDERS_KEY = 'dideban_orders_v1';
@@ -266,6 +445,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const CHAT_USER_KEY = 'dideban_chat_user_v1';
       const UNLOCK_KEY = 'dideban_admin_unlocked';
       const REV_PREFIX = 'dideban_reviews_';
+      const CUSTOM_KEY = 'dideban_admin_custom_products_v1';
+      const DISCOUNT_CUSTOM_KEY = 'dideban_discount_codes_v1';
+      const SETTINGS_KEY = 'dideban_admin_settings_v1';
+      const CONSULTS_KEY = 'dideban_consultations_v1';
+      const NEWSLETTER_KEY = 'dideban_newsletter_v1';
+      const NOTIFY_KEY = 'dideban_stock_notify_v1';
+      const USERS_KEY = 'dideban_users_v1';
+      const ORDER_STATUSES = ['ثبت‌شده', 'در حال آماده‌سازی', 'ارسال‌شده', 'تحویل‌شده', 'لغوشده'];
       const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
       const faPrice = (n) => toFa(Number(n || 0).toLocaleString('en-US'));
       const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -275,6 +462,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
       const saveJson = (key, val) => {
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (err) {}
+      };
+      const normalizeDigits = (s) => String(s || '')
+        .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+
+      const state = { globalQuery: '' };
+      const matchesGlobal = (...texts) => {
+        if (!state.globalQuery) return true;
+        const hay = normalizeDigits(texts.join(' ')).toLowerCase();
+        return hay.indexOf(state.globalQuery) > -1;
+      };
+
+      /* Jalali (Persian) date -> Gregorian Date, for order timestamps stored as fa-IR strings */
+      const jalaliToDate = (jy, jm, jd, hh, mi, ss) => {
+        const countDays = (y, m, d) => {
+          const yy = y - 1;
+          let days = yy * 365 + Math.floor(yy / 33) * 8 + Math.floor(((yy % 33) + 3) / 4);
+          const mBefore = m - 1;
+          days += mBefore <= 6 ? mBefore * 31 : 6 * 31 + (mBefore - 6) * 30;
+          days += d - 1;
+          return days;
+        };
+        const anchorMs = Date.UTC(2025, 2, 21, hh || 0, mi || 0, ss || 0);
+        return new Date(anchorMs + (countDays(jy, jm, jd) - countDays(1404, 1, 1)) * 86400000);
+      };
+      const orderTime = (o) => {
+        if (o && typeof o.ts === 'number') return o.ts;
+        if (!o || !o.date) return 0;
+        const s = normalizeDigits(String(o.date));
+        const m = s.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})(?:\D+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+        if (m) return jalaliToDate(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)).getTime();
+        const t = Date.parse(o.date);
+        return isNaN(t) ? 0 : t;
+      };
+
+      const download = (filename, content, mime) => {
+        const blob = new Blob([content], { type: mime || 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+      const csvEscape = (v) => {
+        const s = String(v == null ? '' : v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      };
+      const downloadCsv = (filename, rows) => {
+        download(filename, '﻿' + rows.map((r) => r.map(csvEscape).join(',')).join('\n'), 'text/csv;charset=utf-8');
       };
 
       const gate = document.getElementById('admin-gate');
@@ -291,6 +530,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
         });
       };
+      const loadCustom = () => {
+        const v = loadJson(CUSTOM_KEY, []);
+        return Array.isArray(v) ? v : [];
+      };
+      const mergedAll = () => mergedProducts().concat(loadCustom().map((p) => ({
+        slug: p.slug, name: p.name, cat: p.cat || '', price: p.price || 0, old: p.old || 0,
+        stock: p.stock || 0, active: p.active !== false, custom: true
+      })));
       const allUserReviews = () => {
         const out = [];
         for (let i = 0; i < localStorage.length; i++) {
@@ -301,23 +548,75 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const revs = loadJson(key, []);
             (Array.isArray(revs) ? revs : []).forEach((r, idx) => out.push({
               key, idx, slug, productName: prod ? prod.name : slug,
-              name: r.name, rating: r.rating, text: r.text, date: r.date || ''
+              name: r.name, rating: r.rating, text: r.text, date: r.date || '',
+              approved: r.approved !== false, adminReply: r.adminReply || ''
             }));
           }
         }
         return out;
       };
 
+      const setStat = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = toFa(val); };
       const renderStats = () => {
-        const list = mergedProducts();
-        const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = toFa(val); };
-        set('stat-products', list.length);
-        set('stat-active', list.filter((p) => p.active).length);
-        set('stat-lowstock', list.filter((p) => p.active && p.stock <= 5).length);
-        set('stat-orders', (loadJson(ORDERS_KEY, []) || []).length);
-        set('stat-reviews', allUserReviews().length);
+        const list = mergedAll();
+        setStat('stat-products', list.length);
+        setStat('stat-active', list.filter((p) => p.active).length);
+        setStat('stat-lowstock', list.filter((p) => p.active && p.stock <= 5).length);
+        const orders = loadJson(ORDERS_KEY, []);
+        const safeOrders = Array.isArray(orders) ? orders : [];
+        setStat('stat-orders', safeOrders.length);
+        setStat('stat-reviews', allUserReviews().length);
         const cart = loadJson(CART_KEY, []);
-        set('stat-cart', (Array.isArray(cart) ? cart : []).reduce((s, i) => s + (i.qty || 0), 0));
+        setStat('stat-cart', (Array.isArray(cart) ? cart : []).reduce((s, i) => s + (i.qty || 0), 0));
+        const valid = safeOrders.filter((o) => o.status !== 'لغوشده');
+        setStat('stat-sales-total', faPrice(valid.reduce((s, o) => s + (Number(o.total) || 0), 0)));
+        const now = Date.now();
+        const startToday = new Date(); startToday.setHours(0, 0, 0, 0);
+        setStat('stat-orders-today', valid.filter((o) => orderTime(o) >= startToday.getTime()).length);
+        setStat('stat-orders-week', valid.filter((o) => orderTime(o) >= now - 7 * 86400000).length);
+        setStat('stat-consults', (loadJson(CONSULTS_KEY, []) || []).length);
+        setStat('stat-newsletter', (loadJson(NEWSLETTER_KEY, []) || []).length);
+        setStat('stat-notify', (loadJson(NOTIFY_KEY, []) || []).length);
+        setStat('stat-users', (loadJson(USERS_KEY, []) || []).length);
+        renderTopProducts(valid);
+        renderWeekChart(valid);
+      };
+      const renderTopProducts = (orders) => {
+        const el = document.getElementById('admin-top-products');
+        if (!el) return;
+        const agg = {};
+        orders.forEach((o) => (o.items || []).forEach((i) => {
+          agg[i.name] = (agg[i.name] || 0) + (Number(i.qty) || 0);
+        }));
+        const top = Object.keys(agg).map((n) => ({ name: n, qty: agg[n] })).sort((a, b) => b.qty - a.qty).slice(0, 5);
+        el.innerHTML = top.length
+          ? top.map((t, i) => '<li class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-xs"><span>' + toFa(i + 1) + '. ' + escapeHtml(t.name) + '</span><strong class="text-light-primary tabular-nums">' + toFa(t.qty) + ' عدد</strong></li>').join('')
+          : '<li>هنوز فروش ثبت نشده است.</li>';
+      };
+      const renderWeekChart = (orders) => {
+        const el = document.getElementById('admin-week-chart');
+        if (!el) return;
+        const now = new Date(); now.setHours(0, 0, 0, 0);
+        const buckets = [];
+        for (let i = 6; i >= 0; i--) {
+          const dayStart = now.getTime() - i * 86400000;
+          const sum = orders.reduce((s, o) => {
+            const t = orderTime(o);
+            return t >= dayStart && t < dayStart + 86400000 ? s + (Number(o.total) || 0) : s;
+          }, 0);
+          buckets.push({ dayStart, sum });
+        }
+        const max = Math.max(1, ...buckets.map((b) => b.sum));
+        el.innerHTML = buckets.map((b) => {
+          const d = new Date(b.dayStart);
+          let dayLabel = '';
+          try { dayLabel = d.toLocaleDateString('fa-IR', { weekday: 'short' }); } catch (err) { dayLabel = ''; }
+          const pct = Math.max(2, Math.round((b.sum / max) * 100));
+          return '<div class="flex-1 flex flex-col items-center justify-end h-full gap-gutter-xs" title="' + faPrice(b.sum) + ' تومان">'
+            + '<span class="font-body text-body-md text-light-on-surface-variant tabular-nums">' + (b.sum ? faPrice(b.sum) : '') + '</span>'
+            + '<div class="w-full max-w-10 rounded-t-lg ' + (b.sum ? 'bg-light-primary' : 'bg-light-surface-container') + '" style="height:' + pct + '%"></div>'
+            + '<span class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(dayLabel) + '</span></div>';
+        }).join('');
       };
 
       const renderProducts = () => {
@@ -362,35 +661,243 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         showProductsMsg('تغییرات «' + ((PRODUCTS.find((p) => p.slug === slug) || {}).name || slug) + '» ذخیره شد. در همین مرورگر روی صفحات فروشگاه اعمال می‌شود.');
       };
 
-      const renderOrders = () => {
-        const wrap = document.getElementById('admin-orders-list');
-        const orders = loadJson(ORDERS_KEY, []);
-        const list = Array.isArray(orders) ? [...orders].reverse() : [];
+      /* Custom products */
+      let customImgData = '';
+      const showCustomMsg = (msg, isError) => {
+        const el = document.getElementById('admin-custom-msg');
+        el.textContent = msg;
+        el.className = 'font-body text-body-md ' + (isError ? 'text-light-error' : 'text-light-secondary');
+      };
+      const renderCustom = () => {
+        const wrap = document.getElementById('admin-custom-list');
+        const list = loadCustom();
         if (!list.length) {
-          wrap.innerHTML = '<p class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg font-body text-body-md text-light-on-surface-variant">هنوز سفارشی در این دستگاه ثبت نشده است. سفارش‌های ثبت‌شده از صفحه سبد خرید این مرورگر اینجا نمایش داده می‌شوند.</p>';
+          wrap.innerHTML = '<p class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg font-body text-body-md text-light-on-surface-variant">هنوز محصولی از پنل اضافه نشده است.</p>';
           return;
         }
         wrap.innerHTML = '';
-        list.forEach((o) => {
+        list.forEach((p) => {
           const card = document.createElement('article');
           card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm';
-          const itemsText = (o.items || []).map((i) => escapeHtml(i.name) + ' × ' + toFa(i.qty || 0)).join('، ');
+          const imgHtml = p.img ? '<img src="' + escapeHtml(p.img) + '" alt="' + escapeHtml(p.name) + '" class="w-24 h-20 object-cover rounded-lg border border-light-outline-variant">' : '';
           card.innerHTML =
-            '<div class="flex flex-wrap items-center gap-gutter-md justify-between"><strong class="font-title text-title-md text-light-primary tabular-nums">' + escapeHtml(o.code || '') + '</strong>'
-            + '<span class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(o.date || '') + '</span></div>'
-            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">خریدار:</span> ' + escapeHtml(o.buyer || '—') + '</p>'
-            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">آدرس:</span> ' + escapeHtml(o.address || '—') + '</p>'
-            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">اقلام:</span> ' + itemsText + '</p>'
-            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">جمع:</span> <span class="tabular-nums">' + faPrice(o.subtotal || 0) + ' تومان</span>'
-            + (o.discount ? ' · <span class="text-light-secondary">تخفیف: <span class="tabular-nums">− ' + faPrice(o.discount) + ' تومان</span></span>' : '')
-            + ' · <span class="text-light-on-surface-variant">قابل پرداخت:</span> <strong class="text-light-primary tabular-nums">' + faPrice(o.total || 0) + ' تومان</strong></p>';
+            '<div class="flex flex-wrap items-start gap-gutter-md">'
+            + imgHtml
+            + '<div class="flex flex-col flex-1 min-w-52"><strong class="font-title text-title-md text-light-on-surface">' + escapeHtml(p.name) + '</strong>'
+            + '<span class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(p.cat || '') + (p.code ? ' · ' + escapeHtml(p.code) : '') + ' · شناسه: <span class="font-mono" dir="ltr">' + escapeHtml(p.slug) + '</span></span></div>'
+            + '<button type="button" class="admin-delete-custom rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-slug="' + escapeHtml(p.slug) + '">حذف محصول</button></div>'
+            + '<div class="flex flex-wrap items-end gap-gutter-md">'
+            + '<label class="font-body text-body-md text-light-on-surface-variant">قیمت <input type="number" min="0" step="10000" class="cp-price mt-gutter-xs block w-36 rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-body text-body-md tabular-nums" data-slug="' + escapeHtml(p.slug) + '" value="' + (p.price || 0) + '"></label>'
+            + '<label class="font-body text-body-md text-light-on-surface-variant">قیمت قبلی <input type="number" min="0" step="10000" class="cp-old mt-gutter-xs block w-36 rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-body text-body-md tabular-nums" data-slug="' + escapeHtml(p.slug) + '" value="' + (p.old || 0) + '"></label>'
+            + '<label class="font-body text-body-md text-light-on-surface-variant">موجودی <input type="number" min="0" step="1" class="cp-stock mt-gutter-xs block w-24 rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-body text-body-md tabular-nums" data-slug="' + escapeHtml(p.slug) + '" value="' + (p.stock || 0) + '"></label>'
+            + '<label class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface cursor-pointer pb-2"><input type="checkbox" class="cp-active w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary" data-slug="' + escapeHtml(p.slug) + '"' + (p.active !== false ? ' checked' : '') + '> فعال</label>'
+            + '<button type="button" class="cp-save rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity" data-slug="' + escapeHtml(p.slug) + '">ذخیره</button>'
+            + '</div>';
           wrap.appendChild(card);
         });
       };
+      const cpFileEl = document.getElementById('cp-img-file');
+      if (cpFileEl) cpFileEl.addEventListener('change', () => {
+        const file = cpFileEl.files && cpFileEl.files[0];
+        customImgData = '';
+        if (!file) return;
+        if (file.size > 800 * 1024) { showCustomMsg('حجم عکس بیشتر از ۸۰۰ کیلوبایت است؛ ممکن است ذخیره نشود. عکس کوچک‌تری انتخاب کنید.', true); }
+        const reader = new FileReader();
+        reader.onload = () => { customImgData = String(reader.result || ''); };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('admin-add-custom-btn').addEventListener('click', () => {
+        const name = document.getElementById('cp-name').value.trim();
+        const price = Math.max(0, parseInt(document.getElementById('cp-price').value, 10) || 0);
+        if (!name || price <= 0) { showCustomMsg('نام محصول و قیمت معتبر (بیشتر از صفر) لازم است.', true); return; }
+        const img = customImgData || document.getElementById('cp-img-url').value.trim();
+        const entry = {
+          slug: 'custom-' + Date.now().toString(36),
+          name,
+          cat: document.getElementById('cp-cat').value,
+          code: document.getElementById('cp-code').value.trim(),
+          price,
+          old: Math.max(0, parseInt(document.getElementById('cp-old').value, 10) || 0),
+          stock: Math.max(0, parseInt(document.getElementById('cp-stock').value, 10) || 0),
+          img,
+          active: true,
+          createdAt: new Date().toISOString()
+        };
+        const list = loadCustom();
+        list.unshift(entry);
+        saveJson(CUSTOM_KEY, list);
+        document.getElementById('cp-name').value = '';
+        document.getElementById('cp-price').value = '';
+        document.getElementById('cp-old').value = '';
+        document.getElementById('cp-code').value = '';
+        document.getElementById('cp-img-url').value = '';
+        if (cpFileEl) cpFileEl.value = '';
+        customImgData = '';
+        renderCustom();
+        renderStats();
+        showCustomMsg('محصول «' + name + '» اضافه شد و در صفحه «همه محصولات» و صفحه اصلی همین مرورگر نمایش داده می‌شود.', false);
+      });
+      document.getElementById('admin-custom-list').addEventListener('click', (ev) => {
+        const saveBtn = ev.target.closest('.cp-save');
+        const delBtn = ev.target.closest('.admin-delete-custom');
+        const list = loadCustom();
+        if (delBtn) {
+          const slug = delBtn.getAttribute('data-slug');
+          saveJson(CUSTOM_KEY, list.filter((p) => p.slug !== slug));
+          renderCustom();
+          renderStats();
+          showCustomMsg('محصول حذف شد.', false);
+          return;
+        }
+        if (saveBtn) {
+          const slug = saveBtn.getAttribute('data-slug');
+          const item = list.find((p) => p.slug === slug);
+          if (!item) return;
+          const q = (cls) => document.querySelector('.' + cls + '[data-slug="' + slug + '"]');
+          item.price = Math.max(0, parseInt(q('cp-price') ? q('cp-price').value : '0', 10) || 0);
+          item.old = Math.max(0, parseInt(q('cp-old') ? q('cp-old').value : '0', 10) || 0);
+          item.stock = Math.max(0, parseInt(q('cp-stock') ? q('cp-stock').value : '0', 10) || 0);
+          item.active = q('cp-active') ? q('cp-active').checked : true;
+          saveJson(CUSTOM_KEY, list);
+          renderStats();
+          showCustomMsg('تغییرات محصول ذخیره شد.', false);
+        }
+      });
 
+      /* Orders */
+      const showOrdersMsg = (msg) => {
+        const el = document.getElementById('admin-orders-msg');
+        el.textContent = msg;
+        el.hidden = !msg;
+      };
+      const filteredOrders = () => {
+        const orders = loadJson(ORDERS_KEY, []);
+        const arr = Array.isArray(orders) ? orders : [];
+        const q = normalizeDigits(document.getElementById('admin-orders-search').value.trim()).toLowerCase();
+        const statusF = document.getElementById('admin-orders-status-filter').value;
+        return arr.map((o, idx) => ({ o, idx })).filter(({ o }) => {
+          const st = o.status || 'ثبت‌شده';
+          if (statusF && st !== statusF) return false;
+          if (q) {
+            const hay = normalizeDigits([o.code, o.buyer, o.buyerPhone, o.address, (o.items || []).map((i) => i.name).join(' ')].join(' ')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          if (state.globalQuery && !matchesGlobal(o.code, o.buyer, o.buyerPhone, (o.items || []).map((i) => i.name).join(' '))) return false;
+          return true;
+        }).reverse();
+      };
+      const deliveryTextOf = (o) => o.delivery
+        ? (o.delivery.method === 'express' ? 'ارسال سریع' : 'ارسال عادی') + (o.delivery.fee ? ' — ' + faPrice(o.delivery.fee) + ' تومان' : ' — رایگان')
+        : '—';
+      const invoiceTextOf = (o) => (o.invoice && o.invoice.needed)
+        ? 'فاکتور رسمی' + (o.invoice.company ? ': ' + o.invoice.company : '')
+        : '—';
+      const renderOrders = () => {
+        const wrap = document.getElementById('admin-orders-list');
+        const list = filteredOrders();
+        if (!list.length) {
+          wrap.innerHTML = '<p class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg font-body text-body-md text-light-on-surface-variant">سفارشی با این فیلترها پیدا نشد. سفارش‌های ثبت‌شده از صفحه سبد خرید این مرورگر اینجا نمایش داده می‌شوند.</p>';
+          return;
+        }
+        wrap.innerHTML = '';
+        list.forEach(({ o, idx }) => {
+          const card = document.createElement('article');
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm';
+          const itemsText = (o.items || []).map((i) => escapeHtml(i.name) + ' × ' + toFa(i.qty || 0) + ' (' + faPrice(i.price || 0) + ')').join('، ');
+          const st = o.status || 'ثبت‌شده';
+          const options = ORDER_STATUSES.map((s) => '<option value="' + escapeHtml(s) + '"' + (s === st ? ' selected' : '') + '>' + escapeHtml(s) + '</option>').join('');
+          card.innerHTML =
+            '<div class="flex flex-wrap items-center gap-gutter-md justify-between"><strong class="font-title text-title-md text-light-primary tabular-nums">' + escapeHtml(o.code || '') + '</strong>'
+            + '<span class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(o.date || '') + '</span></div>'
+            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">خریدار:</span> ' + escapeHtml(o.buyer || '—') + (o.buyerPhone ? ' · <span class="tabular-nums">' + escapeHtml(o.buyerPhone) + '</span>' : '') + '</p>'
+            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">آدرس:</span> ' + escapeHtml(o.address || '—') + '</p>'
+            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">اقلام:</span> ' + itemsText + '</p>'
+            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">ارسال:</span> ' + escapeHtml(deliveryTextOf(o)) + ' · <span class="text-light-on-surface-variant">فاکتور:</span> ' + escapeHtml(invoiceTextOf(o)) + '</p>'
+            + '<p class="font-body text-body-md text-light-on-surface"><span class="text-light-on-surface-variant">جمع:</span> <span class="tabular-nums">' + faPrice(o.subtotal || 0) + ' تومان</span>'
+            + (o.discount ? ' · <span class="text-light-secondary">تخفیف: <span class="tabular-nums">− ' + faPrice(o.discount) + ' تومان</span></span>' : '')
+            + ' · <span class="text-light-on-surface-variant">قابل پرداخت:</span> <strong class="text-light-primary tabular-nums">' + faPrice(o.total || 0) + ' تومان</strong></p>'
+            + '<div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">'
+            + '<label class="font-body text-body-md text-light-on-surface-variant">وضعیت سفارش <select class="admin-order-status mt-gutter-xs sm:mt-0 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30" data-index="' + idx + '" aria-label="وضعیت سفارش">' + options + '</select></label>'
+            + '<button type="button" class="admin-print-order rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity" data-code="' + escapeHtml(o.code || '') + '">چاپ فاکتور</button>'
+            + '<button type="button" class="admin-delete-order rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg text-light-error hover:border-light-error transition-colors" data-index="' + idx + '">حذف سفارش</button>'
+            + '</div>';
+          wrap.appendChild(card);
+        });
+      };
+      const printInvoice = (o) => {
+        const itemsRows = (o.items || []).map((i) => '<tr><td>' + escapeHtml(i.name) + '</td><td>' + toFa(i.qty || 0) + '</td><td>' + faPrice(i.price || 0) + ' تومان</td><td>' + faPrice((i.price || 0) * (i.qty || 0)) + ' تومان</td></tr>').join('');
+        const html = '<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>فاکتور ' + escapeHtml(o.code || '') + '</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;color:#18181B}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #999;padding:8px;text-align:right;font-size:13px}th{background:#f4f4f5}.head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #991B1B;padding-bottom:12px}h1{font-size:20px;margin:0}.muted{color:#52525B;font-size:12px}</style></head><body>'
+          + '<div class="head"><h1>فروشگاه دیده‌بان</h1><div><strong>فاکتور فروش</strong></div></div>'
+          + '<p>شماره سفارش: <strong>' + escapeHtml(o.code || '') + '</strong> · تاریخ: ' + escapeHtml(o.date || '') + '</p>'
+          + '<p>خریدار: ' + escapeHtml(o.buyer || '—') + ' · موبایل: ' + escapeHtml(o.buyerPhone || '—') + '</p>'
+          + '<p>آدرس: ' + escapeHtml(o.address || '—') + '</p>'
+          + '<p>روش ارسال: ' + escapeHtml(deliveryTextOf(o)) + ' · فاکتور: ' + escapeHtml(invoiceTextOf(o)) + ' · وضعیت: ' + escapeHtml(o.status || 'ثبت‌شده') + '</p>'
+          + '<table><thead><tr><th>کالا</th><th>تعداد</th><th>قیمت واحد</th><th>مبلغ</th></tr></thead><tbody>' + itemsRows + '</tbody></table>'
+          + '<p>جمع اقلام: ' + faPrice(o.subtotal || 0) + ' تومان' + (o.discount ? ' · تخفیف: − ' + faPrice(o.discount) + ' تومان' : '') + '</p>'
+          + '<h2>قابل پرداخت: ' + faPrice(o.total || 0) + ' تومان</h2>'
+          + '<p class="muted">تلفن فروشگاه: ۰۲۱-۹۱۰۰۴۵۸۰ · این فاکتور توسط پنل مدیریت دیده‌بان چاپ شده است.</p>'
+          + '<script>window.onload=function(){window.print();};<\/script>'
+          + '</body></html>';
+        const w = window.open('', '_blank');
+        if (!w) return false;
+        w.document.write(html);
+        w.document.close();
+        return true;
+      };
+      const exportOrdersCsv = () => {
+        const list = filteredOrders().map(({ o }) => o).reverse();
+        const rows = [['کد سفارش', 'تاریخ', 'خریدار', 'موبایل', 'آدرس', 'اقلام', 'جمع اقلام (تومان)', 'تخفیف (تومان)', 'قابل پرداخت (تومان)', 'وضعیت', 'روش ارسال', 'فاکتور']];
+        list.forEach((o) => rows.push([
+          o.code || '', o.date || '', o.buyer || '', o.buyerPhone || '', o.address || '',
+          (o.items || []).map((i) => i.name + ' ×' + (i.qty || 0)).join(' | '),
+          o.subtotal || 0, o.discount || 0, o.total || 0, o.status || 'ثبت‌شده', deliveryTextOf(o), invoiceTextOf(o)
+        ]));
+        downloadCsv('dideban-orders.csv', rows);
+      };
+      document.getElementById('admin-orders-list').addEventListener('change', (ev) => {
+        const sel = ev.target.closest('.admin-order-status');
+        if (!sel) return;
+        const idx = parseInt(sel.getAttribute('data-index'), 10);
+        const orders = loadJson(ORDERS_KEY, []);
+        if (Array.isArray(orders) && orders[idx]) {
+          orders[idx].status = sel.value;
+          saveJson(ORDERS_KEY, orders);
+          renderStats();
+          showOrdersMsg('وضعیت سفارش «' + (orders[idx].code || '') + '» به «' + sel.value + '» تغییر کرد.');
+        }
+      });
+      document.getElementById('admin-orders-list').addEventListener('click', (ev) => {
+        const printBtn = ev.target.closest('.admin-print-order');
+        const delBtn = ev.target.closest('.admin-delete-order');
+        if (printBtn) {
+          const code = printBtn.getAttribute('data-code');
+          const orders = loadJson(ORDERS_KEY, []);
+          const o = (Array.isArray(orders) ? orders : []).find((x) => x.code === code);
+          if (o && !printInvoice(o)) showOrdersMsg('مرورگر اجازه بازکردن پنجره جدید را نداد؛ مسدودکننده پاپ‌آپ را خاموش کنید.');
+          return;
+        }
+        if (delBtn) {
+          const idx = parseInt(delBtn.getAttribute('data-index'), 10);
+          const orders = loadJson(ORDERS_KEY, []);
+          if (Array.isArray(orders) && orders[idx]) {
+            const code = orders[idx].code || '';
+            orders.splice(idx, 1);
+            saveJson(ORDERS_KEY, orders);
+            renderOrders();
+            renderStats();
+            showOrdersMsg('سفارش «' + code + '» حذف شد.');
+          }
+        }
+      });
+      document.getElementById('admin-orders-search').addEventListener('input', renderOrders);
+      document.getElementById('admin-orders-status-filter').addEventListener('change', renderOrders);
+      document.getElementById('admin-export-orders-csv').addEventListener('click', exportOrdersCsv);
+      document.getElementById('admin-export-orders-csv-top').addEventListener('click', exportOrdersCsv);
+
+      /* Reviews */
       const renderReviews = () => {
         const wrap = document.getElementById('admin-reviews-list');
-        const all = allUserReviews();
+        const all = allUserReviews().filter((r) => matchesGlobal(r.name, r.text, r.productName));
         if (!all.length) {
           wrap.innerHTML = '<p class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg font-body text-body-md text-light-on-surface-variant">هنوز نظری توسط کاربران در این دستگاه ثبت نشده است.</p>';
           return;
@@ -398,26 +905,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         wrap.innerHTML = '';
         all.forEach((r) => {
           const card = document.createElement('article');
-          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm';
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm' + (r.approved ? '' : ' opacity-60');
           card.innerHTML =
             '<div class="flex flex-wrap items-center justify-between gap-gutter-md"><strong class="font-title text-title-md text-light-on-surface">' + escapeHtml(r.name || '—') + '</strong>'
-            + '<button type="button" class="admin-delete-review rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '">حذف نظر</button></div>'
-            + '<p class="font-body text-body-md text-light-on-surface-variant">برای: ' + escapeHtml(r.productName) + ' · امتیاز: ' + toFa(r.rating || 0) + ' از ۵' + (r.date ? ' · ' + escapeHtml(r.date) : '') + '</p>'
-            + '<p class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(r.text || '') + '</p>';
+            + '<span class="inline-flex items-center gap-gutter-xs">'
+            + '<button type="button" class="admin-toggle-review-approve rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '">' + (r.approved ? 'پنهان کردن از سایت' : 'تأیید و نمایش در سایت') + '</button>'
+            + '<button type="button" class="admin-delete-review rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '">حذف نظر</button>'
+            + '</span></div>'
+            + '<p class="font-body text-body-md text-light-on-surface-variant">برای: ' + escapeHtml(r.productName) + ' · امتیاز: ' + toFa(r.rating || 0) + ' از ۵' + (r.date ? ' · ' + escapeHtml(r.date) : '') + (r.approved ? '' : ' · <strong class="text-light-error">پنهان از سایت</strong>') + '</p>'
+            + '<p class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(r.text || '') + '</p>'
+            + (r.adminReply ? '<p class="font-body text-body-md bg-light-secondary-container text-light-on-secondary-container rounded-xl px-gutter-md py-gutter-sm"><strong>پاسخ مدیریت:</strong> ' + escapeHtml(r.adminReply) + '</p>' : '')
+            + '<div class="flex flex-col sm:flex-row gap-gutter-xs">'
+            + '<input type="text" class="admin-reply-input flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '" placeholder="پاسخ مدیریت دیده‌بان به این نظر…" aria-label="پاسخ مدیریت به نظر">'
+            + '<button type="button" class="admin-save-reply rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity shrink-0" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '">ثبت پاسخ</button>'
+            + '</div>';
           wrap.appendChild(card);
         });
       };
-      document.getElementById('admin-reviews-list').addEventListener('click', (ev) => {
-        const btn = ev.target.closest('.admin-delete-review');
-        if (!btn) return;
-        const key = btn.getAttribute('data-key');
-        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+      const updateReview = (key, idx, fn) => {
         const revs = loadJson(key, []);
-        if (Array.isArray(revs)) { revs.splice(idx, 1); saveJson(key, revs); }
-        renderReviews();
-        renderStats();
+        if (Array.isArray(revs) && revs[idx]) { fn(revs[idx]); saveJson(key, revs); }
+      };
+      document.getElementById('admin-reviews-list').addEventListener('click', (ev) => {
+        const delBtn = ev.target.closest('.admin-delete-review');
+        const togBtn = ev.target.closest('.admin-toggle-review-approve');
+        const saveBtn = ev.target.closest('.admin-save-reply');
+        if (delBtn) {
+          const key = delBtn.getAttribute('data-key');
+          const idx = parseInt(delBtn.getAttribute('data-idx'), 10);
+          const revs = loadJson(key, []);
+          if (Array.isArray(revs)) { revs.splice(idx, 1); saveJson(key, revs); }
+          renderReviews();
+          renderStats();
+          return;
+        }
+        if (togBtn) {
+          const key = togBtn.getAttribute('data-key');
+          const idx = parseInt(togBtn.getAttribute('data-idx'), 10);
+          updateReview(key, idx, (rev) => { rev.approved = rev.approved === false ? true : false; });
+          renderReviews();
+          return;
+        }
+        if (saveBtn) {
+          const key = saveBtn.getAttribute('data-key');
+          const idx = parseInt(saveBtn.getAttribute('data-idx'), 10);
+          const input = document.querySelector('.admin-reply-input[data-key="' + key + '"][data-idx="' + idx + '"]');
+          const text = input ? input.value.trim() : '';
+          updateReview(key, idx, (rev) => { rev.adminReply = text; if (text) rev.approved = true; });
+          renderReviews();
+        }
       });
 
+      /* Chats */
       const renderChats = () => {
         const info = document.getElementById('admin-chat-user-info');
         const wrap = document.getElementById('admin-chat-messages');
@@ -427,7 +966,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ? 'کاربر متصل این جلسه: ' + user.name + ' — ' + user.phone
           : 'در این جلسه (تب مرورگر) کاربری از فرم چت وارد نشده است؛ پیام‌های ذخیره‌شده در این دستگاه در ادامه آمده‌اند.';
         const msgs = loadJson(CHAT_MSGS_KEY, []);
-        const list = Array.isArray(msgs) ? msgs : [];
+        const list = (Array.isArray(msgs) ? msgs : []).filter((m) => matchesGlobal(m.text));
         if (!list.length) {
           wrap.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">هنوز گفتگویی در این دستگاه ثبت نشده است.</p>';
           return;
@@ -441,9 +980,276 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           row.textContent = (m.role === 'user' ? 'کاربر: ' : 'پشتیبان: ') + (m.text || '');
           wrap.appendChild(row);
         });
+        wrap.scrollTop = wrap.scrollHeight;
+      };
+      document.getElementById('admin-chat-reply-form').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const input = document.getElementById('admin-chat-reply');
+        const text = input.value.trim();
+        const msgEl = document.getElementById('admin-chat-msg');
+        if (!text) { msgEl.textContent = 'متن پاسخ را بنویسید.'; msgEl.className = 'font-body text-body-md text-light-error'; return; }
+        const msgs = loadJson(CHAT_MSGS_KEY, []);
+        const arr = Array.isArray(msgs) ? msgs : [];
+        arr.push({ role: 'support', text, date: new Date().toLocaleString('fa-IR') });
+        saveJson(CHAT_MSGS_KEY, arr);
+        input.value = '';
+        msgEl.textContent = 'پاسخ شما در چت آنلاین همین مرورگر نمایش داده شد.';
+        msgEl.className = 'font-body text-body-md text-light-secondary';
+        renderChats();
+      });
+
+      /* Customers */
+      const emptyHint = (wrap, text) => {
+        wrap.innerHTML = '<p class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md font-body text-body-md text-light-on-surface-variant">' + text + '</p>';
+      };
+      const renderCustomers = () => {
+        /* Consultations */
+        const consultsWrap = document.getElementById('admin-consults-list');
+        const consults = (loadJson(CONSULTS_KEY, []) || []).map((c, idx) => ({ c, idx })).filter(({ c }) => matchesGlobal(c.place, c.budget, c.phone, String(c.area || '')));
+        if (!consults.length) emptyHint(consultsWrap, 'هنوز درخواست مشاوره‌ای ثبت نشده است.');
+        else {
+          consultsWrap.innerHTML = '';
+          consults.slice().reverse().forEach(({ c, idx }) => {
+            const card = document.createElement('article');
+            card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
+            card.innerHTML = '<div class="font-body text-body-md text-light-on-surface"><strong>' + escapeHtml(c.place || '—') + '</strong>'
+              + '<span class="text-light-on-surface-variant"> · متراژ: <span class="tabular-nums">' + toFa(c.area || 0) + '</span> متر · بودجه: ' + escapeHtml(c.budget || '—') + ' · موبایل: <span class="tabular-nums">' + escapeHtml(c.phone || '—') + '</span>' + (c.date ? ' · ' + escapeHtml(c.date) : '') + '</span></div>'
+              + '<button type="button" class="admin-delete-consult rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '">حذف</button>';
+            consultsWrap.appendChild(card);
+          });
+        }
+        /* Users */
+        const usersWrap = document.getElementById('admin-users-list');
+        const users = (loadJson(USERS_KEY, []) || []).map((u, idx) => ({ u, idx })).filter(({ u }) => matchesGlobal(u.name, u.phone));
+        if (!users.length) emptyHint(usersWrap, 'هنوز کاربری ثبت‌نام نکرده است.');
+        else {
+          usersWrap.innerHTML = '';
+          users.slice().reverse().forEach(({ u, idx }) => {
+            const card = document.createElement('article');
+            card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
+            card.innerHTML = '<div class="font-body text-body-md text-light-on-surface"><strong>' + escapeHtml(u.name || '—') + '</strong>'
+              + '<span class="text-light-on-surface-variant"> · موبایل: <span class="tabular-nums">' + escapeHtml(u.phone || '—') + '</span>' + (u.createdAt ? ' · عضویت: ' + escapeHtml(String(u.createdAt).slice(0, 10)) : '') + '</span></div>'
+              + '<button type="button" class="admin-delete-user rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '">حذف کاربر</button>';
+            usersWrap.appendChild(card);
+          });
+        }
+        /* Newsletter */
+        const newsWrap = document.getElementById('admin-newsletter-list');
+        const news = (loadJson(NEWSLETTER_KEY, []) || []).map((n, idx) => ({ n, idx })).filter(({ n }) => matchesGlobal(n.value));
+        if (!news.length) emptyHint(newsWrap, 'هنوز عضوی در خبرنامه ثبت نشده است.');
+        else {
+          newsWrap.innerHTML = '';
+          news.slice().reverse().forEach(({ n, idx }) => {
+            const card = document.createElement('article');
+            card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
+            card.innerHTML = '<div class="font-body text-body-md text-light-on-surface tabular-nums">' + escapeHtml(n.value || '—') + (n.date ? '<span class="text-light-on-surface-variant"> · ' + escapeHtml(String(n.date).slice(0, 10)) + '</span>' : '') + '</div>'
+              + '<button type="button" class="admin-delete-newsletter rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '">حذف</button>';
+            newsWrap.appendChild(card);
+          });
+        }
+        /* Notify-me */
+        const notifyWrap = document.getElementById('admin-notify-list');
+        const notify = (loadJson(NOTIFY_KEY, []) || []).map((n, idx) => ({ n, idx })).filter(({ n }) => matchesGlobal(n.slug, n.phone));
+        if (!notify.length) emptyHint(notifyWrap, 'هنوز درخواستی برای «خبرم کن» ثبت نشده است.');
+        else {
+          notifyWrap.innerHTML = '';
+          const prodName = (slug) => { const p = PRODUCTS.find((x) => x.slug === slug); return p ? p.name : slug; };
+          notify.slice().reverse().forEach(({ n, idx }) => {
+            const card = document.createElement('article');
+            card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
+            card.innerHTML = '<div class="font-body text-body-md text-light-on-surface">' + escapeHtml(prodName(n.slug) || '—') + '<span class="text-light-on-surface-variant"> · موبایل: <span class="tabular-nums">' + escapeHtml(n.phone || '—') + '</span>' + (n.date ? ' · ' + escapeHtml(String(n.date).slice(0, 10)) : '') + '</span></div>'
+              + '<button type="button" class="admin-delete-notify rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '">حذف</button>';
+            notifyWrap.appendChild(card);
+          });
+        }
+      };
+      const deleteFromList = (key, idx, rerender) => {
+        const list = loadJson(key, []);
+        if (Array.isArray(list) && list[idx]) { list.splice(idx, 1); saveJson(key, list); }
+        renderCustomers();
+        renderStats();
+        if (rerender) rerender();
+      };
+      document.getElementById('tab-customers').addEventListener('click', (ev) => {
+        const consultBtn = ev.target.closest('.admin-delete-consult');
+        const userBtn = ev.target.closest('.admin-delete-user');
+        const newsBtn = ev.target.closest('.admin-delete-newsletter');
+        const notifyBtn = ev.target.closest('.admin-delete-notify');
+        if (consultBtn) deleteFromList(CONSULTS_KEY, parseInt(consultBtn.getAttribute('data-idx'), 10));
+        else if (userBtn) deleteFromList(USERS_KEY, parseInt(userBtn.getAttribute('data-idx'), 10));
+        else if (newsBtn) deleteFromList(NEWSLETTER_KEY, parseInt(newsBtn.getAttribute('data-idx'), 10));
+        else if (notifyBtn) deleteFromList(NOTIFY_KEY, parseInt(notifyBtn.getAttribute('data-idx'), 10));
+      });
+      document.getElementById('admin-export-consults-csv').addEventListener('click', () => {
+        const rows = [['نوع محل', 'متراژ (متر)', 'بودجه', 'موبایل', 'تاریخ']];
+        (loadJson(CONSULTS_KEY, []) || []).forEach((c) => rows.push([c.place || '', c.area || 0, c.budget || '', c.phone || '', c.date || '']));
+        downloadCsv('dideban-consultations.csv', rows);
+      });
+      document.getElementById('admin-export-users-csv').addEventListener('click', () => {
+        const rows = [['نام', 'موبایل', 'تاریخ ثبت‌نام']];
+        (loadJson(USERS_KEY, []) || []).forEach((u) => rows.push([u.name || '', u.phone || '', u.createdAt || '']));
+        downloadCsv('dideban-users.csv', rows);
+      });
+      document.getElementById('admin-export-newsletter-csv').addEventListener('click', () => {
+        const rows = [['ایمیل/موبایل', 'تاریخ عضویت']];
+        (loadJson(NEWSLETTER_KEY, []) || []).forEach((n) => rows.push([n.value || '', n.date || '']));
+        downloadCsv('dideban-newsletter.csv', rows);
+      });
+
+      /* Festival: discount codes + site settings */
+      const loadDiscounts = () => {
+        const v = loadJson(DISCOUNT_CUSTOM_KEY, []);
+        return Array.isArray(v) ? v : [];
+      };
+      const showDcMsg = (msg, isError) => {
+        const el = document.getElementById('dc-msg');
+        el.textContent = msg;
+        el.className = 'font-body text-body-md ' + (isError ? 'text-light-error' : 'text-light-secondary');
+      };
+      const renderDiscounts = () => {
+        const wrap = document.getElementById('admin-discount-list');
+        const list = loadDiscounts();
+        if (!list.length) {
+          wrap.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">هنوز کد تخفیف اختصاصی ساخته نشده است.</p>';
+          return;
+        }
+        wrap.innerHTML = '';
+        list.forEach((c) => {
+          const row = document.createElement('div');
+          row.className = 'flex flex-wrap items-center justify-between gap-gutter-md border border-light-outline-variant rounded-2xl px-gutter-md py-gutter-sm bg-light-surface';
+          row.innerHTML = '<span class="font-body text-body-md text-light-on-surface"><span class="font-mono font-bold" dir="ltr">' + escapeHtml(c.code) + '</span> · ' + toFa(c.percent || 0) + '٪ تخفیف · ' + (c.active !== false ? '<span class="text-light-secondary">فعال</span>' : '<span class="text-light-error">غیرفعال</span>') + '</span>'
+            + '<span class="inline-flex items-center gap-gutter-xs">'
+            + '<button type="button" class="dc-toggle rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-code="' + escapeHtml(c.code) + '">' + (c.active !== false ? 'غیرفعال کردن' : 'فعال کردن') + '</button>'
+            + '<button type="button" class="dc-delete rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors" data-code="' + escapeHtml(c.code) + '">حذف کد</button>'
+            + '</span>';
+          wrap.appendChild(row);
+        });
+      };
+      document.getElementById('dc-add-btn').addEventListener('click', () => {
+        const code = document.getElementById('dc-code').value.trim().toUpperCase();
+        const percent = parseInt(document.getElementById('dc-percent').value, 10) || 0;
+        if (!/^[A-Z0-9_-]{3,20}$/.test(code)) { showDcMsg('کد تخفیف باید حداقل ۳ حرف/عدد انگلیسی باشد (مثل OFF20).', true); return; }
+        if (percent < 1 || percent > 100) { showDcMsg('درصد تخفیف باید بین ۱ تا ۱۰۰ باشد.', true); return; }
+        const builtins = ['DIDEBAN10', 'XMAS15', 'CHRISTMAS15', 'YALDA15'];
+        if (builtins.indexOf(code) > -1) { showDcMsg('این کد از کدهای ثابت سایت است؛ کد دیگری انتخاب کنید.', true); return; }
+        const list = loadDiscounts();
+        if (list.some((c) => c.code === code)) { showDcMsg('این کد قبلاً ساخته شده است.', true); return; }
+        list.push({ code, percent, active: document.getElementById('dc-active').checked });
+        saveJson(DISCOUNT_CUSTOM_KEY, list);
+        document.getElementById('dc-code').value = '';
+        document.getElementById('dc-percent').value = '';
+        renderDiscounts();
+        showDcMsg('کد تخفیف «' + code + '» با ' + toFa(percent) + '٪ تخفیف ساخته شد و در سبد خرید همین مرورگر قابل استفاده است.', false);
+      });
+      document.getElementById('admin-discount-list').addEventListener('click', (ev) => {
+        const tog = ev.target.closest('.dc-toggle');
+        const del = ev.target.closest('.dc-delete');
+        const list = loadDiscounts();
+        if (tog) {
+          const code = tog.getAttribute('data-code');
+          const item = list.find((c) => c.code === code);
+          if (item) item.active = item.active === false ? true : false;
+          saveJson(DISCOUNT_CUSTOM_KEY, list);
+        } else if (del) {
+          const code = del.getAttribute('data-code');
+          saveJson(DISCOUNT_CUSTOM_KEY, list.filter((c) => c.code !== code));
+        } else return;
+        renderDiscounts();
+      });
+
+      const loadSettings = () => loadJson(SETTINGS_KEY, {}) || {};
+      const toLocalInput = (iso) => {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        const pad = (n) => String(n).padStart(2, '0');
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      };
+      const renderSettings = () => {
+        const s = loadSettings();
+        document.getElementById('set-announcement').value = s.announcement || '';
+        document.getElementById('set-phone').value = s.phoneDisplay || '';
+        document.getElementById('set-countdown').value = s.countdownEnd ? toLocalInput(s.countdownEnd) : '';
+        document.getElementById('set-popup-enabled').checked = s.popupEnabled !== false;
+        document.getElementById('set-snow-enabled').checked = s.snowEnabled !== false;
+      };
+      document.getElementById('admin-save-settings-btn').addEventListener('click', () => {
+        const msgEl = document.getElementById('admin-settings-msg');
+        const cdRaw = document.getElementById('set-countdown').value;
+        let countdownEnd = '';
+        if (cdRaw) {
+          const d = new Date(cdRaw);
+          if (!isNaN(d.getTime())) countdownEnd = d.toISOString();
+        }
+        const obj = {
+          announcement: document.getElementById('set-announcement').value.trim(),
+          phoneDisplay: document.getElementById('set-phone').value.trim(),
+          countdownEnd,
+          popupEnabled: document.getElementById('set-popup-enabled').checked,
+          snowEnabled: document.getElementById('set-snow-enabled').checked
+        };
+        saveJson(SETTINGS_KEY, obj);
+        msgEl.textContent = 'تنظیمات سایت ذخیره شد و روی صفحات فروشگاه همین مرورگر اعمال می‌شود.';
+        msgEl.className = 'font-body text-body-md text-light-secondary';
+      });
+
+      /* Backup export/import */
+      const collectBackup = () => {
+        const data = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf('dideban_') === 0) {
+            try { data[k] = JSON.parse(localStorage.getItem(k)); }
+            catch (err) { data[k] = localStorage.getItem(k); }
+          }
+        }
+        return { exportedAt: new Date().toISOString(), data };
+      };
+      const exportBackup = () => download('dideban-backup.json', JSON.stringify(collectBackup(), null, 2));
+      document.getElementById('admin-export-btn').addEventListener('click', exportBackup);
+      document.getElementById('admin-backup-export-btn').addEventListener('click', exportBackup);
+      const showBackupMsg = (msg, isError) => {
+        const el = document.getElementById('admin-backup-msg');
+        el.textContent = msg;
+        el.className = 'font-body text-body-md ' + (isError ? 'text-light-error' : 'text-light-secondary');
+      };
+      document.getElementById('admin-import-btn').addEventListener('click', () => {
+        const fileInput = document.getElementById('admin-import-file');
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) { showBackupMsg('فایل بکاپ JSON را انتخاب کنید.', true); return; }
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const source = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+            if (!source || typeof source !== 'object') throw new Error('invalid');
+            let count = 0;
+            Object.keys(source).forEach((k) => {
+              if (k.indexOf('dideban_') === 0) {
+                const v = source[k];
+                localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+                count++;
+              }
+            });
+            if (!count) { showBackupMsg('در این فایل داده معتبری پیدا نشد.', true); return; }
+            renderAll();
+            showBackupMsg('بکاپ بازگردانی شد؛ ' + toFa(count) + ' بخش داده به‌روز شد.', false);
+          } catch (err) {
+            showBackupMsg('فایل انتخاب‌شده بکاپ معتبر JSON نیست.', true);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      const renderAll = () => {
+        renderStats(); renderProducts(); renderCustom(); renderOrders(); renderReviews();
+        renderChats(); renderCustomers(); renderDiscounts(); renderSettings();
       };
 
-      const renderAll = () => { renderStats(); renderProducts(); renderOrders(); renderReviews(); renderChats(); };
+      /* Global search */
+      document.getElementById('admin-global-search').addEventListener('input', (ev) => {
+        state.globalQuery = normalizeDigits(ev.target.value.trim()).toLowerCase();
+        renderOrders(); renderReviews(); renderChats(); renderCustomers();
+      });
 
       const unlock = () => {
         gate.hidden = true;
@@ -451,9 +1257,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         renderAll();
       };
       const sha256Hex = async (text) => {
-        if (!window.crypto || !crypto.subtle) return null;
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-        return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+        if (window.crypto && crypto.subtle) {
+          try {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+            return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+          } catch (err) {}
+        }
+        const cyrb = (str, seed) => {
+          let h1 = 0xdeadbeef ^ seed;
+          let h2 = 0x41c6ce57 ^ seed;
+          for (let i = 0; i < str.length; i++) {
+            const ch = str.charCodeAt(i);
+            h1 = Math.imul(h1 ^ ch, 2654435761);
+            h2 = Math.imul(h2 ^ ch, 1597334677);
+          }
+          h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+          h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+          return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+        };
+        let out = '';
+        for (let s = 0; s < 4; s++) out += cyrb(String(text) + '#' + s, 0x9e3779b9 + s);
+        return out;
       };
       const loginError = (msg) => {
         const el = document.getElementById('admin-login-error');
@@ -463,8 +1287,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const doLogin = async () => {
         const pw = document.getElementById('admin-password').value;
         const hash = await sha256Hex(pw);
-        if (!hash) { loginError('مرورگر امن (HTTPS) برای ورود لازم است.'); return; }
-        if (hash !== PASSWORD_HASH) { loginError('رمز ورود اشتباه است.'); return; }
+        if (hash !== PASSWORD_HASH && hash !== PASSWORD_HASH_FALLBACK) { loginError('رمز ورود اشتباه است.'); return; }
         loginError('');
         try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (err) {}
         unlock();
@@ -494,10 +1317,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             sec.hidden = !show;
             sec.classList.toggle('flex', show);
           });
+          if (name === 'dashboard') renderStats();
+          if (name === 'products') { renderProducts(); renderCustom(); }
           if (name === 'orders') renderOrders();
           if (name === 'reviews') renderReviews();
           if (name === 'chats') renderChats();
-          if (name === 'dashboard') renderStats();
+          if (name === 'customers') renderCustomers();
+          if (name === 'festival') { renderDiscounts(); renderSettings(); }
         });
       });
 
@@ -519,34 +1345,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         try { localStorage.removeItem(CHAT_MSGS_KEY); } catch (err) {}
         renderChats();
       });
-      document.getElementById('admin-export-btn').addEventListener('click', () => {
-        const reviews = {};
-        for (let i = 0; i < localStorage.length; i++) {
-          const key = localStorage.key(i);
-          if (key && key.indexOf(REV_PREFIX) === 0) reviews[key] = loadJson(key, []);
-        }
-        const data = {
-          exportedAt: new Date().toISOString(),
-          productsOverrides: loadJson(OV_KEY, {}),
-          orders: loadJson(ORDERS_KEY, []),
-          reviews,
-          chatMessages: loadJson(CHAT_MSGS_KEY, [])
-        };
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'dideban-export.json';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      });
 
       let alreadyUnlocked = false;
       try { alreadyUnlocked = sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (err) {}
       if (alreadyUnlocked) unlock();
     })();
   </script>
-
-</body></html>
+</body>
+</html>
