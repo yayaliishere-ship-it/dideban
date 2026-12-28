@@ -1005,15 +1005,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const renderCustomers = () => {
         /* Consultations */
         const consultsWrap = document.getElementById('admin-consults-list');
-        const consults = (loadJson(CONSULTS_KEY, []) || []).map((c, idx) => ({ c, idx })).filter(({ c }) => matchesGlobal(c.place, c.budget, c.phone, String(c.area || '')));
+        const consults = (loadJson(CONSULTS_KEY, []) || []).map((c, idx) => ({ c, idx })).filter(({ c }) => matchesGlobal(c.name, c.place, c.budget, c.phone, c.city, c.desc, String(c.area || '')));
         if (!consults.length) emptyHint(consultsWrap, 'هنوز درخواست مشاوره‌ای ثبت نشده است.');
         else {
           consultsWrap.innerHTML = '';
           consults.slice().reverse().forEach(({ c, idx }) => {
             const card = document.createElement('article');
             card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
-            card.innerHTML = '<div class="font-body text-body-md text-light-on-surface"><strong>' + escapeHtml(c.place || '—') + '</strong>'
-              + '<span class="text-light-on-surface-variant"> · متراژ: <span class="tabular-nums">' + toFa(c.area || 0) + '</span> متر · بودجه: ' + escapeHtml(c.budget || '—') + ' · موبایل: <span class="tabular-nums">' + escapeHtml(c.phone || '—') + '</span>' + (c.date ? ' · ' + escapeHtml(c.date) : '') + '</span></div>'
+            card.innerHTML = '<div class="font-body text-body-md text-light-on-surface"><strong>' + escapeHtml(c.name || c.place || '—') + '</strong>'
+              + '<span class="text-light-on-surface-variant">' + (c.place ? ' · نوع محل: ' + escapeHtml(c.place) : '') + ' · متراژ: <span class="tabular-nums">' + toFa(c.area || 0) + '</span> متر · بودجه: ' + escapeHtml(c.budget || '—') + ' · موبایل: <span class="tabular-nums">' + escapeHtml(c.phone || '—') + '</span>' + (c.city ? ' · شهر: ' + escapeHtml(c.city) : '') + (c.date ? ' · ' + escapeHtml(String(c.date).slice(0, 16)) : '') + '</span>'
+              + (c.desc ? '<div class="text-light-on-surface-variant mt-gutter-xs">توضیحات: ' + escapeHtml(c.desc) + '</div>' : '') + '</div>'
               + '<button type="button" class="admin-delete-consult rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '">حذف</button>';
             consultsWrap.appendChild(card);
           });
@@ -1081,8 +1082,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         else if (notifyBtn) deleteFromList(NOTIFY_KEY, parseInt(notifyBtn.getAttribute('data-idx'), 10));
       });
       document.getElementById('admin-export-consults-csv').addEventListener('click', () => {
-        const rows = [['نوع محل', 'متراژ (متر)', 'بودجه', 'موبایل', 'تاریخ']];
-        (loadJson(CONSULTS_KEY, []) || []).forEach((c) => rows.push([c.place || '', c.area || 0, c.budget || '', c.phone || '', c.date || '']));
+        const rows = [['نام', 'نوع محل', 'متراژ (متر)', 'بودجه', 'شهر', 'موبایل', 'توضیحات', 'تاریخ']];
+        (loadJson(CONSULTS_KEY, []) || []).forEach((c) => rows.push([c.name || '', c.place || '', c.area || 0, c.budget || '', c.city || '', c.phone || '', c.desc || '', c.date || '']));
         downloadCsv('dideban-consultations.csv', rows);
       });
       document.getElementById('admin-export-users-csv').addEventListener('click', () => {
