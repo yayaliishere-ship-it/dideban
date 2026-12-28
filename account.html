@@ -159,7 +159,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="max-w-7xl mx-auto flex items-center justify-center gap-gutter-md">
           <!-- Inline SVG Pomegranate (انار) -->
           <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">
+          <span id="site-announcement-text" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">
             کریسمس مبارک با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته
           </span>
           <!-- Inline SVG Watermelon Slice (هندوانه) -->
@@ -852,6 +852,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const snowBtn = document.getElementById('snow-toggle-btn');
       let snowOn = true;
       try { snowOn = localStorage.getItem('dideban_snow_off') !== '1'; } catch (err) {}
+      try { const _s = JSON.parse(localStorage.getItem('dideban_admin_settings_v1') || 'null'); if (_s && typeof _s.snowEnabled === 'boolean') snowOn = _s.snowEnabled; } catch (err) {}
       const applySnowState = () => {
         if (snowCanvas) snowCanvas.style.display = snowOn ? '' : 'none';
         if (snowBtn) {
@@ -920,6 +921,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
       let xmasSeen = false;
       try { xmasSeen = sessionStorage.getItem('dideban_xmas_seen') === '1'; } catch (err) {}
+      try { const _s2 = JSON.parse(localStorage.getItem('dideban_admin_settings_v1') || 'null'); if (_s2 && _s2.popupEnabled === false) xmasSeen = true; } catch (err) {}
       if (xmasPopup && !xmasSeen) xmasPopup.hidden = false;
       if (xmasClose) xmasClose.addEventListener('click', hideXmas);
       if (xmasShop) xmasShop.addEventListener('click', hideXmas);
@@ -998,6 +1000,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           syncDarkBtn();
         }
       });
+    })();
+  </script>
+<script>
+    /* Admin site settings (announcement text + phone number) from admin panel */
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('dideban_admin_settings_v1') || 'null');
+        if (!s) return;
+        if (s.announcement) {
+          var a = document.getElementById('site-announcement-text');
+          if (a) a.textContent = s.announcement;
+        }
+        var phoneDisplay = String(s.phoneDisplay || '').trim();
+        if (!phoneDisplay) return;
+        var digits = phoneDisplay
+          .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+          .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+          .replace(/[^0-9]/g, '');
+        document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
+          el.setAttribute('href', 'tel:' + digits);
+          if (el.textContent && el.textContent.indexOf('۹۱۰۰۴۵۸۰') > -1) el.textContent = phoneDisplay;
+        });
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (n) {
+          var par = n.parentElement;
+          if (!par) return;
+          var tag = par.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'OPTION') return;
+          if (n.nodeValue && n.nodeValue.indexOf('۰۲۱-۹۱۰۰۴۵۸۰') > -1) {
+            n.nodeValue = n.nodeValue.split('۰۲۱-۹۱۰۰۴۵۸۰').join(phoneDisplay);
+          }
+        });
+      } catch (err) {}
     })();
   </script>
 </body></html>
