@@ -542,6 +542,7 @@
         const mine = loadUserReviews();
         mine.unshift({ name, rating, text, date: 'هم‌اکنون' });
         try { localStorage.setItem(REV_KEY, JSON.stringify(mine)); } catch (e) {}
+        if (window.DDB && window.DDB.saveReview) { try { window.DDB.saveReview({ slug: PRODUCT_SLUG, name: name, rating: rating, text: text, date: 'هم‌اکنون' }).catch(() => {}); } catch (e) {} }
         renderReviews();
         document.getElementById('review-text').value = '';
         document.getElementById('review-rating').value = '5';
@@ -957,6 +958,7 @@
           const arr = Array.isArray(list) ? list : [];
           arr.push({ value: isEmail ? raw : phone, date: new Date().toISOString() });
           localStorage.setItem('dideban_newsletter_v1', JSON.stringify(arr));
+          if (window.DDB && window.DDB.subscribeNewsletter) { try { window.DDB.subscribeNewsletter(isEmail ? raw : phone).catch(() => {}); } catch (err) {} }
         } catch (err) {}
         showMsg('عضویت شما در خبرنامه دیده‌بان ثبت شد.', false);
         if (input) input.value = '';
@@ -989,6 +991,7 @@
         if (favs.includes(slug)) favs = favs.filter((s) => s !== slug);
         else favs = [slug, ...favs];
         try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (err) {}
+        if (window.DDB && window.DDB.pushUserData) { try { window.DDB.pushUserData().catch(() => {}); } catch (err) {} }
         syncFavButtons();
       });
 
@@ -1077,6 +1080,7 @@
             const arr = Array.isArray(list) ? list : [];
             arr.push({ slug: SLUG, phone: phone, date: new Date().toISOString() });
             localStorage.setItem(KEY, JSON.stringify(arr));
+            if (window.DDB && window.DDB.notifyStock) { try { window.DDB.notifyStock({ slug: SLUG, phone: phone }).catch(() => {}); } catch (err) {} }
           } catch (err) {}
           if (msg) { msg.textContent = 'ثبت شد! به محض موجود شدن این کالا، با پیامک خبرتان می‌کنیم.'; msg.className = 'font-body text-body-md text-light-secondary'; }
           if (input) input.value = '';

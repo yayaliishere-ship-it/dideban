@@ -438,6 +438,14 @@
               if (cred && cred.uid && window.DDB.getUserProfile) { try { profile = await window.DDB.getUserProfile(cred.uid); } catch (e) {} }
               const sess = { name: (profile && profile.name) || '', phone: (profile && profile.phone) || '', email: email, uid: (cred && cred.uid) || '' };
               try { localStorage.setItem(SESSION_KEY, JSON.stringify(sess)); } catch (e) {}
+              if (profile) {
+                try {
+                  const curFavs = JSON.parse(localStorage.getItem('dideban_favorites_v1') || '[]');
+                  if (Array.isArray(profile.favorites) && profile.favorites.length && !(Array.isArray(curFavs) && curFavs.length)) localStorage.setItem('dideban_favorites_v1', JSON.stringify(profile.favorites));
+                  const curCart = JSON.parse(localStorage.getItem('dideban_cart_v1') || '[]');
+                  if (Array.isArray(profile.cart) && profile.cart.length && !(Array.isArray(curCart) && curCart.length)) localStorage.setItem('dideban_cart_v1', JSON.stringify(profile.cart));
+                } catch (err) {}
+              }
               fail('');
               window.location.href = 'account.html';
               return;
@@ -732,6 +740,7 @@
           const arr = Array.isArray(list) ? list : [];
           arr.push({ value: isEmail ? raw : phone, date: new Date().toISOString() });
           localStorage.setItem('dideban_newsletter_v1', JSON.stringify(arr));
+          if (window.DDB && window.DDB.subscribeNewsletter) { try { window.DDB.subscribeNewsletter(isEmail ? raw : phone).catch(() => {}); } catch (err) {} }
         } catch (err) {}
         showMsg('عضویت شما در خبرنامه دیده‌بان ثبت شد.', false);
         if (input) input.value = '';
@@ -764,6 +773,7 @@
         if (favs.includes(slug)) favs = favs.filter((s) => s !== slug);
         else favs = [slug, ...favs];
         try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (err) {}
+        if (window.DDB && window.DDB.pushUserData) { try { window.DDB.pushUserData().catch(() => {}); } catch (err) {} }
         syncFavButtons();
       });
 

@@ -20,11 +20,20 @@
   var OV_KEY = 'dideban_admin_products_v1';
   var SETTINGS_KEY = 'dideban_admin_settings_v1';
   var DISCOUNTS_KEY = 'dideban_discount_codes_v1';
+  var CUSTOM_KEY = 'dideban_admin_custom_products_v1';
+  var FAV_KEY2 = 'dideban_favorites_v1';
+  var CART_KEY2 = 'dideban_cart_v1';
 
   var real = null;
   var loading = null;
   var savedListenChatCb = null;
   var adminCbs = [];
+  var cloudErrCbs = [];
+  var lastCloudErr = null;
+  function noteErr(e) {
+    lastCloudErr = e;
+    cloudErrCbs.forEach(function (cb) { try { cb(e); } catch (err) {} });
+  }
 
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
@@ -99,7 +108,7 @@
           if (started || !auth.currentUser) return;
           started = true;
           var me = auth.currentUser;
-          db.collection('chats').doc(me.uid).collection('messages').orderBy('ts').onSnapshot(function (snap) { try { cb(snapDocs(snap)); } catch (e) {} }, function () {});
+          db.collection('chats').doc(me.uid).collection('messages').orderBy('ts').onSnapshot(function (snap) { try { cb(snapDocs(snap)); } catch (e) {} }, function (e) { noteErr(e); });
         }
         auth.onAuthStateChanged(function (u) { if (u) start(); });
         if (auth.currentUser) start();
@@ -107,14 +116,14 @@
       adminSignIn: function (email, pw) { return auth.signInWithEmailAndPassword(email, pw); },
       adminSignOut: function () { return auth.signOut(); },
       onAdminChanged: function (cb) { auth.onAuthStateChanged(function (u) { cb(!!(u && u.email === ADMIN_EMAIL), u); }); },
-      listenOrders: function (cb) { return db.collection('orders').onSnapshot(function (s) { try { cb(snapDocsFb(s)); } catch (e) {} }, function () {}); },
-      listenConsultations: function (cb) { return db.collection('consultations').onSnapshot(function (s) { try { cb(snapDocsFb(s)); } catch (e) {} }, function () {}); },
+      listenOrders: function (cb) { return db.collection('orders').onSnapshot(function (s) { try { cb(snapDocsFb(s)); } catch (e) {} }, function (e) { noteErr(e); }); },
+      listenConsultations: function (cb) { return db.collection('consultations').onSnapshot(function (s) { try { cb(snapDocsFb(s)); } catch (e) {} }, function (e) { noteErr(e); }); },
       updateOrder: function (id, fields) { return db.collection('orders').doc(id).update(fields); },
       deleteOrder: function (id) { return db.collection('orders').doc(id).delete(); },
       deleteConsultation: function (id) { return db.collection('consultations').doc(id).delete(); },
-      listenThreads: function (cb) { return db.collection('chats').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function () {}); },
+      listenThreads: function (cb) { return db.collection('chats').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function (e) { noteErr(e); }); },
       listenThreadMessages: function (threadUid, cb) {
-        return db.collection('chats').doc(threadUid).collection('messages').orderBy('ts').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function () {});
+        return db.collection('chats').doc(threadUid).collection('messages').orderBy('ts').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function (e) { noteErr(e); });
       },
       adminSendChat: async function (threadUid, text) {
         var threadRef = db.collection('chats').doc(threadUid);
@@ -149,7 +158,7 @@
       changePassword: async function (newPass) {
         if (auth.currentUser && !auth.currentUser.isAnonymous) await auth.currentUser.updatePassword(newPass);
       },
-      listenUsers: function (cb) { return db.collection('users').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function () {}); },
+      listenUsers: function (cb) { return db.collection('users').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function (e) { noteErr(e); }); },
       deleteUserProfile: function (uidv) { return db.collection('users').doc(uidv).delete(); },
       /* Product overrides / discount codes / settings */
       loadOverrides: async function () {
@@ -166,7 +175,7 @@
       listenOverrides: function (cb) {
         return db.collection('product_overrides').onSnapshot(function (s) {
           try { var map = {}; s.docs.forEach(function (d) { map[d.id] = d.data(); }); cb(map); } catch (e) {}
-        }, function () {});
+        }, function (e) { noteErr(e); });
       },
       getDiscountCode: async function (code) {
         await waitReady();
@@ -179,7 +188,7 @@
         return db.collection('discount_codes').doc(code).set({ code: code, percent: Number(c.percent) || 0, active: c.active !== false, updatedAt: Date.now() }, { merge: true });
       },
       deleteDiscountCode: function (code) { return db.collection('discount_codes').doc(String(code || '').toUpperCase()).delete(); },
-      listenDiscounts: function (cb) { return db.collection('discount_codes').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function () {}); },
+      listenDiscounts: function (cb) { return db.collection('discount_codes').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function (e) { noteErr(e); }); },
       getSettings: async function () {
         await waitReady();
         var doc = await db.collection('settings').doc('site').get();
@@ -189,7 +198,62 @@
         return db.collection('settings').doc('site').set(Object.assign({}, obj, { updatedAt: Date.now() }), { merge: true });
       },
       listenSettings: function (cb) {
-        return db.collection('settings').doc('site').onSnapshot(function (d) { try { cb(d.exists ? d.data() : null); } catch (e) {} }, function () {});
+        return db.collection('settings').doc('site').onSnapshot(function (d) { try { cb(d.exists ? d.data() : null); } catch (e) {} }, function (e) { noteErr(e); });
+      },
+      /* Reviews / custom products / newsletter / stock notify / user data / ping */
+      saveReview: async function (r) {
+        try {
+          await waitReady();
+          if (!auth.currentUser) return null;
+          var ref = await db.collection('reviews').add({ slug: String(r.slug || ''), name: String(r.name || ''), rating: Number(r.rating) || 5, text: String(r.text || ''), date: String(r.date || ''), approved: r.approved !== false, adminReply: String(r.adminReply || ''), createdAt: Date.now() });
+          return ref.id;
+        } catch (e) { noteErr(e); return null; }
+      },
+      listenReviews: function (cb) { return db.collection('reviews').orderBy('createdAt').onSnapshot(function (s) { try { cb(snapDocsFb(s)); } catch (e) {} }, function (e) { noteErr(e); }); },
+      updateReview: function (id, fields) { return db.collection('reviews').doc(id).update(fields); },
+      deleteReview: function (id) { return db.collection('reviews').doc(id).delete(); },
+      saveCustomProduct: function (p) { return db.collection('custom_products').doc(p.slug).set(Object.assign({}, p, { updatedAt: Date.now() }), { merge: true }); },
+      deleteCustomProduct: function (slug) { return db.collection('custom_products').doc(slug).delete(); },
+      listenCustomProducts: function (cb) { return db.collection('custom_products').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function (e) { noteErr(e); }); },
+      subscribeNewsletter: async function (value) {
+        try {
+          await waitReady();
+          if (!auth.currentUser) return null;
+          var ref = await db.collection('newsletter').add({ value: String(value || ''), date: new Date().toISOString(), createdAt: Date.now() });
+          return ref.id;
+        } catch (e) { noteErr(e); return null; }
+      },
+      listenNewsletter: function (cb) { return db.collection('newsletter').onSnapshot(function (s) { try { cb(snapDocsFb(s)); } catch (e) {} }, function (e) { noteErr(e); }); },
+      deleteNewsletter: function (id) { return db.collection('newsletter').doc(id).delete(); },
+      notifyStock: async function (item) {
+        try {
+          await waitReady();
+          if (!auth.currentUser) return null;
+          var ref = await db.collection('stock_notify').add({ slug: String(item.slug || ''), phone: String(item.phone || ''), date: new Date().toISOString(), createdAt: Date.now() });
+          return ref.id;
+        } catch (e) { noteErr(e); return null; }
+      },
+      listenStockNotify: function (cb) { return db.collection('stock_notify').onSnapshot(function (s) { try { cb(snapDocsFb(s)); } catch (e) {} }, function (e) { noteErr(e); }); },
+      deleteStockNotify: function (id) { return db.collection('stock_notify').doc(id).delete(); },
+      pushUserData: async function () {
+        try {
+          var sess = null;
+          try { sess = JSON.parse(localStorage.getItem('dideban_current_user') || 'null'); } catch (e) {}
+          if (!sess || !sess.uid) return;
+          await waitReady();
+          if (!auth.currentUser) return;
+          var favs = [], cart = [];
+          try { favs = JSON.parse(localStorage.getItem(FAV_KEY2) || '[]'); } catch (e) {}
+          try { cart = JSON.parse(localStorage.getItem(CART_KEY2) || '[]'); } catch (e) {}
+          await db.collection('users').doc(sess.uid).set({ favorites: Array.isArray(favs) ? favs : [], cart: Array.isArray(cart) ? cart : [], updatedAt: Date.now() }, { merge: true });
+        } catch (e) { noteErr(e); }
+      },
+      pingCloud: async function () {
+        try {
+          await waitReady();
+          await db.collection('settings').doc('site').get();
+          return { ok: true };
+        } catch (e) { return { ok: false, code: (e && e.code) || 'unknown', message: String((e && e.message) || e) }; }
       },
       /* Public-page idle sync: refresh local caches from cloud (overrides, settings, discount codes) */
       idleSync: async function () {
@@ -229,6 +293,65 @@
               }
             }
           }
+          /* custom products mirror */
+          try {
+            var cs = await db.collection('custom_products').get().then(function (s) { return s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }).catch(function () { return null; });
+            if (cs) {
+              cs.sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+              try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(cs)); } catch (e) {}
+            }
+          } catch (e) {}
+          /* reviews mirror into per-product local keys */
+          try {
+            var rs = await db.collection('reviews').get().then(function (s) { return s.docs.map(function (d) { return d.data(); }); }).catch(function () { return null; });
+            if (rs && rs.length) {
+              var changedRev = false;
+              var bySlug = {};
+              rs.forEach(function (r) { if (r && r.slug) { (bySlug[r.slug] = bySlug[r.slug] || []).push(r); } });
+              Object.keys(bySlug).forEach(function (slug) {
+                var k = 'dideban_reviews_' + slug;
+                var localRevs = [];
+                try { localRevs = JSON.parse(localStorage.getItem(k) || '[]'); if (!Array.isArray(localRevs)) localRevs = []; } catch (e) { localRevs = []; }
+                var seen = new Set(localRevs.map(function (r) { return [r.name || '', r.text || '', r.date || ''].join('|'); }));
+                bySlug[slug].forEach(function (r) {
+                  var sig = [r.name || '', r.text || '', r.date || ''].join('|');
+                  if (!seen.has(sig)) { localRevs.push({ name: r.name || '', rating: r.rating || 5, text: r.text || '', date: r.date || '', approved: r.approved !== false, adminReply: r.adminReply || '' }); seen.add(sig); changedRev = true; }
+                });
+                try { localStorage.setItem(k, JSON.stringify(localRevs)); } catch (e) {}
+              });
+              if (changedRev) {
+                var revEl = document.getElementById('reviews-list');
+                var alreadyRev = null;
+                try { alreadyRev = sessionStorage.getItem('ddb_rev_reloaded'); } catch (e) {}
+                if (revEl && !alreadyRev) {
+                  try { sessionStorage.setItem('ddb_rev_reloaded', '1'); } catch (e) {}
+                  location.reload();
+                }
+              }
+            }
+          } catch (e) {}
+          /* logged-in user favorites/cart pull */
+          try {
+            var sess2 = null;
+            try { sess2 = JSON.parse(localStorage.getItem('dideban_current_user') || 'null'); } catch (e) {}
+            if (sess2 && sess2.uid) {
+              var udoc = await db.collection('users').doc(sess2.uid).get().catch(function () { return null; });
+              if (udoc && udoc.exists) {
+                var ud = udoc.data() || {};
+                if (Array.isArray(ud.favorites)) {
+                  var lf = []; try { lf = JSON.parse(localStorage.getItem(FAV_KEY2) || '[]'); } catch (e) {}
+                  if (!Array.isArray(lf)) lf = [];
+                  var mergedF = lf.slice();
+                  ud.favorites.forEach(function (s) { if (mergedF.indexOf(s) < 0) mergedF.push(s); });
+                  try { localStorage.setItem(FAV_KEY2, JSON.stringify(mergedF)); } catch (e) {}
+                }
+                if (Array.isArray(ud.cart) && ud.cart.length) {
+                  var lc = []; try { lc = JSON.parse(localStorage.getItem(CART_KEY2) || '[]'); } catch (e) {}
+                  if (!Array.isArray(lc) || !lc.length) { try { localStorage.setItem(CART_KEY2, JSON.stringify(ud.cart)); } catch (e) {} }
+                }
+              }
+            }
+          } catch (e) {}
         } catch (e) {}
       }
     };
@@ -322,7 +445,27 @@
     listenDiscounts: function (cb) { delegate('listenDiscounts', [cb]); },
     getSettings: function () { return delegate('getSettings', []); },
     saveSettings: function (obj) { return delegate('saveSettings', [obj]); },
-    listenSettings: function (cb) { delegate('listenSettings', [cb]); }
+    listenSettings: function (cb) { delegate('listenSettings', [cb]); },
+    saveReview: function (r) { return delegate('saveReview', [r]); },
+    listenReviews: function (cb) { delegate('listenReviews', [cb]); },
+    updateReview: function (id, f) { return delegate('updateReview', [id, f]); },
+    deleteReview: function (id) { return delegate('deleteReview', [id]); },
+    saveCustomProduct: function (p) { return delegate('saveCustomProduct', [p]); },
+    deleteCustomProduct: function (slug) { return delegate('deleteCustomProduct', [slug]); },
+    listenCustomProducts: function (cb) { delegate('listenCustomProducts', [cb]); },
+    subscribeNewsletter: function (v) { return delegate('subscribeNewsletter', [v]); },
+    listenNewsletter: function (cb) { delegate('listenNewsletter', [cb]); },
+    deleteNewsletter: function (id) { return delegate('deleteNewsletter', [id]); },
+    notifyStock: function (item) { return delegate('notifyStock', [item]); },
+    listenStockNotify: function (cb) { delegate('listenStockNotify', [cb]); },
+    deleteStockNotify: function (id) { return delegate('deleteStockNotify', [id]); },
+    pushUserData: function () { return delegate('pushUserData', []); },
+    pingCloud: function () { return delegate('pingCloud', []); },
+    onCloudError: function (cb) {
+      cloudErrCbs.push(cb);
+      if (lastCloudErr) { try { cb(lastCloudErr); } catch (e) {} }
+    },
+    lastError: function () { return lastCloudErr; }
   };
 
   window.DDB = stub;
@@ -336,10 +479,12 @@
     document.addEventListener('click', function (ev) {
       try { if (ev.target.closest && ev.target.closest('#chat-open-btn')) ensure(); } catch (e) {}
     }, true);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && real) { try { real.pushUserData().catch(function () {}); } catch (e) {} } });
+    window.addEventListener('beforeunload', function () { if (real) { try { real.pushUserData().catch(function () {}); } catch (e) {} } });
     scheduleIdle(function () {
       ensure().then(function (d) { if (d && d.idleSync) return d.idleSync(); }).catch(function () {});
     }, 6000);
   } else {
-    scheduleIdle(function () { ensure().catch(function () {}); }, 2500);
+    scheduleIdle(function () { ensure().then(function (d) { if (d && d.idleSync) return d.idleSync(); }).catch(function () {}); }, 2500);
   }
 })();

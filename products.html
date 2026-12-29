@@ -791,6 +791,7 @@
           const arr = Array.isArray(list) ? list : [];
           arr.push({ value: isEmail ? raw : phone, date: new Date().toISOString() });
           localStorage.setItem('dideban_newsletter_v1', JSON.stringify(arr));
+          if (window.DDB && window.DDB.subscribeNewsletter) { try { window.DDB.subscribeNewsletter(isEmail ? raw : phone).catch(() => {}); } catch (err) {} }
         } catch (err) {}
         showMsg('عضویت شما در خبرنامه دیده‌بان ثبت شد.', false);
         if (input) input.value = '';
@@ -823,6 +824,7 @@
         if (favs.includes(slug)) favs = favs.filter((s) => s !== slug);
         else favs = [slug, ...favs];
         try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (err) {}
+        if (window.DDB && window.DDB.pushUserData) { try { window.DDB.pushUserData().catch(() => {}); } catch (err) {} }
         syncFavButtons();
       });
 
