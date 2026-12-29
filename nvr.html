@@ -538,7 +538,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let currentUser = loadUser();
 
       const scrollMsgs = () => { messagesEl.scrollTop = messagesEl.scrollHeight; };
-      const appendMsg = (role, text, save) => {
+      const appendMsg = (role, text, save, fbId) => {
         const bubble = document.createElement('div');
         bubble.className = role === 'user'
           ? 'self-end max-w-[82%] rounded-2xl rounded-bl-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-body text-body-md shadow-sm'
@@ -548,8 +548,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         scrollMsgs();
         if (save) {
           const msgs = loadMsgs();
-          msgs.push({ role, text });
+          msgs.push(fbId ? { role, text, fbId } : { role, text });
           saveMsgs(msgs);
+          if (!fbId && window.DDB && window.DDB.sendChatMessage) {
+            try { window.DDB.sendChatMessage(role, text); } catch (err) {}
+          }
         }
         return bubble;
       };
@@ -628,6 +631,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       openBtn.addEventListener('click', () => { setTimeout(syncChatBadge, 0); });
       syncChatBadge();
+
+      /* Cloud chat sync (Firestore): admin replies from any device appear here live */
+      const startFbChat = () => {
+        if (!window.DDB || !window.DDB.listenChat) return;
+        window.DDB.listenChat((docs) => {
+          const msgs = loadMsgs();
+          const have = new Set(msgs.filter((m) => m.fbId).map((m) => m.fbId));
+          let changed = false;
+          (docs || []).forEach((d) => {
+            if (!d.id || have.has(d.id)) return;
+            const role = d.role || 'support';
+            const text = d.text || '';
+            const localIdx = msgs.findIndex((m) => !m.fbId && m.role === role && m.text === text);
+            if (localIdx >= 0) { msgs[localIdx].fbId = d.id; }
+            else { msgs.push({ role: role, text: text, fbId: d.id }); }
+            have.add(d.id);
+            changed = true;
+          });
+          if (changed) { saveMsgs(msgs); renderAllStored(); syncChatBadge(); }
+        });
+      };
+      if (document.readyState === 'complete') startFbChat();
+      else window.addEventListener('load', startFbChat);
 
       openBtn.addEventListener('click', () => {
         panel.hidden = !panel.hidden;
@@ -1043,6 +1069,105 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           setTimeout(() => { btn.textContent = oldText; }, 1600);
         });
       });
+    })();
+  </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    /* Cloud database bridge (Firebase/Firestore) — falls back to localStorage when unavailable */
+    (function () {
+      window.DDB = null;
+  const config = {
+    apiKey: "AIzaSyCTjB8IlttQ2AlRf2_tnCbngIrls7PCRag",
+    authDomain: "dideban-61129.firebaseapp.com",
+    projectId: "dideban-61129",
+    storageBucket: "dideban-61129.firebasestorage.app",
+    messagingSenderId: "363042241058",
+    appId: "1:363042241058:web:83c4678b48d6044e21e87b"
+  };
+      const ADMIN_EMAIL = 'admin@dideban.com';
+      try {
+        if (typeof firebase === 'undefined' || !firebase.initializeApp) return;
+        firebase.initializeApp(config);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const isPanel = !!document.getElementById('admin-panel');
+        let resolveReady = null;
+        const ready = new Promise((res) => { resolveReady = res; });
+        let uid = null;
+        auth.onAuthStateChanged((u) => { uid = u ? u.uid : null; if (resolveReady) resolveReady(u); });
+        if (!isPanel) { try { const p = auth.signInAnonymously(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+        const waitReady = () => Promise.race([ready, new Promise((r) => setTimeout(r, 4000))]);
+        const snapDocs = (snap) => snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+        const snapDocsFb = (snap) => snap.docs.map((d) => Object.assign({ __fbId: d.id }, d.data()));
+        const chatMeta = () => {
+          let name = '', phone = '';
+          try { const cu = JSON.parse(sessionStorage.getItem('dideban_chat_user_v1') || 'null'); if (cu) { name = cu.name || ''; phone = cu.phone || ''; } } catch (e) {}
+          return { name: name, phone: phone };
+        };
+        window.DDB = {
+          ready: ready,
+          currentUid: () => uid,
+          isAdminSignedIn: () => !!(auth.currentUser && auth.currentUser.email === ADMIN_EMAIL),
+          saveOrder: async (order) => {
+            try {
+              await waitReady();
+              if (!auth.currentUser) return null;
+              const ref = await db.collection('orders').add(Object.assign({}, order, { uid: auth.currentUser.uid, createdAt: Date.now() }));
+              return ref.id;
+            } catch (e) { return null; }
+          },
+          saveConsultation: async (c) => {
+            try {
+              await waitReady();
+              if (!auth.currentUser) return null;
+              const ref = await db.collection('consultations').add(Object.assign({}, c, { uid: auth.currentUser.uid, createdAt: Date.now() }));
+              return ref.id;
+            } catch (e) { return null; }
+          },
+          sendChatMessage: async (role, text) => {
+            try {
+              await waitReady();
+              const me = auth.currentUser;
+              if (!me) return;
+              const threadRef = db.collection('chats').doc(me.uid);
+              await threadRef.collection('messages').add({ role: role, text: String(text || ''), ts: Date.now() });
+              const who = chatMeta();
+              const meta = { lastText: String(text || '').slice(0, 120), lastRole: role, updatedAt: Date.now() };
+              if (who.name) meta.name = who.name;
+              if (who.phone) meta.phone = who.phone;
+              try { await threadRef.set(meta, { merge: true }); } catch (e) {}
+            } catch (e) {}
+          },
+          listenChat: (cb) => {
+            let started = false;
+            const start = () => {
+              if (started || !auth.currentUser) return;
+              started = true;
+              const me = auth.currentUser;
+              db.collection('chats').doc(me.uid).collection('messages').orderBy('ts').onSnapshot((snap) => { try { cb(snapDocs(snap)); } catch (e) {} }, () => {});
+            };
+            auth.onAuthStateChanged((u) => { if (u) start(); });
+            if (auth.currentUser) start();
+          },
+          adminSignIn: (email, pw) => auth.signInWithEmailAndPassword(email, pw),
+          adminSignOut: () => auth.signOut(),
+          onAdminChanged: (cb) => { auth.onAuthStateChanged((u) => cb(!!(u && u.email === ADMIN_EMAIL), u)); },
+          listenOrders: (cb) => db.collection('orders').onSnapshot((s) => { try { cb(snapDocsFb(s)); } catch (e) {} }, () => {}),
+          listenConsultations: (cb) => db.collection('consultations').onSnapshot((s) => { try { cb(snapDocsFb(s)); } catch (e) {} }, () => {}),
+          updateOrder: (id, fields) => db.collection('orders').doc(id).update(fields),
+          deleteOrder: (id) => db.collection('orders').doc(id).delete(),
+          deleteConsultation: (id) => db.collection('consultations').doc(id).delete(),
+          listenThreads: (cb) => db.collection('chats').onSnapshot((s) => { try { cb(snapDocs(s)); } catch (e) {} }, () => {}),
+          listenThreadMessages: (threadUid, cb) => db.collection('chats').doc(threadUid).collection('messages').orderBy('ts').onSnapshot((s) => { try { cb(snapDocs(s)); } catch (e) {} }, () => {}),
+          adminSendChat: async (threadUid, text) => {
+            const threadRef = db.collection('chats').doc(threadUid);
+            await threadRef.collection('messages').add({ role: 'support', text: String(text || ''), ts: Date.now() });
+            try { await threadRef.set({ lastText: String(text || '').slice(0, 120), lastRole: 'support', updatedAt: Date.now() }, { merge: true }); } catch (e) {}
+          }
+        };
+      } catch (e) { window.DDB = null; }
     })();
   </script>
 </body></html>

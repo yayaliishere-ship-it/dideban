@@ -191,6 +191,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </nav>
     </header>
 
+    <div id="admin-fb-bar" class="max-w-7xl mx-auto w-full px-gutter-lg lg:px-page-margin pt-gutter-md">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-sm">
+        <p class="font-label text-label-lg text-light-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">cloud_sync</span> اتصال به دیتابیس ابری (Firebase)</p>
+        <div id="admin-fb-login-row" class="flex flex-col sm:flex-row gap-gutter-sm">
+          <input id="admin-fb-email" type="email" value="admin@dideban.com" autocomplete="username" dir="ltr" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30" aria-label="ایمیل ادمین فایربیس">
+          <input id="admin-fb-password" type="password" autocomplete="current-password" placeholder="رمز حساب ادمین فایربیس" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30" aria-label="رمز حساب ادمین فایربیس">
+          <button type="button" id="admin-fb-login-btn" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-3 font-label text-label-lg hover:opacity-90 transition-opacity shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_done</span> ورود به دیتابیس ابری</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <p id="admin-fb-status" role="status" class="font-body text-body-md text-light-on-surface-variant">وضعیت: متصل نیست — داده‌ها فعلاً فقط روی همین مرورگر ذخیره می‌شوند.</p>
+          <button type="button" id="admin-fb-logout-btn" hidden class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_off</span> قطع اتصال ابری</button>
+        </div>
+      </div>
+    </div>
     <main class="max-w-7xl mx-auto w-full px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
 
       <!-- Dashboard -->
@@ -330,6 +344,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" id="admin-clear-chat-btn" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg text-light-error hover:border-light-error transition-colors">پاک کردن تاریخچه گفتگو</button>
         </div>
         <p id="admin-chat-user-info" class="font-body text-body-md text-light-on-surface-variant"></p>
+        <div id="admin-fb-chatbar" class="flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-lg text-light-on-surface">گفتگوها (دیتابیس ابری):</p>
+          <div id="admin-fb-threads" class="flex flex-wrap gap-gutter-xs">
+            <span class="font-body text-body-md text-light-on-surface-variant">برای دیدن گفتگوهای ابری، ورود ادمین به دیتابیس لازم است (نوار بالای پنل).</span>
+          </div>
+        </div>
         <div id="admin-chat-messages" class="flex flex-col gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md min-h-40"></div>
         <form id="admin-chat-reply-form" class="flex flex-col sm:flex-row gap-gutter-sm">
           <input id="admin-chat-reply" type="text" placeholder="پاسخ پشتیبانی را بنویسید…" aria-label="متن پاسخ پشتیبانی" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
@@ -449,6 +469,111 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const DISCOUNT_CUSTOM_KEY = 'dideban_discount_codes_v1';
       const SETTINGS_KEY = 'dideban_admin_settings_v1';
       const CONSULTS_KEY = 'dideban_consultations_v1';
+
+      /* Cloud database (Firestore) state + helpers */
+      let fbReady = false;
+      let fbOrders = [];
+      let fbConsults = [];
+      let fbThreads = [];
+      let fbActiveThread = null;
+      let fbThreadMessages = [];
+      let fbUnsubThread = null;
+      const mergedOrdersList = () => {
+        const local = loadJson(ORDERS_KEY, []);
+        const arr = Array.isArray(local) ? local : [];
+        if (!fbReady) return arr;
+        const fbByCode = new Map(fbOrders.filter((o) => o.code).map((o) => [o.code, o]));
+        const out = arr.map((o) => (o.code && fbByCode.has(o.code) ? fbByCode.get(o.code) : o));
+        const codes = new Set(arr.map((o) => o.code).filter(Boolean));
+        fbOrders.forEach((o) => { if (!o.code || !codes.has(o.code)) out.push(o); });
+        return out;
+      };
+      const mergedConsultsList = () => {
+        const local = loadJson(CONSULTS_KEY, []);
+        const arr = Array.isArray(local) ? local : [];
+        if (!fbReady) return arr;
+        const keys = new Set(arr.map((c) => [c.phone || '', c.date || '', c.name || ''].join('|')));
+        const out = arr.slice();
+        fbConsults.forEach((c) => { const k = [c.phone || '', c.date || '', c.name || ''].join('|'); if (!keys.has(k)) out.push(c); });
+        return out;
+      };
+      const fbThreadLabel = (uid) => {
+        const th = fbThreads.find((x) => x.id === uid);
+        if (!th) return uid;
+        return [th.name || 'مشتری', th.phone || ''].filter(Boolean).join(' · ') || uid;
+      };
+      const renderFbThreads = () => {
+        const wrap = document.getElementById('admin-fb-threads');
+        if (!wrap) return;
+        if (!fbReady) {
+          wrap.innerHTML = '<span class="font-body text-body-md text-light-on-surface-variant">برای دیدن گفتگوهای ابری، ورود ادمین به دیتابیس لازم است (نوار بالای پنل).</span>';
+          return;
+        }
+        const mkBtn = (id, label, active) => '<button type="button" class="admin-fb-thread-btn rounded-full px-gutter-md py-2 font-label text-label-lg ' + (active ? 'bg-light-primary text-light-on-primary' : 'border border-light-outline-variant hover:border-light-primary transition-colors') + '" data-uid="' + escapeHtml(id) + '">' + escapeHtml(label) + '</button>';
+        let html = mkBtn('local', 'همین مرورگر', fbActiveThread === 'local' || !fbActiveThread);
+        fbThreads.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).forEach((th) => {
+          html += mkBtn(th.id, fbThreadLabel(th.id), fbActiveThread === th.id);
+        });
+        wrap.innerHTML = html;
+      };
+      const selectFbThread = (uid) => {
+        fbActiveThread = uid;
+        if (fbUnsubThread) { try { fbUnsubThread(); } catch (e) {} fbUnsubThread = null; }
+        fbThreadMessages = [];
+        if (uid && uid !== 'local' && window.DDB && window.DDB.listenThreadMessages) {
+          fbUnsubThread = window.DDB.listenThreadMessages(uid, (docs) => { fbThreadMessages = docs; renderChats(); }) || null;
+        }
+        renderChats();
+      };
+      const setFbStatus = (txt, ok) => {
+        const el = document.getElementById('admin-fb-status');
+        if (el) el.textContent = txt;
+        const lo = document.getElementById('admin-fb-logout-btn');
+        if (lo) lo.hidden = !ok;
+        const li = document.getElementById('admin-fb-login-row');
+        if (li) li.style.display = ok ? 'none' : '';
+      };
+      const initFbAdmin = () => {
+        if (!window.DDB || !window.DDB.onAdminChanged) {
+          setFbStatus('وضعیت: کتابخانه ابری در دسترس نیست (اتصال اینترنت را بررسی کنید) — حالت محلی فعال است.', false);
+          return;
+        }
+        window.DDB.onAdminChanged((isAdmin) => {
+          fbReady = !!isAdmin;
+          if (isAdmin) {
+            setFbStatus('متصل به دیتابیس ابری ✓ — سفارش‌ها، مشاوره‌ها و گفتگوها از همه دستگاه‌ها همگام می‌شوند.', true);
+            window.DDB.listenOrders((docs) => { fbOrders = docs; renderOrders(); renderStats(); });
+            window.DDB.listenConsultations((docs) => { fbConsults = docs; renderCustomers(); renderStats(); });
+            window.DDB.listenThreads((docs) => { fbThreads = docs; if (!fbActiveThread) fbActiveThread = 'local'; renderChats(); });
+          } else {
+            fbReady = false; fbOrders = []; fbConsults = []; fbThreads = []; fbThreadMessages = [];
+            setFbStatus('وضعیت: متصل نیست — برای همگام‌سازی ابری با حساب ادمین وارد شوید.', false);
+            renderFbThreads();
+          }
+        });
+      };
+      document.getElementById('admin-fb-threads').addEventListener('click', (ev) => {
+        const b = ev.target.closest('.admin-fb-thread-btn');
+        if (!b) return;
+        selectFbThread(b.getAttribute('data-uid'));
+      });
+      document.getElementById('admin-fb-login-btn').addEventListener('click', async () => {
+        const email = document.getElementById('admin-fb-email').value.trim();
+        const pw = document.getElementById('admin-fb-password').value;
+        const st = document.getElementById('admin-fb-status');
+        if (!window.DDB || !window.DDB.adminSignIn) { if (st) st.textContent = 'کتابخانه ابری لود نشده است؛ اتصال اینترنت را بررسی کنید.'; return; }
+        try {
+          await window.DDB.adminSignIn(email, pw);
+          document.getElementById('admin-fb-password').value = '';
+        } catch (e) {
+          if (st) st.textContent = 'ورود به دیتابیس ابری ناموفق بود؛ ایمیل و رمز حساب ادمین فایربیس را بررسی کنید.';
+        }
+      });
+      document.getElementById('admin-fb-logout-btn').addEventListener('click', () => {
+        if (window.DDB && window.DDB.adminSignOut) { try { window.DDB.adminSignOut().catch(() => {}); } catch (e) {} }
+      });
+      if (document.readyState === 'complete') initFbAdmin();
+      else window.addEventListener('load', initFbAdmin);
       const NEWSLETTER_KEY = 'dideban_newsletter_v1';
       const NOTIFY_KEY = 'dideban_stock_notify_v1';
       const USERS_KEY = 'dideban_users_v1';
@@ -562,7 +687,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setStat('stat-products', list.length);
         setStat('stat-active', list.filter((p) => p.active).length);
         setStat('stat-lowstock', list.filter((p) => p.active && p.stock <= 5).length);
-        const orders = loadJson(ORDERS_KEY, []);
+        const orders = mergedOrdersList();
         const safeOrders = Array.isArray(orders) ? orders : [];
         setStat('stat-orders', safeOrders.length);
         setStat('stat-reviews', allUserReviews().length);
@@ -574,7 +699,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const startToday = new Date(); startToday.setHours(0, 0, 0, 0);
         setStat('stat-orders-today', valid.filter((o) => orderTime(o) >= startToday.getTime()).length);
         setStat('stat-orders-week', valid.filter((o) => orderTime(o) >= now - 7 * 86400000).length);
-        setStat('stat-consults', (loadJson(CONSULTS_KEY, []) || []).length);
+        setStat('stat-consults', mergedConsultsList().length);
         setStat('stat-newsletter', (loadJson(NEWSLETTER_KEY, []) || []).length);
         setStat('stat-notify', (loadJson(NOTIFY_KEY, []) || []).length);
         setStat('stat-users', (loadJson(USERS_KEY, []) || []).length);
@@ -771,11 +896,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         el.hidden = !msg;
       };
       const filteredOrders = () => {
-        const orders = loadJson(ORDERS_KEY, []);
-        const arr = Array.isArray(orders) ? orders : [];
+        const localOrders = loadJson(ORDERS_KEY, []);
+        const localArr = Array.isArray(localOrders) ? localOrders : [];
+        const localCodes = new Set(localArr.map((o) => o.code).filter(Boolean));
+        const fbByCode = new Map(fbOrders.filter((o) => o.code).map((o) => [o.code, o]));
+        const merged = localArr.map((o, idx) => {
+          const f = o.code ? fbByCode.get(o.code) : null;
+          return f ? { o: f, idx: idx, fbId: f.__fbId } : { o: o, idx: idx };
+        });
+        if (fbReady) fbOrders.forEach((o) => { if (!o.code || !localCodes.has(o.code)) merged.push({ o: o, idx: -1, fbId: o.__fbId }); });
         const q = normalizeDigits(document.getElementById('admin-orders-search').value.trim()).toLowerCase();
         const statusF = document.getElementById('admin-orders-status-filter').value;
-        return arr.map((o, idx) => ({ o, idx })).filter(({ o }) => {
+        return merged.filter(({ o }) => {
           const st = o.status || 'ثبت‌شده';
           if (statusF && st !== statusF) return false;
           if (q) {
@@ -800,7 +932,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
         wrap.innerHTML = '';
-        list.forEach(({ o, idx }) => {
+        list.forEach(({ o, idx, fbId }) => {
           const card = document.createElement('article');
           card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm';
           const itemsText = (o.items || []).map((i) => escapeHtml(i.name) + ' × ' + toFa(i.qty || 0) + ' (' + faPrice(i.price || 0) + ')').join('، ');
@@ -817,9 +949,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             + (o.discount ? ' · <span class="text-light-secondary">تخفیف: <span class="tabular-nums">− ' + faPrice(o.discount) + ' تومان</span></span>' : '')
             + ' · <span class="text-light-on-surface-variant">قابل پرداخت:</span> <strong class="text-light-primary tabular-nums">' + faPrice(o.total || 0) + ' تومان</strong></p>'
             + '<div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">'
-            + '<label class="font-body text-body-md text-light-on-surface-variant">وضعیت سفارش <select class="admin-order-status mt-gutter-xs sm:mt-0 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30" data-index="' + idx + '" aria-label="وضعیت سفارش">' + options + '</select></label>'
+            + '<label class="font-body text-body-md text-light-on-surface-variant">وضعیت سفارش <select class="admin-order-status mt-gutter-xs sm:mt-0 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30" data-index="' + idx + '" data-fbid="' + (fbId || '') + '" aria-label="وضعیت سفارش">' + options + '</select></label>'
             + '<button type="button" class="admin-print-order rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity" data-code="' + escapeHtml(o.code || '') + '">چاپ فاکتور</button>'
-            + '<button type="button" class="admin-delete-order rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg text-light-error hover:border-light-error transition-colors" data-index="' + idx + '">حذف سفارش</button>'
+            + '<button type="button" class="admin-delete-order rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg text-light-error hover:border-light-error transition-colors" data-index="' + idx + '" data-fbid="' + (fbId || '') + '">حذف سفارش</button>'
             + '</div>';
           wrap.appendChild(card);
         });
@@ -857,6 +989,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('admin-orders-list').addEventListener('change', (ev) => {
         const sel = ev.target.closest('.admin-order-status');
         if (!sel) return;
+        const fbId = sel.getAttribute('data-fbid');
+        if (fbId && window.DDB && window.DDB.updateOrder) {
+          window.DDB.updateOrder(fbId, { status: sel.value }).then(() => {
+            const fo = fbOrders.find((x) => x.__fbId === fbId);
+            if (fo) fo.status = sel.value;
+            renderOrders(); renderStats();
+            showOrdersMsg('وضعیت سفارش به «' + sel.value + '» تغییر کرد (دیتابیس ابری).');
+          }).catch(() => showOrdersMsg('خطا در به‌روزرسانی ابری سفارش؛ دوباره تلاش کنید.'));
+          return;
+        }
         const idx = parseInt(sel.getAttribute('data-index'), 10);
         const orders = loadJson(ORDERS_KEY, []);
         if (Array.isArray(orders) && orders[idx]) {
@@ -877,6 +1019,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
         if (delBtn) {
+          const fbId = delBtn.getAttribute('data-fbid');
+          if (fbId && window.DDB && window.DDB.deleteOrder) {
+            window.DDB.deleteOrder(fbId).then(() => {
+              fbOrders = fbOrders.filter((x) => x.__fbId !== fbId);
+              renderOrders(); renderStats();
+              showOrdersMsg('سفارش حذف شد (دیتابیس ابری).');
+            }).catch(() => showOrdersMsg('خطا در حذف ابری سفارش؛ دوباره تلاش کنید.'));
+            return;
+          }
           const idx = parseInt(delBtn.getAttribute('data-index'), 10);
           const orders = loadJson(ORDERS_KEY, []);
           if (Array.isArray(orders) && orders[idx]) {
@@ -960,12 +1111,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const renderChats = () => {
         const info = document.getElementById('admin-chat-user-info');
         const wrap = document.getElementById('admin-chat-messages');
+        renderFbThreads();
         let user = null;
         try { user = JSON.parse(sessionStorage.getItem(CHAT_USER_KEY) || 'null'); } catch (err) {}
-        info.textContent = user
-          ? 'کاربر متصل این جلسه: ' + user.name + ' — ' + user.phone
-          : 'در این جلسه (تب مرورگر) کاربری از فرم چت وارد نشده است؛ پیام‌های ذخیره‌شده در این دستگاه در ادامه آمده‌اند.';
-        const msgs = loadJson(CHAT_MSGS_KEY, []);
+        if (fbReady && fbActiveThread && fbActiveThread !== 'local') {
+          info.textContent = 'گفتگوی ابری مشتری: ' + fbThreadLabel(fbActiveThread) + ' — پاسخ شما مستقیم برای مشتری ارسال می‌شود.';
+        } else {
+          info.textContent = user
+            ? 'کاربر متصل این جلسه: ' + user.name + ' — ' + user.phone
+            : 'در این جلسه (تب مرورگر) کاربری از فرم چت وارد نشده است؛ پیام‌های ذخیره‌شده در این دستگاه در ادامه آمده‌اند.';
+        }
+        const msgs = (fbReady && fbActiveThread && fbActiveThread !== 'local') ? fbThreadMessages : loadJson(CHAT_MSGS_KEY, []);
         const list = (Array.isArray(msgs) ? msgs : []).filter((m) => matchesGlobal(m.text));
         if (!list.length) {
           wrap.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">هنوز گفتگویی در این دستگاه ثبت نشده است.</p>';
@@ -988,6 +1144,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const text = input.value.trim();
         const msgEl = document.getElementById('admin-chat-msg');
         if (!text) { msgEl.textContent = 'متن پاسخ را بنویسید.'; msgEl.className = 'font-body text-body-md text-light-error'; return; }
+        if (fbReady && fbActiveThread && fbActiveThread !== 'local' && window.DDB && window.DDB.adminSendChat) {
+          window.DDB.adminSendChat(fbActiveThread, text).then(() => {
+            input.value = '';
+            msgEl.textContent = 'پاسخ برای مشتری ارسال شد.';
+            msgEl.className = 'font-body text-body-md text-light-secondary';
+          }).catch(() => { msgEl.textContent = 'ارسال ناموفق بود؛ اتصال اینترنت را بررسی کنید.'; msgEl.className = 'font-body text-body-md text-light-error'; });
+          return;
+        }
         const msgs = loadJson(CHAT_MSGS_KEY, []);
         const arr = Array.isArray(msgs) ? msgs : [];
         arr.push({ role: 'support', text, date: new Date().toLocaleString('fa-IR') });
@@ -1005,17 +1169,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const renderCustomers = () => {
         /* Consultations */
         const consultsWrap = document.getElementById('admin-consults-list');
-        const consults = (loadJson(CONSULTS_KEY, []) || []).map((c, idx) => ({ c, idx })).filter(({ c }) => matchesGlobal(c.name, c.place, c.budget, c.phone, c.city, c.desc, String(c.area || '')));
+        const localConsults = loadJson(CONSULTS_KEY, []) || [];
+        const consultRows = (Array.isArray(localConsults) ? localConsults : []).map((c, idx) => ({ c, idx }));
+        if (fbReady) {
+          const seenKeys = new Set(consultRows.map(({ c }) => [c.phone || '', c.date || '', c.name || ''].join('|')));
+          fbConsults.forEach((c) => { const k = [c.phone || '', c.date || '', c.name || ''].join('|'); if (!seenKeys.has(k)) consultRows.push({ c: c, idx: -1, fbId: c.__fbId }); });
+        }
+        const consults = consultRows.filter(({ c }) => matchesGlobal(c.name, c.place, c.budget, c.phone, c.city, c.desc, String(c.area || '')));
         if (!consults.length) emptyHint(consultsWrap, 'هنوز درخواست مشاوره‌ای ثبت نشده است.');
         else {
           consultsWrap.innerHTML = '';
-          consults.slice().reverse().forEach(({ c, idx }) => {
+          consults.slice().reverse().forEach(({ c, idx, fbId }) => {
             const card = document.createElement('article');
             card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
             card.innerHTML = '<div class="font-body text-body-md text-light-on-surface"><strong>' + escapeHtml(c.name || c.place || '—') + '</strong>'
               + '<span class="text-light-on-surface-variant">' + (c.place ? ' · نوع محل: ' + escapeHtml(c.place) : '') + ' · متراژ: <span class="tabular-nums">' + toFa(c.area || 0) + '</span> متر · بودجه: ' + escapeHtml(c.budget || '—') + ' · موبایل: <span class="tabular-nums">' + escapeHtml(c.phone || '—') + '</span>' + (c.city ? ' · شهر: ' + escapeHtml(c.city) : '') + (c.date ? ' · ' + escapeHtml(String(c.date).slice(0, 16)) : '') + '</span>'
               + (c.desc ? '<div class="text-light-on-surface-variant mt-gutter-xs">توضیحات: ' + escapeHtml(c.desc) + '</div>' : '') + '</div>'
-              + '<button type="button" class="admin-delete-consult rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '">حذف</button>';
+              + '<button type="button" class="admin-delete-consult rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '" data-fbid="' + (fbId || '') + '">حذف</button>';
             consultsWrap.appendChild(card);
           });
         }
@@ -1076,14 +1246,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const userBtn = ev.target.closest('.admin-delete-user');
         const newsBtn = ev.target.closest('.admin-delete-newsletter');
         const notifyBtn = ev.target.closest('.admin-delete-notify');
-        if (consultBtn) deleteFromList(CONSULTS_KEY, parseInt(consultBtn.getAttribute('data-idx'), 10));
+        if (consultBtn) {
+          const fbId = consultBtn.getAttribute('data-fbid');
+          if (fbId && window.DDB && window.DDB.deleteConsultation) {
+            window.DDB.deleteConsultation(fbId).then(() => { fbConsults = fbConsults.filter((x) => x.__fbId !== fbId); renderCustomers(); renderStats(); }).catch(() => {});
+          } else deleteFromList(CONSULTS_KEY, parseInt(consultBtn.getAttribute('data-idx'), 10));
+        }
         else if (userBtn) deleteFromList(USERS_KEY, parseInt(userBtn.getAttribute('data-idx'), 10));
         else if (newsBtn) deleteFromList(NEWSLETTER_KEY, parseInt(newsBtn.getAttribute('data-idx'), 10));
         else if (notifyBtn) deleteFromList(NOTIFY_KEY, parseInt(notifyBtn.getAttribute('data-idx'), 10));
       });
       document.getElementById('admin-export-consults-csv').addEventListener('click', () => {
         const rows = [['نام', 'نوع محل', 'متراژ (متر)', 'بودجه', 'شهر', 'موبایل', 'توضیحات', 'تاریخ']];
-        (loadJson(CONSULTS_KEY, []) || []).forEach((c) => rows.push([c.name || '', c.place || '', c.area || 0, c.budget || '', c.city || '', c.phone || '', c.desc || '', c.date || '']));
+        mergedConsultsList().forEach((c) => rows.push([c.name || '', c.place || '', c.area || 0, c.budget || '', c.city || '', c.phone || '', c.desc || '', c.date || '']));
         downloadCsv('dideban-consultations.csv', rows);
       });
       document.getElementById('admin-export-users-csv').addEventListener('click', () => {
@@ -1298,6 +1473,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (ev.key === 'Enter') doLogin();
       });
       document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        if (window.DDB && window.DDB.adminSignOut) { try { window.DDB.adminSignOut().catch(() => {}); } catch (err) {} }
         try { sessionStorage.removeItem(UNLOCK_KEY); } catch (err) {}
         panel.hidden = true;
         gate.hidden = false;
@@ -1350,6 +1526,105 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let alreadyUnlocked = false;
       try { alreadyUnlocked = sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (err) {}
       if (alreadyUnlocked) unlock();
+    })();
+  </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    /* Cloud database bridge (Firebase/Firestore) — falls back to localStorage when unavailable */
+    (function () {
+      window.DDB = null;
+  const config = {
+    apiKey: "AIzaSyCTjB8IlttQ2AlRf2_tnCbngIrls7PCRag",
+    authDomain: "dideban-61129.firebaseapp.com",
+    projectId: "dideban-61129",
+    storageBucket: "dideban-61129.firebasestorage.app",
+    messagingSenderId: "363042241058",
+    appId: "1:363042241058:web:83c4678b48d6044e21e87b"
+  };
+      const ADMIN_EMAIL = 'admin@dideban.com';
+      try {
+        if (typeof firebase === 'undefined' || !firebase.initializeApp) return;
+        firebase.initializeApp(config);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const isPanel = !!document.getElementById('admin-panel');
+        let resolveReady = null;
+        const ready = new Promise((res) => { resolveReady = res; });
+        let uid = null;
+        auth.onAuthStateChanged((u) => { uid = u ? u.uid : null; if (resolveReady) resolveReady(u); });
+        if (!isPanel) { try { const p = auth.signInAnonymously(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+        const waitReady = () => Promise.race([ready, new Promise((r) => setTimeout(r, 4000))]);
+        const snapDocs = (snap) => snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+        const snapDocsFb = (snap) => snap.docs.map((d) => Object.assign({ __fbId: d.id }, d.data()));
+        const chatMeta = () => {
+          let name = '', phone = '';
+          try { const cu = JSON.parse(sessionStorage.getItem('dideban_chat_user_v1') || 'null'); if (cu) { name = cu.name || ''; phone = cu.phone || ''; } } catch (e) {}
+          return { name: name, phone: phone };
+        };
+        window.DDB = {
+          ready: ready,
+          currentUid: () => uid,
+          isAdminSignedIn: () => !!(auth.currentUser && auth.currentUser.email === ADMIN_EMAIL),
+          saveOrder: async (order) => {
+            try {
+              await waitReady();
+              if (!auth.currentUser) return null;
+              const ref = await db.collection('orders').add(Object.assign({}, order, { uid: auth.currentUser.uid, createdAt: Date.now() }));
+              return ref.id;
+            } catch (e) { return null; }
+          },
+          saveConsultation: async (c) => {
+            try {
+              await waitReady();
+              if (!auth.currentUser) return null;
+              const ref = await db.collection('consultations').add(Object.assign({}, c, { uid: auth.currentUser.uid, createdAt: Date.now() }));
+              return ref.id;
+            } catch (e) { return null; }
+          },
+          sendChatMessage: async (role, text) => {
+            try {
+              await waitReady();
+              const me = auth.currentUser;
+              if (!me) return;
+              const threadRef = db.collection('chats').doc(me.uid);
+              await threadRef.collection('messages').add({ role: role, text: String(text || ''), ts: Date.now() });
+              const who = chatMeta();
+              const meta = { lastText: String(text || '').slice(0, 120), lastRole: role, updatedAt: Date.now() };
+              if (who.name) meta.name = who.name;
+              if (who.phone) meta.phone = who.phone;
+              try { await threadRef.set(meta, { merge: true }); } catch (e) {}
+            } catch (e) {}
+          },
+          listenChat: (cb) => {
+            let started = false;
+            const start = () => {
+              if (started || !auth.currentUser) return;
+              started = true;
+              const me = auth.currentUser;
+              db.collection('chats').doc(me.uid).collection('messages').orderBy('ts').onSnapshot((snap) => { try { cb(snapDocs(snap)); } catch (e) {} }, () => {});
+            };
+            auth.onAuthStateChanged((u) => { if (u) start(); });
+            if (auth.currentUser) start();
+          },
+          adminSignIn: (email, pw) => auth.signInWithEmailAndPassword(email, pw),
+          adminSignOut: () => auth.signOut(),
+          onAdminChanged: (cb) => { auth.onAuthStateChanged((u) => cb(!!(u && u.email === ADMIN_EMAIL), u)); },
+          listenOrders: (cb) => db.collection('orders').onSnapshot((s) => { try { cb(snapDocsFb(s)); } catch (e) {} }, () => {}),
+          listenConsultations: (cb) => db.collection('consultations').onSnapshot((s) => { try { cb(snapDocsFb(s)); } catch (e) {} }, () => {}),
+          updateOrder: (id, fields) => db.collection('orders').doc(id).update(fields),
+          deleteOrder: (id) => db.collection('orders').doc(id).delete(),
+          deleteConsultation: (id) => db.collection('consultations').doc(id).delete(),
+          listenThreads: (cb) => db.collection('chats').onSnapshot((s) => { try { cb(snapDocs(s)); } catch (e) {} }, () => {}),
+          listenThreadMessages: (threadUid, cb) => db.collection('chats').doc(threadUid).collection('messages').orderBy('ts').onSnapshot((s) => { try { cb(snapDocs(s)); } catch (e) {} }, () => {}),
+          adminSendChat: async (threadUid, text) => {
+            const threadRef = db.collection('chats').doc(threadUid);
+            await threadRef.collection('messages').add({ role: 'support', text: String(text || ''), ts: Date.now() });
+            try { await threadRef.set({ lastText: String(text || '').slice(0, 120), lastRole: 'support', updatedAt: Date.now() }, { merge: true }); } catch (e) {}
+          }
+        };
+      } catch (e) { window.DDB = null; }
     })();
   </script>
 </body>
