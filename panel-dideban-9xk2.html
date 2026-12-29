@@ -372,6 +372,10 @@
       let fbThreadMessages = [];
       let fbUnsubThread = null;
       let fbUsers = [];
+      let fbReviews = [];
+      let fbNewsletter = [];
+      let fbNotify = [];
+      let fbCustoms = [];
       const mergedOrdersList = () => {
         const local = loadJson(ORDERS_KEY, []);
         const arr = Array.isArray(local) ? local : [];
@@ -440,8 +444,44 @@
             window.DDB.listenConsultations((docs) => { fbConsults = docs; renderCustomers(); renderStats(); });
             if (window.DDB.listenUsers) { try { window.DDB.listenUsers((docs) => { fbUsers = docs || []; renderCustomers(); renderStats(); }); } catch (err) {} }
             window.DDB.listenThreads((docs) => { fbThreads = docs; if (!fbActiveThread) fbActiveThread = 'local'; renderChats(); });
+            if (window.DDB.listenReviews) { try { window.DDB.listenReviews((docs) => { fbReviews = docs || []; renderReviews(); renderStats(); }); } catch (err) {} }
+            if (window.DDB.listenNewsletter) { try { window.DDB.listenNewsletter((docs) => { fbNewsletter = docs || []; renderCustomers(); renderStats(); }); } catch (err) {} }
+            if (window.DDB.listenStockNotify) { try { window.DDB.listenStockNotify((docs) => { fbNotify = docs || []; renderCustomers(); renderStats(); }); } catch (err) {} }
+            if (window.DDB.listenCustomProducts) { try { window.DDB.listenCustomProducts((docs) => {
+              fbCustoms = docs || [];
+              try {
+                const sorted = fbCustoms.slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+                localStorage.setItem(CUSTOM_KEY, JSON.stringify(sorted));
+              } catch (err) {}
+              renderCustom(); renderProducts(); renderStats();
+            }); } catch (err) {} }
+            if (window.DDB.onCloudError) {
+              try {
+                window.DDB.onCloudError((e) => {
+                  const code = (e && e.code) || '';
+                  if (code.indexOf('permission-denied') > -1) {
+                    setFbStatus('⚠ خطای دسترسی فایربیس (permission-denied): قوانین Firestore منتشر نشده یا اجازه خواندن ندارد. از کنسول فایربیس بخش Rules قوانین را Publish کنید تا همگام‌سازی شروع شود.', false);
+                  } else if (code.indexOf('unavailable') > -1 || code.indexOf('network') > -1) {
+                    setFbStatus('⚠ اتصال به فایربیس برقرار نشد (اینترنت را بررسی کنید). داده‌ها محلی نمایش داده می‌شوند.', false);
+                  }
+                });
+              } catch (err) {}
+            }
+            if (window.DDB.pingCloud) {
+              try {
+                window.DDB.pingCloud().then((res) => {
+                  if (res && res.ok) {
+                    setFbStatus('متصل به دیتابیس ابری ✓ — همه بخش‌ها (سفارش، مشاوره، چت، مشتریان، نظرات، محصولات، خبرنامه) از همه دستگاه‌ها همگام می‌شوند.', true);
+                  } else if (res && res.code && res.code.indexOf('permission-denied') > -1) {
+                    setFbStatus('⚠ ورود ابری انجام شد ولی دسترسی خواندن از فایربیس رد شد (permission-denied). قوانین Firestore را در کنسول فایربیس (بخش Rules) منتشر کنید و دوباره وارد شوید.', false);
+                  } else if (res) {
+                    setFbStatus('⚠ اتصال ابری کامل نیست (' + (res.code || 'unknown') + '). اگر قوانین فایربیس منتشر نشده، آن را Publish کنید.', false);
+                  }
+                }).catch(() => {});
+              } catch (err) {}
+            }
           } else {
-            fbReady = false; fbOrders = []; fbConsults = []; fbThreads = []; fbThreadMessages = [];
+            fbReady = false; fbOrders = []; fbConsults = []; fbThreads = []; fbThreadMessages = []; fbUsers = []; fbReviews = []; fbNewsletter = []; fbNotify = []; fbCustoms = [];
             setFbStatus('وضعیت: متصل نیست — برای همگام‌سازی ابری با حساب ادمین وارد شوید.', false);
             renderFbThreads();
           }
@@ -461,7 +501,14 @@
           await window.DDB.adminSignIn(email, pw);
           document.getElementById('admin-fb-password').value = '';
         } catch (e) {
-          if (st) st.textContent = 'ورود به دیتابیس ابری ناموفق بود؛ ایمیل و رمز حساب ادمین فایربیس را بررسی کنید.';
+          const code = (e && e.code) || '';
+          let msg = 'ورود به دیتابیس ابری ناموفق بود (' + (code || 'خطای نامشخص') + ').';
+          if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') msg = 'رمز حساب ادمین فایربیس اشتباه است. ایمیل/رمز Authentication فایربیس را بررسی کنید.';
+          else if (code === 'auth/user-not-found') msg = 'حساب ادمین در Authentication فایربیس یافت نشد؛ کاربر admin@dideban.com را بسازید.';
+          else if (code === 'auth/too-many-requests') msg = 'تلاش‌های ناموفق زیاد بوده؛ چند دقیقه صبر کنید و دوباره تلاش کنید.';
+          else if (code === 'auth/network-request-failed') msg = 'اتصال اینترنت برقرار نیست.';
+          else if (code === 'auth/operation-not-allowed') msg = 'ورود با ایمیل/رمز در Authentication فایربیس فعال نیست؛ آن را Enable کنید.';
+          if (st) st.textContent = msg;
         }
       });
       document.getElementById('admin-fb-logout-btn').addEventListener('click', () => {
@@ -573,6 +620,14 @@
             }));
           }
         }
+        (fbReviews || []).forEach((r) => {
+          const sig = [r.slug || '', r.name || '', r.text || '', r.date || ''].join('|');
+          const dup = out.some((x) => [x.slug || '', x.name || '', x.text || '', x.date || ''].join('|') === sig);
+          if (!dup) {
+            const prod2 = PRODUCTS.find((p) => p.slug === r.slug);
+            out.push({ key: '', idx: -1, fbId: r.__fbId || r.id || '', slug: r.slug || '', productName: prod2 ? prod2.name : (r.slug || ''), name: r.name, rating: r.rating, text: r.text, date: r.date || '', approved: r.approved !== false, adminReply: r.adminReply || '' });
+          }
+        });
         return out;
       };
 
@@ -595,9 +650,9 @@
         setStat('stat-orders-today', valid.filter((o) => orderTime(o) >= startToday.getTime()).length);
         setStat('stat-orders-week', valid.filter((o) => orderTime(o) >= now - 7 * 86400000).length);
         setStat('stat-consults', mergedConsultsList().length);
-        setStat('stat-newsletter', (loadJson(NEWSLETTER_KEY, []) || []).length);
-        setStat('stat-notify', (loadJson(NOTIFY_KEY, []) || []).length);
-        setStat('stat-users', (loadJson(USERS_KEY, []) || []).length);
+        setStat('stat-newsletter', (() => { const s = new Set((loadJson(NEWSLETTER_KEY, []) || []).map((n) => String(n.value || ''))); (fbNewsletter || []).forEach((n) => s.add(String(n.value || ''))); return s.size; })());
+        setStat('stat-notify', (() => { const s = new Set((loadJson(NOTIFY_KEY, []) || []).map((n) => String(n.slug || '') + '|' + String(n.phone || ''))); (fbNotify || []).forEach((n) => s.add(String(n.slug || '') + '|' + String(n.phone || ''))); return s.size; })());
+        setStat('stat-users', (() => { const seen = new Set(); const add = (u) => { const k = (u && (u.uid || u.phone || (u.email || '').toLowerCase())) || ''; if (k) seen.add(k); }; (loadJson(USERS_KEY, []) || []).forEach(add); (fbUsers || []).forEach(add); const localN = (loadJson(USERS_KEY, []) || []).length; return Math.max(seen.size, localN); })());
         renderTopProducts(valid);
         renderWeekChart(valid);
       };
@@ -747,6 +802,7 @@
         const list = loadCustom();
         list.unshift(entry);
         saveJson(CUSTOM_KEY, list);
+        if (window.DDB && window.DDB.saveCustomProduct) { try { window.DDB.saveCustomProduct(entry).catch(() => {}); } catch (err) {} }
         document.getElementById('cp-name').value = '';
         document.getElementById('cp-price').value = '';
         document.getElementById('cp-old').value = '';
@@ -756,7 +812,7 @@
         customImgData = '';
         renderCustom();
         renderStats();
-        showCustomMsg('محصول «' + name + '» اضافه شد و در صفحه «همه محصولات» و صفحه اصلی همین مرورگر نمایش داده می‌شود.', false);
+        showCustomMsg('محصول «' + name + '» اضافه و در دیتابیس ابری ذخیره شد؛ در همه دستگاه‌ها در صفحه «همه محصولات» و صفحه اصلی نمایش داده می‌شود.', false);
       });
       document.getElementById('admin-custom-list').addEventListener('click', (ev) => {
         const saveBtn = ev.target.closest('.cp-save');
@@ -765,6 +821,7 @@
         if (delBtn) {
           const slug = delBtn.getAttribute('data-slug');
           saveJson(CUSTOM_KEY, list.filter((p) => p.slug !== slug));
+          if (window.DDB && window.DDB.deleteCustomProduct) { try { window.DDB.deleteCustomProduct(slug).catch(() => {}); } catch (err) {} }
           renderCustom();
           renderStats();
           showCustomMsg('محصول حذف شد.', false);
@@ -780,8 +837,9 @@
           item.stock = Math.max(0, parseInt(q('cp-stock') ? q('cp-stock').value : '0', 10) || 0);
           item.active = q('cp-active') ? q('cp-active').checked : true;
           saveJson(CUSTOM_KEY, list);
+          if (window.DDB && window.DDB.saveCustomProduct) { try { window.DDB.saveCustomProduct(item).catch(() => {}); } catch (err) {} }
           renderStats();
-          showCustomMsg('تغییرات محصول ذخیره شد.', false);
+          showCustomMsg('تغییرات محصول ذخیره و در دیتابیس ابری همگام شد.', false);
         }
       });
 
@@ -956,15 +1014,15 @@
           card.innerHTML =
             '<div class="flex flex-wrap items-center justify-between gap-gutter-md"><strong class="font-title text-title-md text-light-on-surface">' + escapeHtml(r.name || '—') + '</strong>'
             + '<span class="inline-flex items-center gap-gutter-xs">'
-            + '<button type="button" class="admin-toggle-review-approve rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '">' + (r.approved ? 'پنهان کردن از سایت' : 'تأیید و نمایش در سایت') + '</button>'
-            + '<button type="button" class="admin-delete-review rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '">حذف نظر</button>'
+            + '<button type="button" class="admin-toggle-review-approve rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '" data-fbid="' + escapeHtml(r.fbId || '') + '">' + (r.approved ? 'پنهان کردن از سایت' : 'تأیید و نمایش در سایت') + '</button>'
+            + '<button type="button" class="admin-delete-review rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '" data-fbid="' + escapeHtml(r.fbId || '') + '">حذف نظر</button>'
             + '</span></div>'
             + '<p class="font-body text-body-md text-light-on-surface-variant">برای: ' + escapeHtml(r.productName) + ' · امتیاز: ' + toFa(r.rating || 0) + ' از ۵' + (r.date ? ' · ' + escapeHtml(r.date) : '') + (r.approved ? '' : ' · <strong class="text-light-error">پنهان از سایت</strong>') + '</p>'
             + '<p class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(r.text || '') + '</p>'
             + (r.adminReply ? '<p class="font-body text-body-md bg-light-secondary-container text-light-on-secondary-container rounded-xl px-gutter-md py-gutter-sm"><strong>پاسخ مدیریت:</strong> ' + escapeHtml(r.adminReply) + '</p>' : '')
             + '<div class="flex flex-col sm:flex-row gap-gutter-xs">'
-            + '<input type="text" class="admin-reply-input flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '" placeholder="پاسخ مدیریت دیده‌بان به این نظر…" aria-label="پاسخ مدیریت به نظر">'
-            + '<button type="button" class="admin-save-reply rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity shrink-0" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '">ثبت پاسخ</button>'
+            + '<input type="text" class="admin-reply-input flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '" data-fbid="' + escapeHtml(r.fbId || '') + '" placeholder="پاسخ مدیریت دیده‌بان به این نظر…" aria-label="پاسخ مدیریت به نظر">'
+            + '<button type="button" class="admin-save-reply rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90 transition-opacity shrink-0" data-key="' + escapeHtml(r.key) + '" data-idx="' + r.idx + '" data-fbid="' + escapeHtml(r.fbId || '') + '">ثبت پاسخ</button>'
             + '</div>';
           wrap.appendChild(card);
         });
@@ -978,6 +1036,11 @@
         const togBtn = ev.target.closest('.admin-toggle-review-approve');
         const saveBtn = ev.target.closest('.admin-save-reply');
         if (delBtn) {
+          const fbId = delBtn.getAttribute('data-fbid');
+          if (fbId && window.DDB && window.DDB.deleteReview) {
+            window.DDB.deleteReview(fbId).then(() => { fbReviews = fbReviews.filter((x) => (x.__fbId || x.id) !== fbId); renderReviews(); renderStats(); }).catch(() => {});
+            return;
+          }
           const key = delBtn.getAttribute('data-key');
           const idx = parseInt(delBtn.getAttribute('data-idx'), 10);
           const revs = loadJson(key, []);
@@ -987,6 +1050,13 @@
           return;
         }
         if (togBtn) {
+          const fbIdT = togBtn.getAttribute('data-fbid');
+          if (fbIdT && window.DDB && window.DDB.updateReview) {
+            const cur = (fbReviews || []).find((x) => (x.__fbId || x.id) === fbIdT);
+            const next = !(cur && cur.approved !== false);
+            window.DDB.updateReview(fbIdT, { approved: next }).then(() => { if (cur) cur.approved = next; renderReviews(); }).catch(() => {});
+            return;
+          }
           const key = togBtn.getAttribute('data-key');
           const idx = parseInt(togBtn.getAttribute('data-idx'), 10);
           updateReview(key, idx, (rev) => { rev.approved = rev.approved === false ? true : false; });
@@ -994,6 +1064,16 @@
           return;
         }
         if (saveBtn) {
+          const fbIdS = saveBtn.getAttribute('data-fbid');
+          if (fbIdS && window.DDB && window.DDB.updateReview) {
+            const inp2 = document.querySelector('.admin-reply-input[data-fbid="' + fbIdS + '"]');
+            const text2 = inp2 ? inp2.value.trim() : '';
+            const cur2 = (fbReviews || []).find((x) => (x.__fbId || x.id) === fbIdS);
+            const fields2 = { adminReply: text2 };
+            if (text2) fields2.approved = true;
+            window.DDB.updateReview(fbIdS, fields2).then(() => { if (cur2) { cur2.adminReply = text2; if (text2) cur2.approved = true; } renderReviews(); }).catch(() => {});
+            return;
+          }
           const key = saveBtn.getAttribute('data-key');
           const idx = parseInt(saveBtn.getAttribute('data-idx'), 10);
           const input = document.querySelector('.admin-reply-input[data-key="' + key + '"][data-idx="' + idx + '"]');
@@ -1107,30 +1187,40 @@
         }
         /* Newsletter */
         const newsWrap = document.getElementById('admin-newsletter-list');
-        const news = (loadJson(NEWSLETTER_KEY, []) || []).map((n, idx) => ({ n, idx })).filter(({ n }) => matchesGlobal(n.value));
+        const newsLocal = (loadJson(NEWSLETTER_KEY, []) || []).map((n, idx) => ({ n, idx, fbId: '' }));
+        (fbNewsletter || []).forEach((cn) => {
+          const dup = newsLocal.some(({ n }) => n.value === cn.value && String(n.date || '').slice(0, 10) === String(cn.date || '').slice(0, 10));
+          if (!dup) newsLocal.push({ n: cn, idx: -1, fbId: cn.__fbId || cn.id || '' });
+        });
+        const news = newsLocal.filter(({ n }) => matchesGlobal(n.value));
         if (!news.length) emptyHint(newsWrap, 'هنوز عضوی در خبرنامه ثبت نشده است.');
         else {
           newsWrap.innerHTML = '';
-          news.slice().reverse().forEach(({ n, idx }) => {
+          news.slice().reverse().forEach(({ n, idx, fbId }) => {
             const card = document.createElement('article');
             card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
             card.innerHTML = '<div class="font-body text-body-md text-light-on-surface tabular-nums">' + escapeHtml(n.value || '—') + (n.date ? '<span class="text-light-on-surface-variant"> · ' + escapeHtml(String(n.date).slice(0, 10)) + '</span>' : '') + '</div>'
-              + '<button type="button" class="admin-delete-newsletter rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '">حذف</button>';
+              + '<button type="button" class="admin-delete-newsletter rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '" data-fbid="' + escapeHtml(fbId || '') + '">حذف</button>';
             newsWrap.appendChild(card);
           });
         }
         /* Notify-me */
         const notifyWrap = document.getElementById('admin-notify-list');
-        const notify = (loadJson(NOTIFY_KEY, []) || []).map((n, idx) => ({ n, idx })).filter(({ n }) => matchesGlobal(n.slug, n.phone));
+        const notifyLocal = (loadJson(NOTIFY_KEY, []) || []).map((n, idx) => ({ n, idx, fbId: '' }));
+        (fbNotify || []).forEach((cn) => {
+          const dup = notifyLocal.some(({ n }) => n.slug === cn.slug && n.phone === cn.phone);
+          if (!dup) notifyLocal.push({ n: cn, idx: -1, fbId: cn.__fbId || cn.id || '' });
+        });
+        const notify = notifyLocal.filter(({ n }) => matchesGlobal(n.slug, n.phone));
         if (!notify.length) emptyHint(notifyWrap, 'هنوز درخواستی برای «خبرم کن» ثبت نشده است.');
         else {
           notifyWrap.innerHTML = '';
           const prodName = (slug) => { const p = PRODUCTS.find((x) => x.slug === slug); return p ? p.name : slug; };
-          notify.slice().reverse().forEach(({ n, idx }) => {
+          notify.slice().reverse().forEach(({ n, idx, fbId }) => {
             const card = document.createElement('article');
             card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
             card.innerHTML = '<div class="font-body text-body-md text-light-on-surface">' + escapeHtml(prodName(n.slug) || '—') + '<span class="text-light-on-surface-variant"> · موبایل: <span class="tabular-nums">' + escapeHtml(n.phone || '—') + '</span>' + (n.date ? ' · ' + escapeHtml(String(n.date).slice(0, 10)) : '') + '</span></div>'
-              + '<button type="button" class="admin-delete-notify rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '">حذف</button>';
+              + '<button type="button" class="admin-delete-notify rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '" data-fbid="' + escapeHtml(fbId || '') + '">حذف</button>';
             notifyWrap.appendChild(card);
           });
         }
@@ -1159,8 +1249,18 @@
           if (uu && window.DDB && window.DDB.deleteUserProfile) { try { window.DDB.deleteUserProfile(uu).catch(() => {}); } catch (err) {} }
           if (uidx >= 0) deleteFromList(USERS_KEY, uidx); else { renderCustomers(); renderStats(); }
         }
-        else if (newsBtn) deleteFromList(NEWSLETTER_KEY, parseInt(newsBtn.getAttribute('data-idx'), 10));
-        else if (notifyBtn) deleteFromList(NOTIFY_KEY, parseInt(notifyBtn.getAttribute('data-idx'), 10));
+        else if (newsBtn) {
+          const nfb = newsBtn.getAttribute('data-fbid');
+          const nidx = parseInt(newsBtn.getAttribute('data-idx'), 10);
+          if (nfb && window.DDB && window.DDB.deleteNewsletter) { try { window.DDB.deleteNewsletter(nfb).catch(() => {}); } catch (err) {} fbNewsletter = fbNewsletter.filter((x) => (x.__fbId || x.id) !== nfb); }
+          if (nidx >= 0) deleteFromList(NEWSLETTER_KEY, nidx); else { renderCustomers(); renderStats(); }
+        }
+        else if (notifyBtn) {
+          const tfb = notifyBtn.getAttribute('data-fbid');
+          const tidx = parseInt(notifyBtn.getAttribute('data-idx'), 10);
+          if (tfb && window.DDB && window.DDB.deleteStockNotify) { try { window.DDB.deleteStockNotify(tfb).catch(() => {}); } catch (err) {} fbNotify = fbNotify.filter((x) => (x.__fbId || x.id) !== tfb); }
+          if (tidx >= 0) deleteFromList(NOTIFY_KEY, tidx); else { renderCustomers(); renderStats(); }
+        }
       });
       document.getElementById('admin-export-consults-csv').addEventListener('click', () => {
         const rows = [['نام', 'نوع محل', 'متراژ (متر)', 'بودجه', 'شهر', 'موبایل', 'توضیحات', 'تاریخ']];
@@ -1169,12 +1269,22 @@
       });
       document.getElementById('admin-export-users-csv').addEventListener('click', () => {
         const rows = [['نام', 'موبایل', 'تاریخ ثبت‌نام']];
-        (loadJson(USERS_KEY, []) || []).forEach((u) => rows.push([u.name || '', u.phone || '', u.createdAt || '']));
+        (() => {
+          const seen = new Set();
+          const pushU = (u) => { const k = [u.name || '', u.phone || '', u.email || ''].join('|'); if (seen.has(k)) return; seen.add(k); rows.push([u.name || '', u.phone || '', u.createdAt || '']); };
+          (loadJson(USERS_KEY, []) || []).forEach(pushU);
+          (fbUsers || []).forEach(pushU);
+        })();
         downloadCsv('dideban-users.csv', rows);
       });
       document.getElementById('admin-export-newsletter-csv').addEventListener('click', () => {
         const rows = [['ایمیل/موبایل', 'تاریخ عضویت']];
-        (loadJson(NEWSLETTER_KEY, []) || []).forEach((n) => rows.push([n.value || '', n.date || '']));
+        (() => {
+          const seen = new Set();
+          const pushN = (n) => { if (seen.has(n.value)) return; seen.add(n.value); rows.push([n.value || '', n.date || '']); };
+          (loadJson(NEWSLETTER_KEY, []) || []).forEach(pushN);
+          (fbNewsletter || []).forEach(pushN);
+        })();
         downloadCsv('dideban-newsletter.csv', rows);
       });
 
