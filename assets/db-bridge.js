@@ -1,0 +1,345 @@
+/* Dideban cloud bridge (Firebase/Firestore) — lazy-loaded on demand.
+   Public pages: SDK loads only when chat is opened, a form is sent, checkout happens, or during browser idle (for syncing shop settings).
+   Panel: SDK loads shortly after page load (idle) or on admin sign-in click.
+   Everything falls back to localStorage when the cloud is unavailable. */
+(function () {
+  var config = {
+    apiKey: "AIzaSyCTjB8IlttQ2AlRf2_tnCbngIrls7PCRag",
+    authDomain: "dideban-61129.firebaseapp.com",
+    projectId: "dideban-61129",
+    storageBucket: "dideban-61129.firebasestorage.app",
+    messagingSenderId: "363042241058",
+    appId: "1:363042241058:web:83c4678b48d6044e21e87b"
+  };
+  var ADMIN_EMAIL = 'admin@dideban.com';
+  var SDK_URLS = [
+    'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
+    'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
+    'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'
+  ];
+  var OV_KEY = 'dideban_admin_products_v1';
+  var SETTINGS_KEY = 'dideban_admin_settings_v1';
+  var DISCOUNTS_KEY = 'dideban_discount_codes_v1';
+
+  var real = null;
+  var loading = null;
+  var savedListenChatCb = null;
+  var adminCbs = [];
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      var timer = setTimeout(function () { reject(new Error('sdk-timeout')); }, 9000);
+      s.src = src;
+      s.onload = function () { clearTimeout(timer); resolve(); };
+      s.onerror = function () { clearTimeout(timer); reject(new Error('sdk-error')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function initReal() {
+    firebase.initializeApp(config);
+    var auth = firebase.auth();
+    var db = firebase.firestore();
+    var isPanelPage = !!document.getElementById('admin-panel');
+    var resolveReady = null;
+    var ready = new Promise(function (res) { resolveReady = res; });
+    var uid = null;
+    auth.onAuthStateChanged(function (u) { uid = u ? u.uid : null; if (resolveReady) resolveReady(u); });
+    if (!isPanelPage) {
+      try { var p = auth.signInAnonymously(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
+    function waitReady() {
+      return Promise.race([ready, new Promise(function (r) { setTimeout(r, 4000); })]);
+    }
+    function snapDocs(snap) { return snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }
+    function snapDocsFb(snap) { return snap.docs.map(function (d) { return Object.assign({ __fbId: d.id }, d.data()); }); }
+    function chatWho() {
+      var name = '', phone = '';
+      try { var cu = JSON.parse(sessionStorage.getItem('dideban_chat_user_v1') || 'null'); if (cu) { name = cu.name || ''; phone = cu.phone || ''; } } catch (e) {}
+      return { name: name, phone: phone };
+    }
+    var api = {
+      ready: ready,
+      currentUid: function () { return uid; },
+      isAdminSignedIn: function () { return !!(auth.currentUser && auth.currentUser.email === ADMIN_EMAIL); },
+      saveOrder: async function (order) {
+        try {
+          await waitReady();
+          if (!auth.currentUser) return null;
+          var ref = await db.collection('orders').add(Object.assign({}, order, { uid: auth.currentUser.uid, createdAt: Date.now() }));
+          return ref.id;
+        } catch (e) { return null; }
+      },
+      saveConsultation: async function (c) {
+        try {
+          await waitReady();
+          if (!auth.currentUser) return null;
+          var ref = await db.collection('consultations').add(Object.assign({}, c, { uid: auth.currentUser.uid, createdAt: Date.now() }));
+          return ref.id;
+        } catch (e) { return null; }
+      },
+      sendChatMessage: async function (role, text) {
+        try {
+          await waitReady();
+          var me = auth.currentUser;
+          if (!me) return;
+          var threadRef = db.collection('chats').doc(me.uid);
+          await threadRef.collection('messages').add({ role: role, text: String(text || ''), ts: Date.now() });
+          var who = chatWho();
+          var meta = { lastText: String(text || '').slice(0, 120), lastRole: role, updatedAt: Date.now() };
+          if (who.name) meta.name = who.name;
+          if (who.phone) meta.phone = who.phone;
+          try { await threadRef.set(meta, { merge: true }); } catch (e) {}
+        } catch (e) {}
+      },
+      listenChat: function (cb) {
+        var started = false;
+        function start() {
+          if (started || !auth.currentUser) return;
+          started = true;
+          var me = auth.currentUser;
+          db.collection('chats').doc(me.uid).collection('messages').orderBy('ts').onSnapshot(function (snap) { try { cb(snapDocs(snap)); } catch (e) {} }, function () {});
+        }
+        auth.onAuthStateChanged(function (u) { if (u) start(); });
+        if (auth.currentUser) start();
+      },
+      adminSignIn: function (email, pw) { return auth.signInWithEmailAndPassword(email, pw); },
+      adminSignOut: function () { return auth.signOut(); },
+      onAdminChanged: function (cb) { auth.onAuthStateChanged(function (u) { cb(!!(u && u.email === ADMIN_EMAIL), u); }); },
+      listenOrders: function (cb) { return db.collection('orders').onSnapshot(function (s) { try { cb(snapDocsFb(s)); } catch (e) {} }, function () {}); },
+      listenConsultations: function (cb) { return db.collection('consultations').onSnapshot(function (s) { try { cb(snapDocsFb(s)); } catch (e) {} }, function () {}); },
+      updateOrder: function (id, fields) { return db.collection('orders').doc(id).update(fields); },
+      deleteOrder: function (id) { return db.collection('orders').doc(id).delete(); },
+      deleteConsultation: function (id) { return db.collection('consultations').doc(id).delete(); },
+      listenThreads: function (cb) { return db.collection('chats').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function () {}); },
+      listenThreadMessages: function (threadUid, cb) {
+        return db.collection('chats').doc(threadUid).collection('messages').orderBy('ts').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function () {});
+      },
+      adminSendChat: async function (threadUid, text) {
+        var threadRef = db.collection('chats').doc(threadUid);
+        await threadRef.collection('messages').add({ role: 'support', text: String(text || ''), ts: Date.now() });
+        try { await threadRef.set({ lastText: String(text || '').slice(0, 120), lastRole: 'support', updatedAt: Date.now() }, { merge: true }); } catch (e) {}
+      },
+      /* Accounts (Firebase Auth + profiles) */
+      registerEmail: async function (email, pw) {
+        await waitReady();
+        if (auth.currentUser && auth.currentUser.isAnonymous) {
+          var cred = firebase.auth.EmailAuthProvider.credential(email, pw);
+          var linked = await auth.currentUser.linkWithCredential(cred);
+          return { uid: linked.user.uid };
+        }
+        var res = await auth.createUserWithEmailAndPassword(email, pw);
+        return { uid: res.user.uid };
+      },
+      loginEmail: async function (email, pw) {
+        var res = await auth.signInWithEmailAndPassword(email, pw);
+        return { uid: res.user.uid };
+      },
+      saveUserProfile: function (uidv, data) {
+        return db.collection('users').doc(uidv).set(Object.assign({}, data, { updatedAt: Date.now() }), { merge: true });
+      },
+      getUserProfile: async function (uidv) {
+        var doc = await db.collection('users').doc(uidv).get();
+        return doc.exists ? doc.data() : null;
+      },
+      updateUserProfile: function (uidv, fields) {
+        return db.collection('users').doc(uidv).update(Object.assign({}, fields, { updatedAt: Date.now() }));
+      },
+      changePassword: async function (newPass) {
+        if (auth.currentUser && !auth.currentUser.isAnonymous) await auth.currentUser.updatePassword(newPass);
+      },
+      listenUsers: function (cb) { return db.collection('users').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function () {}); },
+      deleteUserProfile: function (uidv) { return db.collection('users').doc(uidv).delete(); },
+      /* Product overrides / discount codes / settings */
+      loadOverrides: async function () {
+        await waitReady();
+        var snap = await db.collection('product_overrides').get();
+        var map = {};
+        snap.docs.forEach(function (d) { map[d.id] = d.data(); });
+        return map;
+      },
+      saveOverride: function (slug, fields) {
+        return db.collection('product_overrides').doc(slug).set(Object.assign({}, fields, { updatedAt: Date.now() }), { merge: true });
+      },
+      deleteOverride: function (slug) { return db.collection('product_overrides').doc(slug).delete(); },
+      listenOverrides: function (cb) {
+        return db.collection('product_overrides').onSnapshot(function (s) {
+          try { var map = {}; s.docs.forEach(function (d) { map[d.id] = d.data(); }); cb(map); } catch (e) {}
+        }, function () {});
+      },
+      getDiscountCode: async function (code) {
+        await waitReady();
+        var doc = await db.collection('discount_codes').doc(String(code || '').toUpperCase()).get();
+        return doc.exists ? doc.data() : null;
+      },
+      saveDiscountCode: function (c) {
+        var code = String((c && c.code) || '').toUpperCase();
+        if (!code) return Promise.resolve();
+        return db.collection('discount_codes').doc(code).set({ code: code, percent: Number(c.percent) || 0, active: c.active !== false, updatedAt: Date.now() }, { merge: true });
+      },
+      deleteDiscountCode: function (code) { return db.collection('discount_codes').doc(String(code || '').toUpperCase()).delete(); },
+      listenDiscounts: function (cb) { return db.collection('discount_codes').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function () {}); },
+      getSettings: async function () {
+        await waitReady();
+        var doc = await db.collection('settings').doc('site').get();
+        return doc.exists ? doc.data() : null;
+      },
+      saveSettings: function (obj) {
+        return db.collection('settings').doc('site').set(Object.assign({}, obj, { updatedAt: Date.now() }), { merge: true });
+      },
+      listenSettings: function (cb) {
+        return db.collection('settings').doc('site').onSnapshot(function (d) { try { cb(d.exists ? d.data() : null); } catch (e) {} }, function () {});
+      },
+      /* Public-page idle sync: refresh local caches from cloud (overrides, settings, discount codes) */
+      idleSync: async function () {
+        try {
+          await waitReady();
+          if (!auth.currentUser) return;
+          var results = await Promise.all([
+            db.collection('product_overrides').get().then(function (s) { var m = {}; s.docs.forEach(function (d) { m[d.id] = d.data(); }); return m; }).catch(function () { return null; }),
+            db.collection('settings').doc('site').get().then(function (d) { return d.exists ? d.data() : null; }).catch(function () { return null; }),
+            db.collection('discount_codes').get().then(function (s) { return s.docs.map(function (d) { return d.data(); }); }).catch(function () { return null; })
+          ]);
+          var ovMap = results[0], settingsDoc = results[1], discDocs = results[2];
+          if (settingsDoc) {
+            try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settingsDoc)); } catch (e) {}
+          }
+          if (discDocs && discDocs.length) {
+            try {
+              var lst = JSON.parse(localStorage.getItem(DISCOUNTS_KEY) || '[]');
+              var arr = Array.isArray(lst) ? lst : [];
+              var merged = new Map(arr.map(function (c) { return [String(c.code || '').toUpperCase(), c]; }));
+              discDocs.forEach(function (c) { if (c && c.code) merged.set(String(c.code).toUpperCase(), { code: String(c.code).toUpperCase(), percent: Number(c.percent) || 0, active: c.active !== false }); });
+              localStorage.setItem(DISCOUNTS_KEY, JSON.stringify(Array.from(merged.values())));
+            } catch (e) {}
+          }
+          if (ovMap && Object.keys(ovMap).length) {
+            var prev = null;
+            try { prev = localStorage.getItem(OV_KEY); } catch (e) {}
+            var next = JSON.stringify(ovMap);
+            if (prev !== next) {
+              try { localStorage.setItem(OV_KEY, next); } catch (e) {}
+              var applicable = document.querySelector('[data-price-for]') || document.querySelector('#product-main-img') || document.querySelector('[data-slug]');
+              var already = null;
+              try { already = sessionStorage.getItem('ddb_ov_reloaded'); } catch (e) {}
+              if (applicable && !already) {
+                try { sessionStorage.setItem('ddb_ov_reloaded', '1'); } catch (e) {}
+                location.reload();
+              }
+            }
+          }
+        } catch (e) {}
+      }
+    };
+    return api;
+  }
+
+  function ensure() {
+    if (real) return Promise.resolve(real);
+    if (loading) return loading;
+    loading = (async function () {
+      if (typeof firebase === 'undefined') {
+        for (var i = 0; i < SDK_URLS.length; i++) await loadScript(SDK_URLS[i]);
+      }
+      real = initReal();
+      adminCbs.forEach(function (cb) { try { real.onAdminChanged(cb); } catch (e) {} });
+      adminCbs = [];
+      if (savedListenChatCb) { try { real.listenChat(savedListenChatCb); } catch (e) {} }
+      return real;
+    })().catch(function () { loading = null; return null; });
+    return loading;
+  }
+
+  function delegate(name, args) {
+    return ensure().then(function (d) {
+      if (!d || typeof d[name] !== 'function') return null;
+      return d[name].apply(null, args);
+    }).catch(function () { return null; });
+  }
+
+  var stub = {
+    _ensure: ensure,
+    ready: Promise.resolve(null),
+    currentUid: function () { return real ? real.currentUid() : null; },
+    isAdminSignedIn: function () { return real ? real.isAdminSignedIn() : false; },
+    saveOrder: function (o) { return delegate('saveOrder', [o]); },
+    saveConsultation: function (c) { return delegate('saveConsultation', [c]); },
+    sendChatMessage: function (role, text) { return delegate('sendChatMessage', [role, text]); },
+    listenChat: function (cb) {
+      savedListenChatCb = cb;
+      if (real) { try { real.listenChat(cb); } catch (e) {} }
+      /* Intentionally does NOT load the SDK: listening starts when the SDK is loaded for chat use or idle sync. */
+    },
+    adminSignIn: function (email, pw) {
+      return ensure().then(function (d) {
+        if (!d) { var err = new Error('sdk-unavailable'); err.code = 'sdk-unavailable'; throw err; }
+        return d.adminSignIn(email, pw);
+      });
+    },
+    adminSignOut: function () { return delegate('adminSignOut', []); },
+    onAdminChanged: function (cb) {
+      if (real) { try { real.onAdminChanged(cb); } catch (e) {} }
+      else adminCbs.push(cb);
+    },
+    listenOrders: function (cb) { delegate('listenOrders', [cb]); },
+    listenConsultations: function (cb) { delegate('listenConsultations', [cb]); },
+    updateOrder: function (id, f) { return delegate('updateOrder', [id, f]); },
+    deleteOrder: function (id) { return delegate('deleteOrder', [id]); },
+    deleteConsultation: function (id) { return delegate('deleteConsultation', [id]); },
+    listenThreads: function (cb) { delegate('listenThreads', [cb]); },
+    listenThreadMessages: function (threadUid, cb) {
+      var unsub = null;
+      ensure().then(function (d) { if (d) { try { unsub = d.listenThreadMessages(threadUid, cb); } catch (e) {} } }).catch(function () {});
+      return function () { if (unsub) { try { unsub(); } catch (e) {} } };
+    },
+    adminSendChat: function (uidv, text) { return delegate('adminSendChat', [uidv, text]); },
+    registerEmail: function (email, pw) {
+      return ensure().then(function (d) {
+        if (!d) { var err = new Error('sdk-unavailable'); err.code = 'sdk-unavailable'; throw err; }
+        return d.registerEmail(email, pw);
+      });
+    },
+    loginEmail: function (email, pw) {
+      return ensure().then(function (d) {
+        if (!d) { var err = new Error('sdk-unavailable'); err.code = 'sdk-unavailable'; throw err; }
+        return d.loginEmail(email, pw);
+      });
+    },
+    saveUserProfile: function (uidv, data) { return delegate('saveUserProfile', [uidv, data]); },
+    getUserProfile: function (uidv) { return delegate('getUserProfile', [uidv]); },
+    updateUserProfile: function (uidv, f) { return delegate('updateUserProfile', [uidv, f]); },
+    changePassword: function (np) { return delegate('changePassword', [np]); },
+    listenUsers: function (cb) { delegate('listenUsers', [cb]); },
+    deleteUserProfile: function (uidv) { return delegate('deleteUserProfile', [uidv]); },
+    loadOverrides: function () { return delegate('loadOverrides', []); },
+    saveOverride: function (slug, fields) { return delegate('saveOverride', [slug, fields]); },
+    deleteOverride: function (slug) { return delegate('deleteOverride', [slug]); },
+    listenOverrides: function (cb) { delegate('listenOverrides', [cb]); },
+    getDiscountCode: function (code) { return delegate('getDiscountCode', [code]); },
+    saveDiscountCode: function (c) { return delegate('saveDiscountCode', [c]); },
+    deleteDiscountCode: function (code) { return delegate('deleteDiscountCode', [code]); },
+    listenDiscounts: function (cb) { delegate('listenDiscounts', [cb]); },
+    getSettings: function () { return delegate('getSettings', []); },
+    saveSettings: function (obj) { return delegate('saveSettings', [obj]); },
+    listenSettings: function (cb) { delegate('listenSettings', [cb]); }
+  };
+
+  window.DDB = stub;
+
+  var isPanelPage = !!document.getElementById('admin-panel');
+  function scheduleIdle(cb, timeoutMs) {
+    if (window.requestIdleCallback) window.requestIdleCallback(cb, { timeout: timeoutMs });
+    else setTimeout(cb, Math.min(timeoutMs, 3500));
+  }
+  if (!isPanelPage) {
+    document.addEventListener('click', function (ev) {
+      try { if (ev.target.closest && ev.target.closest('#chat-open-btn')) ensure(); } catch (e) {}
+    }, true);
+    scheduleIdle(function () {
+      ensure().then(function (d) { if (d && d.idleSync) return d.idleSync(); }).catch(function () {});
+    }, 6000);
+  } else {
+    scheduleIdle(function () { ensure().catch(function () {}); }, 2500);
+  }
+})();
