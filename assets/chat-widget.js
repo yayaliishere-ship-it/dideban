@@ -1,0 +1,193 @@
+    (function () {
+      const USER_KEY = 'dideban_chat_user_v1';
+      const MSGS_KEY = 'dideban_chat_messages_v1';
+      const openBtn = document.getElementById('chat-open-btn');
+      const panel = document.getElementById('chat-panel');
+      const closeBtn = document.getElementById('chat-close-btn');
+      const startView = document.getElementById('chat-start-view');
+      const chatView = document.getElementById('chat-view');
+      const messagesEl = document.getElementById('chat-messages');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatError = document.getElementById('chat-error');
+      if (!openBtn || !panel) return;
+
+      const normalizeDigits = (s) => String(s || '')
+        .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      const loadUser = () => {
+        try { return JSON.parse(sessionStorage.getItem(USER_KEY) || 'null'); }
+        catch (err) { return null; }
+      };
+      const loadMsgs = () => {
+        try { const v = JSON.parse(localStorage.getItem(MSGS_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (err) { return []; }
+      };
+      const saveMsgs = (msgs) => {
+        try { localStorage.setItem(MSGS_KEY, JSON.stringify(msgs)); } catch (err) {}
+      };
+      let currentUser = loadUser();
+
+      const scrollMsgs = () => { messagesEl.scrollTop = messagesEl.scrollHeight; };
+      const appendMsg = (role, text, save, fbId) => {
+        const bubble = document.createElement('div');
+        bubble.className = role === 'user'
+          ? 'self-end max-w-[82%] rounded-2xl rounded-bl-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-body text-body-md shadow-sm'
+          : 'self-start max-w-[82%] rounded-2xl rounded-br-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-body text-body-md shadow-sm';
+        bubble.textContent = text;
+        messagesEl.appendChild(bubble);
+        scrollMsgs();
+        if (save) {
+          const msgs = loadMsgs();
+          msgs.push(fbId ? { role, text, fbId } : { role, text });
+          saveMsgs(msgs);
+          if (!fbId && window.DDB && window.DDB.sendChatMessage) {
+            try { window.DDB.sendChatMessage(role, text); } catch (err) {}
+          }
+        }
+        return bubble;
+      };
+
+      const supportReply = (text) => {
+        const t = String(text || '');
+        if (/قیمت|پکیج|هزینه|چند تومان|چقدر/.test(t)) return 'قیمت پکیج‌های آماده از ۷,۴۵۰,۰۰۰ تومان شروع می‌شود و روی هر پکیج در صفحه اصلی نوشته شده است. دو کالا هم تخفیف ۱۰٪ دارند: دوربین بولت ۵ مگاپیکسل و دستگاه NVR هشت کانال 4K. اگر مدل خاصی مدنظرتان است بفرمایید تا دقیق راهنمایی کنم.';
+        if (/نصب|راه‌اندازی|راه اندازی/.test(t)) return 'نصب پکیج‌ها ساده طراحی شده؛ سیم‌ها آماده و فیش‌ها مشخص هستند و راهنمای نصب قدم‌به‌قدم داخل سایت هم هست. اگر وسط نصب سوالی پیش آمد همین‌جا بپرسید، یا با شماره ۰۲۱-۹۱۰۰۴۵۸۰ تماس بگیرید.';
+        if (/ارسال|گارانتی|ضمانت/.test(t)) return 'ارسال به سراسر ایران رایگان است و همه کالاها ۲۴ ماه گارانتی تعویض دیده‌بان دارند. سفارش شما پس از ثبت در سبد خرید و تأیید پرداخت، آماده ارسال می‌شود.';
+        if (/پرداخت|خرید|ثبت سفارش|سبد/.test(t)) return 'کافی است از صفحه اصلی کالا را به سبد خرید اضافه کنید، در صفحه سبد خرید نام، نام خانوادگی و آدرس را وارد کنید و «تأیید و ادامه برای پرداخت» را بزنید. اگر در هر مرحله گیر کردید همین‌جا راهنمایی‌تان می‌کنم.';
+        if (/بولت|دام|وای.?فای|چرخشی|nvr|ضبط/i.test(t)) return 'حتماً. دوربین بولت ۵ مگاپیکسل برای فضای باز (IP67 و دید در شب ۳۰ متر) و دوربین دام برای داخل ساختمان مناسب است و NVR هشت کانال 4K قلب پکیج‌های تحت شبکه است. صفحه هر کالا را باز کنید؛ مشخصات، موجودی انبار و نظرات کاربران آنجا هست.';
+        if (/تلفن|تماس|شماره/.test(t)) return 'می‌توانید با پشتیبانی فروش با شماره ۰۲۱-۹۱۰۰۴۵۸۰ تماس بگیرید. اینجا در چت هم در خدمتم!';
+        return 'ممنون از پیام‌تان. سوالتان را دریافت کردم و کارشناس پشتیبانی به‌زودی پاسخ دقیق می‌دهد. اگر سوال‌تان درباره قیمت، نصب، ارسال یا مدل خاصی از دوربین‌هاست بنویسید تا سریع‌تر راهنمایی کنم.';
+      };
+
+      const sendUserText = (text) => {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        appendMsg('user', clean, true);
+        const typing = appendMsg('support', 'پشتیبان در حال تایپ است…', false);
+        typing.classList.add('animate-pulse');
+        setTimeout(() => {
+          typing.remove();
+          appendMsg('support', supportReply(clean), true);
+        }, 1200);
+      };
+
+      const showChatView = (withWelcome) => {
+        startView.hidden = true;
+        chatView.hidden = false;
+        chatView.classList.add('flex');
+        if (withWelcome && currentUser) {
+          appendMsg('support', 'سلام ' + currentUser.name + ' عزیز، به پشتیبانی آنلاین دیده‌بان خوش آمدید. چطور می‌توانم کمکتان کنم؟', true);
+        }
+        if (chatInput) chatInput.focus();
+      };
+
+      /* Restore previous conversation if user already connected this session */
+      if (currentUser) {
+        const saved = loadMsgs();
+        saved.forEach((m) => appendMsg(m.role, m.text, false));
+      }
+
+      /* Live sync: admin panel replies appear instantly in this chat (same browser, other tabs) */
+      const renderAllStored = () => {
+        messagesEl.innerHTML = '';
+        loadMsgs().forEach((m) => appendMsg(m.role, m.text, false));
+      };
+      const countSupportMsgs = () => loadMsgs().filter((m) => m.role !== 'user').length;
+      let seenSupportCount = countSupportMsgs();
+      const ensureChatBadge = () => {
+        let badge = document.getElementById('chat-unread-badge');
+        if (!badge && openBtn) {
+          badge = document.createElement('span');
+          badge.id = 'chat-unread-badge';
+          badge.className = 'absolute -top-1 -left-1 min-w-5 h-5 px-1 rounded-full bg-light-primary text-white text-xs font-bold flex items-center justify-center shadow';
+          badge.setAttribute('aria-hidden', 'true');
+          badge.style.display = 'none';
+          openBtn.appendChild(badge);
+        }
+        return badge;
+      };
+      const syncChatBadge = () => {
+        const badge = ensureChatBadge();
+        if (!badge) return;
+        const panelOpen = panel && !panel.hidden;
+        if (panelOpen) seenSupportCount = countSupportMsgs();
+        const unread = Math.max(0, countSupportMsgs() - seenSupportCount);
+        badge.style.display = unread > 0 ? '' : 'none';
+        if (unread > 0) badge.textContent = String(unread).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      };
+      window.addEventListener('storage', (ev) => {
+        if (ev.key !== MSGS_KEY) return;
+        renderAllStored();
+        syncChatBadge();
+      });
+      openBtn.addEventListener('click', () => { setTimeout(syncChatBadge, 0); });
+      syncChatBadge();
+
+      /* Cloud chat sync (Firestore): admin replies from any device appear here live */
+      const startFbChat = () => {
+        if (!window.DDB || !window.DDB.listenChat) return;
+        window.DDB.listenChat((docs) => {
+          const msgs = loadMsgs();
+          const have = new Set(msgs.filter((m) => m.fbId).map((m) => m.fbId));
+          let changed = false;
+          (docs || []).forEach((d) => {
+            if (!d.id || have.has(d.id)) return;
+            const role = d.role || 'support';
+            const text = d.text || '';
+            const localIdx = msgs.findIndex((m) => !m.fbId && m.role === role && m.text === text);
+            if (localIdx >= 0) { msgs[localIdx].fbId = d.id; }
+            else { msgs.push({ role: role, text: text, fbId: d.id }); }
+            have.add(d.id);
+            changed = true;
+          });
+          if (changed) { saveMsgs(msgs); renderAllStored(); syncChatBadge(); }
+        });
+      };
+      if (document.readyState === 'complete') startFbChat();
+      else window.addEventListener('load', startFbChat);
+
+      openBtn.addEventListener('click', () => {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) {
+          if (currentUser) {
+            const hasMsgs = loadMsgs().length > 0;
+            showChatView(false);
+            if (!hasMsgs && currentUser) appendMsg('support', 'سلام ' + currentUser.name + ' عزیز، به پشتیبانی آنلاین دیده‌بان خوش آمدید. چطور می‌توانم کمکتان کنم؟', true);
+          } else {
+            const nameInput = document.getElementById('chat-name');
+            if (nameInput) nameInput.focus();
+          }
+        }
+      });
+      closeBtn.addEventListener('click', () => { panel.hidden = true; });
+
+      const showChatError = (msg) => {
+        chatError.textContent = msg;
+        chatError.hidden = !msg;
+      };
+
+      document.getElementById('chat-connect-btn').addEventListener('click', () => {
+        const name = document.getElementById('chat-name').value.trim();
+        let phone = normalizeDigits(document.getElementById('chat-phone').value).replace(/[\s-]/g, '');
+        if (phone.indexOf('+98') === 0) phone = '0' + phone.slice(3);
+        else if (phone.indexOf('0098') === 0) phone = '0' + phone.slice(4);
+        if (name.length < 2) { showChatError('لطفاً اسم خود را وارد کنید.'); return; }
+        if (!/^09\d{9}$/.test(phone)) { showChatError('لطفاً یک شماره موبایل معتبر ۱۱ رقمی وارد کنید (مثل ۰۹۱۲۳۴۵۶۷۸۹).'); return; }
+        showChatError('');
+        currentUser = { name, phone };
+        try { sessionStorage.setItem(USER_KEY, JSON.stringify(currentUser)); } catch (err) {}
+        const isFirst = loadMsgs().length === 0;
+        showChatView(isFirst);
+      });
+
+      chatForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const text = chatInput.value;
+        chatInput.value = '';
+        sendUserText(text);
+      });
+      document.querySelectorAll('.chat-quick').forEach((chip) => {
+        chip.addEventListener('click', () => sendUserText(chip.getAttribute('data-q')));
+      });
+    })();
+  
