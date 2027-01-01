@@ -130,6 +130,15 @@
             <p id="sb-chat-title" class="font-title text-title-md truncate">گفتگویی انتخاب کنید</p>
             <p id="sb-chat-sub" class="font-body text-body-sm text-light-on-surface-variant truncate"></p>
           </div>
+          <button type="button" id="sb-delete-chat-btn" hidden class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant px-gutter-sm py-2 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" style="margin-inline-start:auto">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span> حذف گفتگو
+          </button>
+        </div>
+        <div id="sb-delete-confirm" hidden class="flex items-center gap-gutter-sm bg-light-surface border-b border-light-outline-variant px-gutter-md py-2 shrink-0">
+          <span class="material-symbols-outlined text-light-error" aria-hidden="true">warning</span>
+          <span class="flex-1 font-body text-body-md">این گفتگو و همه پیام‌هایش از سایت و فایربیس کاملاً حذف شود؟</span>
+          <button type="button" id="sb-delete-yes" class="inline-flex items-center gap-1 rounded-full bg-light-error text-white px-gutter-md py-2 font-label text-label-lg hover:opacity-90 shrink-0">بله، حذف کن</button>
+          <button type="button" id="sb-delete-no" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg hover:border-light-primary transition-colors shrink-0">انصراف</button>
         </div>
         <div id="sb-messages" class="flex-1 overflow-y-auto min-h-0 p-gutter-md flex flex-col gap-2">
           <p id="sb-empty" class="m-auto font-body text-body-md text-light-on-surface-variant text-center">از فهرست سمت راست یک گفتگو را انتخاب کنید.<br>پیام جدید مشتری‌ها به‌صورت لحظه‌ای اینجا ظاهر می‌شود.</p>
@@ -271,6 +280,10 @@
         avatarEl.classList.remove('hidden');
         avatarEl.classList.add('flex');
         appEl.classList.add('sb-chat-open');
+        var delBtnShow = document.getElementById('sb-delete-chat-btn');
+        if (delBtnShow) delBtnShow.hidden = false;
+        var delConfirmHide = document.getElementById('sb-delete-confirm');
+        if (delConfirmHide) delConfirmHide.hidden = true;
         if (unsubMsgs) { try { unsubMsgs(); } catch (e) {} unsubMsgs = null; }
         msgsEl.innerHTML = '<p class="m-auto font-body text-body-md text-light-on-surface-variant">در حال بارگذاری پیام‌ها…</p>';
         if (window.DDB && window.DDB.listenThreadMessages) {
@@ -459,6 +472,41 @@
         if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
         if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
       }
+
+      /* Delete conversation (thread + all messages) from site & Firebase */
+      var deleteChatBtn = document.getElementById('sb-delete-chat-btn');
+      var deleteConfirmEl = document.getElementById('sb-delete-confirm');
+      if (deleteChatBtn) deleteChatBtn.addEventListener('click', function () {
+        if (!activeUid) return;
+        if (deleteConfirmEl) deleteConfirmEl.hidden = false;
+      });
+      var deleteNoBtn = document.getElementById('sb-delete-no');
+      if (deleteNoBtn) deleteNoBtn.addEventListener('click', function () {
+        if (deleteConfirmEl) deleteConfirmEl.hidden = true;
+      });
+      var deleteYesBtn = document.getElementById('sb-delete-yes');
+      if (deleteYesBtn) deleteYesBtn.addEventListener('click', function () {
+        var uidToDelete = activeUid;
+        if (!uidToDelete || !window.DDB || !window.DDB.deleteThread) return;
+        if (deleteConfirmEl) deleteConfirmEl.hidden = true;
+        window.DDB.deleteThread(uidToDelete).then(function () {
+          if (unsubMsgs) { try { unsubMsgs(); } catch (e) {} unsubMsgs = null; }
+          if (activeUid === uidToDelete) {
+            activeUid = null;
+            titleEl.textContent = 'گفتگویی انتخاب کنید';
+            subEl.textContent = '';
+            avatarEl.textContent = '؟';
+            avatarEl.classList.add('hidden');
+            avatarEl.classList.remove('flex');
+            if (deleteChatBtn) deleteChatBtn.hidden = true;
+            msgsEl.innerHTML = '<p class="m-auto font-body text-body-md text-light-on-surface-variant text-center">از فهرست سمت راست یک گفتگو را انتخاب کنید.<br>پیام جدید مشتری‌ها به‌صورت لحظه‌ای اینجا ظاهر می‌شود.</p>';
+          }
+          showStatus('گفتگو کاملاً حذف شد.', false);
+        }).catch(function () {
+          showStatus('⚠ حذف گفتگو ناموفق بود؛ دوباره تلاش کنید.', true);
+        });
+      });
+
       document.getElementById('sb-agents-toggle').addEventListener('click', function () {
         agentsPanel.hidden = !agentsPanel.hidden;
       });

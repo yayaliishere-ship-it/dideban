@@ -323,7 +323,7 @@
         <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
           <h3 class="font-title text-title-md text-light-on-surface">تنظیمات جشنواره و نمایش سایت</h3>
           <div class="grid md:grid-cols-2 gap-gutter-md">
-            <div><label for="set-announcement" class="font-label text-label-lg text-light-on-surface">متن نوار اطلاع‌رسانی بالای سایت</label><input id="set-announcement" type="text" placeholder="کریسمس مبارک با دیده‌بان — تا ۱۵٪ تخفیف…" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
+            <div><label for="set-announcement" class="font-label text-label-lg text-light-on-surface">متن نوار اطلاع‌رسانی بالای سایت</label><input id="set-announcement" type="text" placeholder="متن اطلاع‌رسانی بالای سایت (مثلاً: ارسال رایگان سراسری)…" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
             <div><label for="set-phone" class="font-label text-label-lg text-light-on-surface">شماره تماس فروشگاه (نمایشی)</label><input id="set-phone" type="text" placeholder="۰۲۱-۹۱۰۰۴۵۸۰" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
             <div><label for="set-countdown" class="font-label text-label-lg text-light-on-surface">تاریخ پایان شمارش معکوس جشنواره</label><input id="set-countdown" type="datetime-local" class="mt-gutter-xs w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30"></div>
           </div>
@@ -1202,7 +1202,7 @@
             card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
             card.innerHTML = '<div class="font-body text-body-md text-light-on-surface"><strong>' + escapeHtml(u.name || '—') + '</strong>'
               + '<span class="text-light-on-surface-variant"> · موبایل: <span class="tabular-nums">' + escapeHtml(u.phone || '—') + '</span>' + (u.email ? ' · ایمیل: ' + escapeHtml(u.email) : '') + (u.createdAt ? ' · عضویت: ' + escapeHtml(String(u.createdAt).slice(0, 10)) : '') + '</span></div>'
-              + '<button type="button" class="admin-delete-user rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '" data-uid="' + escapeHtml(u.uid || '') + '">حذف کاربر</button>';
+              + '<button type="button" class="admin-delete-user rounded-full border border-light-outline-variant px-gutter-md py-1 font-label text-label-lg text-light-error hover:border-light-error transition-colors shrink-0" data-idx="' + idx + '" data-uid="' + escapeHtml(u.uid || '') + '">حذف کامل کاربر</button>';
             usersWrap.appendChild(card);
           });
         }
@@ -1267,8 +1267,25 @@
         else if (userBtn) {
           const uu = userBtn.getAttribute('data-uid');
           const uidx = parseInt(userBtn.getAttribute('data-idx'), 10);
-          if (uu && window.DDB && window.DDB.deleteUserProfile) { try { window.DDB.deleteUserProfile(uu).catch(() => {}); } catch (err) {} }
-          if (uidx >= 0) deleteFromList(USERS_KEY, uidx); else { renderCustomers(); renderStats(); }
+          if (userBtn.getAttribute('data-confirm') !== '1') {
+            userBtn.setAttribute('data-confirm', '1');
+            userBtn.textContent = 'برای حذف کامل (چت، سفارش، پروفایل) مطمئن هستید؟';
+            setTimeout(() => { userBtn.removeAttribute('data-confirm'); userBtn.textContent = 'حذف کامل کاربر'; }, 3500);
+            return;
+          }
+          const wipe = (uu && window.DDB && window.DDB.deleteUserEverywhere)
+            ? window.DDB.deleteUserEverywhere(uu).catch(() => {})
+            : Promise.resolve();
+          wipe.then(() => {
+            if (uu && window.DDB && window.DDB.deleteUserProfile) { try { window.DDB.deleteUserProfile(uu).catch(() => {}); } catch (err) {} }
+            if (uu) {
+              fbUsers = (fbUsers || []).filter((x) => x.id !== uu);
+              fbOrders = (fbOrders || []).filter((x) => x.uid !== uu);
+              fbConsults = (fbConsults || []).filter((x) => x.uid !== uu);
+            }
+            if (uidx >= 0) deleteFromList(USERS_KEY, uidx); else { renderCustomers(); renderStats(); }
+            renderOrders(); renderStats();
+          });
         }
         else if (newsBtn) {
           const nfb = newsBtn.getAttribute('data-fbid');

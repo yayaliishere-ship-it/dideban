@@ -96,10 +96,11 @@
     function applySettingsDom(s) {
       if (!s) return;
       try {
-        if (s.announcement) {
-          var a = document.getElementById('site-announcement-text');
-          if (a && a.textContent !== s.announcement) a.textContent = s.announcement;
-        }
+        var annText = String(s.announcement || '');
+        var a = document.getElementById('site-announcement-text');
+        if (a && a.textContent !== annText) a.textContent = annText;
+        var annBar = document.getElementById('site-announcement-bar');
+        if (annBar) annBar.hidden = !annText.trim();
         var phoneDisplay = String(s.phoneDisplay || '').trim();
         if (!phoneDisplay) return;
         var digits = phoneDisplay
@@ -348,6 +349,22 @@
       } catch (e) {}
     }
 
+    async function batchDeleteRefs(refs) {
+      for (var i = 0; i < refs.length; i += 400) {
+        var batch = db.batch();
+        refs.slice(i, i + 400).forEach(function (r) { batch.delete(r); });
+        await batch.commit();
+      }
+    }
+    async function deleteThreadInternal(threadUid) {
+      if (!threadUid) return;
+      var threadRef = db.collection('chats').doc(String(threadUid));
+      try {
+        var msgSnap = await threadRef.collection('messages').get();
+        await batchDeleteRefs(msgSnap.docs.map(function (d) { return d.ref; }));
+      } catch (e) {}
+      await threadRef.delete();
+    }
     var api = {
       ready: ready,
       currentUid: function () { return uid; },
@@ -538,6 +555,23 @@
         if (!id) return Promise.resolve();
         return db.collection('support_agents').doc(id).set({ lastSeen: Date.now() }, { merge: true });
       },
+      /* Full deletion: chat thread (all messages + doc) */
+      deleteThread: function (threadUid) { return deleteThreadInternal(threadUid); },
+      /* Full customer wipe: chat thread + profile + orders + consultations by uid */
+      deleteUserEverywhere: async function (uidv) {
+        if (!uidv) return;
+        var uidS = String(uidv);
+        await deleteThreadInternal(uidS).catch(function () {});
+        try { await db.collection('users').doc(uidS).delete(); } catch (e) {}
+        async function deleteWhereUid(collName) {
+          try {
+            var snap = await db.collection(collName).where('uid', '==', uidS).get();
+            await batchDeleteRefs(snap.docs.map(function (d) { return d.ref; }));
+          } catch (e) {}
+        }
+        await deleteWhereUid('orders');
+        await deleteWhereUid('consultations');
+      },
       pushUserData: async function () {
         try {
           var sess = null;
@@ -667,7 +701,10 @@
     if (loading) return loading;
     loading = (async function () {
       if (typeof firebase === 'undefined') {
-        for (var i = 0; i < SDK_URLS.length; i++) await loadScript(SDK_URLS[i]);
+        for (var i = 0; i < SDK_URLS.length; i++) {
+          try { await loadScript(SDK_URLS[i]); }
+          catch (e) { await loadScript(SDK_URLS[i].replace('https://www.gstatic.com/firebasejs/', 'https://cdn.jsdelivr.net/npm/firebase@10.12.2/')); }
+        }
       }
       real = initReal();
       adminCbs.forEach(function (cb) { try { real.onAdminChanged(cb); } catch (e) {} });
@@ -772,6 +809,8 @@
     saveAgent: function (a) { return delegate('saveAgent', [a]); },
     deleteAgent: function (id) { return delegate('deleteAgent', [id]); },
     heartbeatAgent: function (id) { return delegate('heartbeatAgent', [id]); },
+    deleteThread: function (threadUid) { return delegate('deleteThread', [threadUid]); },
+    deleteUserEverywhere: function (uidv) { return delegate('deleteUserEverywhere', [uidv]); },
     pushUserData: function () { return delegate('pushUserData', []); },
     pingCloud: function () { return delegate('pingCloud', []); },
     onCloudError: function (cb) {
@@ -799,9 +838,7 @@
     window.addEventListener('scroll', startOnInteract, { once: true, passive: true });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && real && interacted) { try { real.pushUserData().catch(function () {}); } catch (e) {} } });
     window.addEventListener('beforeunload', function () { if (real) { try { real.pushUserData().catch(function () {}); } catch (e) {} } });
-    scheduleIdle(function () {
-      ensure().then(function (d) { if (d && d.idleSync) return d.idleSync(); }).catch(function () {});
-    }, 6000);
+    ensure().then(function (d) { if (d && d.idleSync) return d.idleSync(); }).catch(function () {});
   } else {
     scheduleIdle(function () { ensure().then(function (d) { if (d && d.idleSync) return d.idleSync(); }).catch(function () {}); }, 2500);
   }

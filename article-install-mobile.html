@@ -56,13 +56,11 @@
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
 <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b-2 border-light-primary">
       <!-- Christmas Top Ribbon -->
-      <div class="bg-light-primary text-light-on-primary py-2 px-gutter-lg">
+      <div id="site-announcement-bar" hidden class="bg-light-primary text-light-on-primary py-2 px-gutter-lg">
         <div class="max-w-7xl mx-auto flex items-center justify-center gap-gutter-md">
           <!-- Inline SVG Pomegranate (انار) -->
           <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg>
-          <span id="site-announcement-text" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">
-            کریسمس مبارک با دیده‌بان — تا ۱۵٪ تخفیف ویژه پکیج‌های دوربین مداربسته
-          </span>
+<span id="site-announcement-text" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary"></span>
           <!-- Inline SVG Watermelon Slice (هندوانه) -->
           <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg>
         </div>
@@ -623,10 +621,6 @@
       try {
         var s = JSON.parse(localStorage.getItem('dideban_admin_settings_v1') || 'null');
         if (!s) return;
-        if (s.announcement) {
-          var a = document.getElementById('site-announcement-text');
-          if (a) a.textContent = s.announcement;
-        }
         var phoneDisplay = String(s.phoneDisplay || '').trim();
         if (!phoneDisplay) return;
         var digits = phoneDisplay
