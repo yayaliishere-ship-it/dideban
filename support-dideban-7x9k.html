@@ -597,7 +597,13 @@
         if (!text || !activeUid) return;
         inputEl.value = '';
         if (window.DDB && window.DDB.adminSendChat) {
-          window.DDB.adminSendChat(activeUid, text).catch(function () {});
+          window.DDB.adminSendChat(activeUid, text).then(function (r) {
+            if (r === null) {
+              showStatus('⚠ پیام هنوز ارسال نشد؛ در صف آفلاین این مرورگر ذخیره شد و به‌محض برقراری اتصال/دسترسی خودکار فرستاده می‌شود. (اگر خطای دسترسی فایربیس دارید، Rules را در کنسول بررسی و Publish کنید.)', true);
+            } else if (status2El && status2El.textContent.indexOf('در صف آفلاین') > -1) {
+              showStatus('', false);
+            }
+          }).catch(function () {});
         }
         inputEl.focus();
       });
