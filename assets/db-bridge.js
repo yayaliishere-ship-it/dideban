@@ -27,6 +27,7 @@
   var real = null;
   var loading = null;
   var savedListenChatCb = null;
+  var savedListenAgentsCb = null;
   var adminCbs = [];
   var cloudErrCbs = [];
   var lastCloudErr = null;
@@ -514,6 +515,29 @@
       },
       listenStockNotify: function (cb) { return db.collection('stock_notify').onSnapshot(function (s) { try { cb(snapDocsFb(s)); } catch (e) {} }, function (e) { noteErr(e); }); },
       deleteStockNotify: function (id) { return db.collection('stock_notify').doc(id).delete(); },
+      /* Support agents presence (name/photo + lastSeen heartbeat) */
+      listenAgents: function (cb) {
+        var started = false;
+        function start() {
+          if (started || !auth.currentUser) return;
+          started = true;
+          db.collection('support_agents').onSnapshot(function (s) { try { cb(snapDocs(s)); } catch (e) {} }, function (e) { noteErr(e); });
+        }
+        auth.onAuthStateChanged(function (u) { if (u) start(); });
+        if (auth.currentUser) start();
+      },
+      saveAgent: function (a) {
+        a = a || {};
+        var id = a.id || ('agent_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+        var fields = { name: String(a.name || '').trim(), photo: String(a.photo || ''), role: String(a.role || ''), updatedAt: Date.now() };
+        if (!a.id) fields.createdAt = Date.now();
+        return db.collection('support_agents').doc(id).set(fields, { merge: true }).then(function () { return id; });
+      },
+      deleteAgent: function (id) { return db.collection('support_agents').doc(id).delete(); },
+      heartbeatAgent: function (id) {
+        if (!id) return Promise.resolve();
+        return db.collection('support_agents').doc(id).set({ lastSeen: Date.now() }, { merge: true });
+      },
       pushUserData: async function () {
         try {
           var sess = null;
@@ -649,6 +673,7 @@
       adminCbs.forEach(function (cb) { try { real.onAdminChanged(cb); } catch (e) {} });
       adminCbs = [];
       if (savedListenChatCb) { try { real.listenChat(savedListenChatCb); } catch (e) {} }
+      if (savedListenAgentsCb) { try { real.listenAgents(savedListenAgentsCb); } catch (e) {} }
       return real;
     })().catch(function () { loading = null; return null; });
     return loading;
@@ -739,6 +764,14 @@
     notifyStock: function (item) { return delegate('notifyStock', [item]); },
     listenStockNotify: function (cb) { delegate('listenStockNotify', [cb]); },
     deleteStockNotify: function (id) { return delegate('deleteStockNotify', [id]); },
+    listenAgents: function (cb) {
+      savedListenAgentsCb = cb;
+      if (real) { try { real.listenAgents(cb); } catch (e) {} }
+      /* Intentionally does NOT load the SDK (same pattern as listenChat). */
+    },
+    saveAgent: function (a) { return delegate('saveAgent', [a]); },
+    deleteAgent: function (id) { return delegate('deleteAgent', [id]); },
+    heartbeatAgent: function (id) { return delegate('heartbeatAgent', [id]); },
     pushUserData: function () { return delegate('pushUserData', []); },
     pingCloud: function () { return delegate('pingCloud', []); },
     onCloudError: function (cb) {

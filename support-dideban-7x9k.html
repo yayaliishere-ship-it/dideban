@@ -59,9 +59,16 @@
         <div>
           <p class="font-title text-title-md leading-6">پشتیبانی دیده‌بان</p>
           <p class="font-body text-body-sm text-light-on-surface-variant leading-5">متصل به دیتابیس ابری — پیام‌ها لحظه‌ای سینک می‌شوند</p>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span id="sb-presence-avatars" class="flex shrink-0"></span>
+            <span id="sb-presence-text" class="font-body text-body-sm text-light-on-surface-variant">وضعیت پشتیبان‌ها در حال بررسی…</span>
+          </div>
         </div>
       </div>
       <div class="flex items-center gap-gutter-xs">
+        <button type="button" id="sb-agents-toggle" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant px-gutter-sm py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">people</span> پشتیبان‌ها
+        </button>
         <a href="panel-dideban-9xk2.html" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant px-gutter-sm py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span> پنل مدیریت
         </a>
@@ -71,6 +78,32 @@
       </div>
     </header>
     <p id="sb-fb-status2" role="status" class="font-body text-body-sm text-light-error px-gutter-md"></p>
+    <section id="sb-agents-panel" hidden class="border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm shrink-0">
+      <div class="flex flex-wrap items-end gap-gutter-sm">
+        <label class="flex flex-col gap-1 font-label text-label-lg" for="sb-agent-select">من کدام پشتیبان هستم؟
+          <select id="sb-agent-select" class="rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md focus:border-light-primary focus:outline-none">
+            <option value="">انتخاب کنید…</option>
+          </select>
+        </label>
+        <span class="font-body text-body-sm text-light-on-surface-variant pb-2">با انتخاب نامتان، وضعیت شما در چت سایت «آنلاین» نمایش داده می‌شود.</span>
+      </div>
+      <form id="sb-agent-form" class="flex flex-wrap items-end gap-gutter-sm mt-3">
+        <label class="flex flex-col gap-1 font-label text-label-lg">نام پشتیبان
+          <input id="sb-agent-name" type="text" placeholder="مثلاً: سارا رضایی" class="rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-lg">آدرس عکس (اختیاری)
+          <input id="sb-agent-photo-url" type="text" dir="ltr" placeholder="https://…" class="rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-lg">یا فایل عکس
+          <input id="sb-agent-photo-file" type="file" accept="image/*" class="font-body text-body-sm">
+        </label>
+        <button type="submit" id="sb-agent-add" class="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span> افزودن پشتیبان
+        </button>
+      </form>
+      <div id="sb-agents-list" class="mt-3 flex flex-col gap-2"></div>
+      <p id="sb-agents-msg" role="status" class="font-body text-body-sm text-light-on-surface-variant mt-2"></p>
+    </section>
 
     <div id="sb-app" class="flex-1 flex min-h-0">
       <!-- Threads sidebar -->
@@ -271,6 +304,224 @@
         }
       }
 
+
+      /* Agents presence: online status + photos */
+      var ONLINE_MS = 90000;
+      var HEARTBEAT_MS = 20000;
+      var AGENT_SEL_KEY = 'dideban_my_agent_v1';
+      var agents = [];
+      var agentsLoaded = false;
+      var myAgentId = '';
+      try { myAgentId = localStorage.getItem(AGENT_SEL_KEY) || ''; } catch (e) {}
+      var heartbeatTimer = null;
+      var presenceTimer = null;
+      var presenceStarted = false;
+      var pendingPhotoData = '';
+      var presenceAvatarsEl = document.getElementById('sb-presence-avatars');
+      var presenceTextEl = document.getElementById('sb-presence-text');
+      var agentsPanel = document.getElementById('sb-agents-panel');
+      var agentsListEl = document.getElementById('sb-agents-list');
+      var agentsMsgEl = document.getElementById('sb-agents-msg');
+      var agentSelectEl = document.getElementById('sb-agent-select');
+      function isAgentOnline(a) { return !!(a && a.lastSeen && (Date.now() - Number(a.lastSeen)) < ONLINE_MS); }
+      function makeAgentAvatar(a, sizeCls) {
+        var online = isAgentOnline(a);
+        var wrap = document.createElement('span');
+        wrap.className = 'relative inline-flex shrink-0';
+        wrap.title = a.name || '';
+        var face = document.createElement('span');
+        face.className = (sizeCls || 'w-9 h-9') + ' rounded-full border-2 border-white shadow-sm flex items-center justify-center overflow-hidden text-white font-bold';
+        face.style.background = avatarColor(a.id || a.name);
+        var initial = String(a.name || '؟').trim().charAt(0) || '؟';
+        function setInitial() { face.textContent = initial; }
+        if (a.photo) {
+          var img = document.createElement('img');
+          img.src = a.photo;
+          img.alt = a.name || '';
+          img.className = 'w-full h-full object-cover';
+          img.addEventListener('error', setInitial);
+          face.appendChild(img);
+        } else setInitial();
+        wrap.appendChild(face);
+        var dot = document.createElement('span');
+        dot.className = 'absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border border-white ' + (online ? 'bg-green-500' : 'bg-gray-400');
+        wrap.appendChild(dot);
+        return wrap;
+      }
+      function agentsMsg(t) { if (agentsMsgEl) agentsMsgEl.textContent = t || ''; }
+      function renderPresence() {
+        var list = (agents || []).filter(function (a) { return a && a.name; });
+        var online = list.filter(isAgentOnline);
+        var ordered = online.concat(list.filter(function (a) { return !isAgentOnline(a); }));
+        if (presenceAvatarsEl) {
+          presenceAvatarsEl.innerHTML = '';
+          ordered.slice(0, 4).forEach(function (a, i) {
+            var av = makeAgentAvatar(a, 'w-9 h-9');
+            if (i > 0) av.style.marginInlineStart = '-8px';
+            av.style.zIndex = String(10 - i);
+            presenceAvatarsEl.appendChild(av);
+          });
+          if (ordered.length > 4) {
+            var more = document.createElement('span');
+            more.className = 'w-9 h-9 rounded-full border-2 border-white shadow-sm bg-light-primary-container text-light-primary flex items-center justify-center text-xs font-bold shrink-0';
+            more.style.marginInlineStart = '-8px';
+            more.textContent = '+' + toFa(ordered.length - 4);
+            presenceAvatarsEl.appendChild(more);
+          }
+        }
+        if (presenceTextEl) {
+          if (!agentsLoaded) presenceTextEl.textContent = 'وضعیت پشتیبان‌ها در حال بررسی…';
+          else if (!list.length) presenceTextEl.textContent = 'هنوز پشتیبانی تعریف نشده است — از بخش «پشتیبان‌ها» اضافه کنید';
+          else presenceTextEl.textContent = toFa(online.length) + ' پشتیبان آنلاین از ' + toFa(list.length) + ' نفر';
+        }
+        if (agentSelectEl) {
+          var prevSel = myAgentId;
+          agentSelectEl.innerHTML = '<option value="">انتخاب کنید…</option>';
+          list.forEach(function (a) {
+            var opt = document.createElement('option');
+            opt.value = a.id;
+            opt.textContent = a.name + (isAgentOnline(a) ? ' (آنلاین)' : ' (آفلاین)');
+            agentSelectEl.appendChild(opt);
+          });
+          agentSelectEl.value = prevSel || '';
+        }
+        if (agentsListEl) {
+          agentsListEl.innerHTML = '';
+          if (!list.length && agentsLoaded) {
+            var p = document.createElement('p');
+            p.className = 'font-body text-body-sm text-light-on-surface-variant';
+            p.textContent = 'پشتیبانی تعریف نشده است. نام و عکس پشتیبان را وارد کنید و «افزودن پشتیبان» را بزنید.';
+            agentsListEl.appendChild(p);
+          }
+          list.forEach(function (a) {
+            var onlineNow = isAgentOnline(a);
+            var row = document.createElement('div');
+            row.className = 'flex items-center gap-gutter-sm rounded-xl border border-light-outline-variant bg-light-surface px-gutter-sm py-2';
+            row.appendChild(makeAgentAvatar(a, 'w-10 h-10'));
+            var mid = document.createElement('span');
+            mid.className = 'flex-1 min-w-0';
+            var nm = document.createElement('strong');
+            nm.className = 'font-title text-title-md truncate block';
+            nm.textContent = a.name + (a.id === myAgentId ? ' (شما)' : '');
+            var st = document.createElement('span');
+            st.className = 'font-body text-body-sm';
+            st.style.color = onlineNow ? '#15803D' : '';
+            st.textContent = onlineNow ? 'آنلاین' : 'آفلاین';
+            mid.appendChild(nm);
+            mid.appendChild(st);
+            row.appendChild(mid);
+            var del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'inline-flex items-center gap-1 rounded-full border border-light-outline-variant px-gutter-sm py-1 font-label text-label-lg text-light-error hover:border-light-error shrink-0';
+            del.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span> حذف';
+            del.setAttribute('data-agent-id', a.id);
+            (function (agent, btn) {
+              btn.addEventListener('click', function () {
+                if (btn.getAttribute('data-confirm') !== '1') {
+                  btn.setAttribute('data-confirm', '1');
+                  btn.textContent = 'برای حذف مطمئن هستید؟';
+                  setTimeout(function () { btn.removeAttribute('data-confirm'); btn.textContent = 'حذف'; }, 3000);
+                  return;
+                }
+                if (window.DDB && window.DDB.deleteAgent) {
+                  window.DDB.deleteAgent(agent.id).then(function () {
+                    if (agent.id === myAgentId) { myAgentId = ''; try { localStorage.removeItem(AGENT_SEL_KEY); } catch (e) {} }
+                    agentsMsg('پشتیبان حذف شد.');
+                  }).catch(function () { agentsMsg('حذف پشتیبان ناموفق بود.'); });
+                }
+              });
+            })(a, del);
+            row.appendChild(del);
+            agentsListEl.appendChild(row);
+          });
+        }
+      }
+      function heartbeatNow() {
+        if (!myAgentId || !window.DDB || !window.DDB.heartbeatAgent) return;
+        try {
+          var p = window.DDB.heartbeatAgent(myAgentId);
+          if (p && p.catch) p.catch(function () { showStatus('⚠ ثبت آنلاین بودن پشتیبان (support_agents) ناموفق بود؛ قوانین Firestore را در کنسول Publish کنید.', true); });
+        } catch (e) {}
+      }
+      function startPresence() {
+        if (presenceStarted || !window.DDB || !window.DDB.listenAgents) return;
+        presenceStarted = true;
+        window.DDB.listenAgents(function (docs) {
+          agents = docs || [];
+          agentsLoaded = true;
+          renderPresence();
+        });
+        heartbeatTimer = setInterval(heartbeatNow, HEARTBEAT_MS);
+        presenceTimer = setInterval(renderPresence, HEARTBEAT_MS);
+      }
+      function stopPresence() {
+        presenceStarted = false;
+        if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
+        if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
+      }
+      document.getElementById('sb-agents-toggle').addEventListener('click', function () {
+        agentsPanel.hidden = !agentsPanel.hidden;
+      });
+      agentSelectEl.addEventListener('change', function () {
+        myAgentId = agentSelectEl.value || '';
+        try {
+          if (myAgentId) localStorage.setItem(AGENT_SEL_KEY, myAgentId);
+          else localStorage.removeItem(AGENT_SEL_KEY);
+        } catch (e) {}
+        heartbeatNow();
+        renderPresence();
+        agentsMsg(myAgentId ? 'شما به‌عنوان پشتیبان انتخاب شدید و آنلاین می‌شوید.' : '');
+      });
+      document.getElementById('sb-agent-photo-file').addEventListener('change', function (ev) {
+        var file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        try {
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var img = new Image();
+              img.onload = function () {
+                try {
+                  var size = 160;
+                  var canvas = document.createElement('canvas');
+                  canvas.width = size; canvas.height = size;
+                  var ctx = canvas.getContext('2d');
+                  var side = Math.min(img.width, img.height);
+                  ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+                  pendingPhotoData = canvas.toDataURL('image/jpeg', 0.85);
+                  agentsMsg('عکس انتخاب شد ✓ (روی «افزودن پشتیبان» بزنید)');
+                } catch (e) { agentsMsg('خواندن عکس در این مرورگر ممکن نشد؛ آدرس عکس را وارد کنید.'); }
+              };
+              img.src = String(reader.result || '');
+            } catch (e) { agentsMsg('خواندن عکس ممکن نشد؛ آدرس عکس را وارد کنید.'); }
+          };
+          reader.readAsDataURL(file);
+        } catch (e) { agentsMsg('خواندن عکس ممکن نشد؛ آدرس عکس را وارد کنید.'); }
+      });
+      document.getElementById('sb-agent-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var name = document.getElementById('sb-agent-name').value.trim();
+        var url = document.getElementById('sb-agent-photo-url').value.trim();
+        if (!name) { agentsMsg('نام پشتیبان را وارد کنید.'); return; }
+        if (!window.DDB || !window.DDB.saveAgent) { agentsMsg('کتابخانه ابری در دسترس نیست.'); return; }
+        agentsMsg('در حال ذخیره…');
+        window.DDB.saveAgent({ name: name, photo: pendingPhotoData || url }).then(function (id) {
+          document.getElementById('sb-agent-name').value = '';
+          document.getElementById('sb-agent-photo-url').value = '';
+          document.getElementById('sb-agent-photo-file').value = '';
+          pendingPhotoData = '';
+          if (!myAgentId && id) {
+            myAgentId = id;
+            try { localStorage.setItem(AGENT_SEL_KEY, id); } catch (e) {}
+          }
+          agentsMsg('پشتیبان «' + name + '» اضافه شد ✓');
+          heartbeatNow();
+        }).catch(function (e) {
+          var code = (e && e.code) || '';
+          agentsMsg('ذخیره پشتیبان ناموفق بود' + (code ? ' (' + code + ')' : '') + '. اگر خطای دسترسی دیدید، قوانین Firestore را در کنسول Publish کنید.');
+        });
+      });
+
       document.getElementById('sb-fb-login-btn').addEventListener('click', async function () {
         var email = document.getElementById('sb-fb-email').value.trim();
         var pw = document.getElementById('sb-fb-password').value;
@@ -324,8 +575,10 @@
             appView.hidden = false;
             showStatus('', false);
             startListening();
+            startPresence();
           } else {
             started = false;
+            stopPresence();
             activeUid = null;
             if (unsubMsgs) { try { unsubMsgs(); } catch (e) {} unsubMsgs = null; }
             loginView.hidden = false;
