@@ -164,6 +164,78 @@
       };
       if (document.readyState === 'complete') startFbChat();
       else window.addEventListener('load', startFbChat);
+      /* Agent presence: online support agents + their photos in the chat header */
+      const presenceTextEl = document.getElementById('chat-presence');
+      const presenceAvatarsEl = document.getElementById('chat-presence-avatars');
+      const PRESENCE_ONLINE_MS = 90000;
+      const AGENT_COLORS = ['#1a73e8', '#7b1fa2', '#00897b', '#e65100', '#ad1457', '#2e7d32', '#4527a0', '#00796b'];
+      const agentColor = (key) => {
+        let h = 0; const s = String(key || '?');
+        for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+        return AGENT_COLORS[h % AGENT_COLORS.length];
+      };
+      const faNum = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const isAgentOnline = (a) => !!(a && a.lastSeen && (Date.now() - Number(a.lastSeen)) < PRESENCE_ONLINE_MS);
+      let agentsCache = null;
+      const makeAgentAvatar = (a, online) => {
+        const wrap = document.createElement('span');
+        wrap.className = 'relative inline-flex shrink-0';
+        wrap.title = a.name || '';
+        const face = document.createElement('span');
+        face.className = 'w-8 h-8 rounded-full border-2 border-white shadow-sm flex items-center justify-center overflow-hidden text-white font-bold text-sm';
+        face.style.background = agentColor(a.id || a.name);
+        const initial = String(a.name || '؟').trim().charAt(0) || '؟';
+        const setInitial = () => { face.textContent = initial; };
+        if (a.photo) {
+          const img = document.createElement('img');
+          img.src = a.photo;
+          img.alt = a.name || '';
+          img.className = 'w-full h-full object-cover';
+          img.addEventListener('error', setInitial);
+          face.appendChild(img);
+        } else setInitial();
+        wrap.appendChild(face);
+        const dot = document.createElement('span');
+        dot.className = 'absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border border-white ' + (online ? 'bg-green-500' : 'bg-gray-400');
+        wrap.appendChild(dot);
+        return wrap;
+      };
+      const renderPresence = () => {
+        if (!presenceTextEl || !presenceAvatarsEl || !agentsCache) return;
+        const list = agentsCache.filter((a) => a && a.name);
+        const online = list.filter(isAgentOnline);
+        const ordered = online.concat(list.filter((a) => !isAgentOnline(a)));
+        presenceAvatarsEl.innerHTML = '';
+        ordered.slice(0, 3).forEach((a, i) => {
+          const av = makeAgentAvatar(a, isAgentOnline(a));
+          if (i > 0) av.style.marginInlineStart = '-8px';
+          av.style.zIndex = String(10 - i);
+          presenceAvatarsEl.appendChild(av);
+        });
+        if (ordered.length > 3) {
+          const more = document.createElement('span');
+          more.className = 'w-8 h-8 rounded-full border-2 border-white shadow-sm bg-light-primary-container text-light-primary flex items-center justify-center text-xs font-bold shrink-0';
+          more.style.marginInlineStart = '-8px';
+          more.textContent = '+' + faNum(ordered.length - 3);
+          presenceAvatarsEl.appendChild(more);
+        }
+        if (!list.length) presenceTextEl.textContent = 'کارشناسان دیده‌بان آنلاین هستند';
+        else if (online.length) presenceTextEl.textContent = faNum(online.length) + ' پشتیبان آنلاین';
+        else presenceTextEl.textContent = 'در حال حاضر پشتیبانی آنلاین نیست';
+      };
+      let presenceStarted = false;
+      const startPresence = () => {
+        if (presenceStarted || !window.DDB || !window.DDB.listenAgents) return;
+        presenceStarted = true;
+        try {
+          window.DDB.listenAgents((docs) => { agentsCache = Array.isArray(docs) ? docs : []; renderPresence(); });
+        } catch (err) {}
+        setInterval(renderPresence, 30000);
+      };
+      if (document.readyState === 'complete') startPresence();
+      else window.addEventListener('load', startPresence);
+      openBtn.addEventListener('click', startPresence);
+
 
       openBtn.addEventListener('click', () => {
         panel.hidden = !panel.hidden;
