@@ -59,20 +59,31 @@
         return 'ممنون از پیام‌تان. سوالتان را دریافت کردم و کارشناس پشتیبانی به‌زودی پاسخ دقیق می‌دهد. اگر سوال‌تان درباره قیمت، نصب، ارسال یا مدل خاصی از دوربین‌هاست بنویسید تا سریع‌تر راهنمایی کنم.';
       };
 
-      let typingEl = null;
+      let pendingBot = null;
+      const clearPendingBot = () => {
+        if (!pendingBot) return;
+        clearTimeout(pendingBot.timer);
+        if (pendingBot.typingEl) pendingBot.typingEl.remove();
+        pendingBot = null;
+      };
       const sendUserText = (text) => {
         const clean = String(text || '').trim();
         if (!clean) return;
         appendMsg('user', clean, true);
-        if (typingEl && typingEl.isConnected) return;
-        const typing = appendMsg('support', 'پشتیبان در حال تایپ است…', false);
-        typingEl = typing;
+        /* Delayed auto-reply: the bot waits 60 seconds after the customer's
+           message. If a human support agent replies within this window,
+           the automatic reply is cancelled and never sent. */
+        clearPendingBot();
+        const supportBase = countSupportMsgs();
+        const typing = appendMsg('support', 'کارشناس پشتیبانی به‌زودی پاسخ می‌دهد…', false);
         typing.classList.add('animate-pulse');
-        setTimeout(() => {
+        const timer = setTimeout(() => {
+          if (!pendingBot || pendingBot.timer !== timer) return;
+          pendingBot = null;
           typing.remove();
-          if (typingEl === typing) typingEl = null;
           appendMsg('support', supportReply(clean), true);
-        }, 1200);
+        }, 60000);
+        pendingBot = { timer, typingEl: typing, text: clean, supportBase };
       };
 
       const showChatView = (withWelcome) => {
@@ -95,7 +106,7 @@
       const renderAllStored = () => {
         messagesEl.innerHTML = '';
         loadMsgs().forEach((m) => appendMsg(m.role, m.text, false));
-        if (typingEl && !typingEl.isConnected) messagesEl.appendChild(typingEl);
+        if (pendingBot && pendingBot.typingEl && !pendingBot.typingEl.isConnected) messagesEl.appendChild(pendingBot.typingEl);
       };
       const countSupportMsgs = () => loadMsgs().filter((m) => m.role !== 'user').length;
       let seenSupportCount = countSupportMsgs();
@@ -124,6 +135,7 @@
         if (ev.key !== MSGS_KEY) return;
         renderAllStored();
         syncChatBadge();
+        if (pendingBot && countSupportMsgs() > pendingBot.supportBase) clearPendingBot();
       });
       openBtn.addEventListener('click', () => { setTimeout(syncChatBadge, 0); });
       syncChatBadge();
@@ -135,17 +147,19 @@
           const msgs = loadMsgs();
           const have = new Set(msgs.filter((m) => m.fbId).map((m) => m.fbId));
           let changed = false;
+          let humanNew = false;
           (docs || []).forEach((d) => {
             if (!d.id || have.has(d.id)) return;
             const role = d.role || 'support';
             const text = d.text || '';
             const localIdx = msgs.findIndex((m) => !m.fbId && m.role === role && m.text === text);
             if (localIdx >= 0) { msgs[localIdx].fbId = d.id; }
-            else { msgs.push({ role: role, text: text, fbId: d.id }); }
+            else { msgs.push({ role: role, text: text, fbId: d.id }); if (role === 'support') humanNew = true; }
             have.add(d.id);
             changed = true;
           });
           if (changed) { saveMsgs(msgs); renderAllStored(); syncChatBadge(); }
+          if (humanNew) clearPendingBot();
         });
       };
       if (document.readyState === 'complete') startFbChat();
