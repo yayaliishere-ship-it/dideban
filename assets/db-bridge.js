@@ -68,6 +68,285 @@
       try { var cu = JSON.parse(sessionStorage.getItem('dideban_chat_user_v1') || 'null'); if (cu) { name = cu.name || ''; phone = cu.phone || ''; } } catch (e) {}
       return { name: name, phone: phone };
     }
+    /* ===== Live sync: Firestore is the source of truth; pages update instantly ===== */
+    function faDigitsLive(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+    function faPriceLive(n) { return faDigitsLive(Math.round(Number(n) || 0).toLocaleString('en-US')); }
+    function setTextNode(el, txt) {
+      if (!el) return;
+      for (var i = 0; i < el.childNodes.length; i++) {
+        var nd = el.childNodes[i];
+        if (nd.nodeType === 3 && nd.textContent.trim()) { nd.textContent = txt; return; }
+      }
+      el.textContent = txt;
+    }
+    function getBtnTextNode(el) {
+      if (!el) return null;
+      for (var i = 0; i < el.childNodes.length; i++) {
+        var nd = el.childNodes[i];
+        if (nd.nodeType === 3 && nd.textContent.trim()) return nd;
+      }
+      return null;
+    }
+    var appliedPhoneLive = '';
+    try {
+      var initSet = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+      if (initSet && initSet.phoneDisplay) appliedPhoneLive = String(initSet.phoneDisplay);
+    } catch (e) {}
+    function applySettingsDom(s) {
+      if (!s) return;
+      try {
+        if (s.announcement) {
+          var a = document.getElementById('site-announcement-text');
+          if (a && a.textContent !== s.announcement) a.textContent = s.announcement;
+        }
+        var phoneDisplay = String(s.phoneDisplay || '').trim();
+        if (!phoneDisplay) return;
+        var digits = phoneDisplay
+          .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+          .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+          .replace(/[^0-9]/g, '');
+        document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
+          el.setAttribute('href', 'tel:' + digits);
+          if (el.textContent && el.textContent.indexOf('۹۱۰۰۴۵۸۰') > -1) el.textContent = phoneDisplay;
+        });
+        var targets = ['۰۲۱-۹۱۰۰۴۵۸۰'];
+        if (appliedPhoneLive && appliedPhoneLive !== phoneDisplay) targets.push(appliedPhoneLive);
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (n) {
+          var par = n.parentElement;
+          if (!par || !n.nodeValue) return;
+          var tag = par.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'OPTION') return;
+          targets.forEach(function (tg) {
+            if (n.nodeValue.indexOf(tg) > -1) n.nodeValue = n.nodeValue.split(tg).join(phoneDisplay);
+          });
+        });
+        appliedPhoneLive = phoneDisplay;
+      } catch (e) {}
+    }
+    function applyOverridesDom(map) {
+      if (!map) return;
+      try {
+        /* product cards */
+        document.querySelectorAll('.product-card[data-slug]').forEach(function (card) {
+          var slug = card.getAttribute('data-slug');
+          var ov = map[slug];
+          if (!ov) return;
+          if (ov.active === false) { card.dataset.adminHidden = '1'; card.hidden = true; return; }
+          card.hidden = false;
+          delete card.dataset.adminHidden;
+          if (typeof ov.price === 'number') {
+            card.dataset.price = String(ov.price);
+            var priceEl = card.querySelector('.card-price');
+            if (priceEl) priceEl.textContent = faPriceLive(ov.price) + ' تومان';
+            var addBtn = card.querySelector('.add-to-cart-btn');
+            if (addBtn) addBtn.setAttribute('data-price', String(ov.price));
+          }
+          if (typeof ov.oldPrice === 'number') {
+            card.dataset.old = String(ov.oldPrice);
+            var oldEl = card.querySelector('.card-old');
+            var priceNow = parseInt(card.dataset.price, 10) || 0;
+            if (ov.oldPrice > priceNow) {
+              if (!oldEl) {
+                oldEl = document.createElement('span');
+                oldEl.className = 'card-old font-body text-body-md text-light-on-surface-variant line-through tabular-nums';
+                var pe = card.querySelector('.card-price');
+                if (pe) pe.after(oldEl);
+              }
+              if (oldEl) { oldEl.textContent = faPriceLive(ov.oldPrice) + ' تومان'; oldEl.style.display = ''; }
+              var pct = Math.round((ov.oldPrice - priceNow) / ov.oldPrice * 100);
+              card.querySelectorAll('.card-discount-badge').forEach(function (b) { b.textContent = faDigitsLive(pct) + '٪ تخفیف'; b.style.display = ''; });
+              if (!card.querySelector('.card-discount-badge') && oldEl) {
+                var badge = document.createElement('span');
+                badge.className = 'card-discount-badge rounded-full bg-light-primary text-light-on-primary px-2 py-0.5 font-label text-label-sm';
+                badge.textContent = faDigitsLive(pct) + '٪ تخفیف';
+                oldEl.after(badge);
+              }
+            } else {
+              if (oldEl) oldEl.style.display = 'none';
+              card.querySelectorAll('.card-discount-badge').forEach(function (b) { b.style.display = 'none'; });
+            }
+          }
+          if (typeof ov.stock === 'number') {
+            var label = card.querySelector('.stock-text-label');
+            var badgeEl = card.querySelector('.stock-text');
+            var icon = card.querySelector('.stock-icon');
+            if (label) label.textContent = ov.stock <= 5 ? 'تنها ' + faDigitsLive(ov.stock) + ' عدد در انبار باقی مانده' : 'موجود در انبار — ' + faDigitsLive(ov.stock) + ' عدد';
+            if (badgeEl) badgeEl.className = badgeEl.className.replace(/bg-(green|amber)-100/g, ov.stock <= 5 ? 'bg-amber-100' : 'bg-green-100').replace(/text-(green|amber)-800/g, ov.stock <= 5 ? 'text-amber-800' : 'text-green-800');
+            if (icon) icon.textContent = ov.stock <= 5 ? 'warning' : 'check_circle';
+          }
+        });
+        /* hero slider slides */
+        document.querySelectorAll('[data-hero-slide][data-slug]').forEach(function (slide) {
+          var slug = slide.getAttribute('data-slug');
+          var ov = map[slug];
+          if (!ov) return;
+          if (ov.active === false) { slide.hidden = true; return; }
+          slide.hidden = false;
+          var priceEl = slide.querySelector('[data-price-for]');
+          var oldEl = slide.querySelector('[data-old-for]');
+          var pctEl = slide.querySelector('[data-hero-pct]');
+          var price = typeof ov.price === 'number' ? ov.price : null;
+          var oldPrice = typeof ov.oldPrice === 'number' ? ov.oldPrice : null;
+          if (priceEl && price !== null) priceEl.textContent = faPriceLive(price) + ' تومان';
+          if (oldEl && oldPrice !== null) {
+            if (price !== null && oldPrice > price) { oldEl.textContent = faPriceLive(oldPrice) + ' تومان'; oldEl.style.display = ''; }
+            else if (price === null) { oldEl.textContent = faPriceLive(oldPrice) + ' تومان'; oldEl.style.display = ''; }
+            else oldEl.style.display = 'none';
+          }
+          if (pctEl && price !== null && oldPrice !== null && oldPrice > price) {
+            pctEl.textContent = '٪' + faDigitsLive(Math.round((oldPrice - price) / oldPrice * 100)) + ' تخفیف';
+          }
+        });
+        /* product detail page */
+        var slugD = null;
+        try { if (typeof PRODUCT_SLUG !== 'undefined') slugD = PRODUCT_SLUG; } catch (e) {}
+        if (!slugD || !map[slugD]) {
+          try {
+            var fnSlug = String(location.pathname || '').split('/').pop().replace(/\.html?$/, '');
+            if (fnSlug && map[fnSlug]) slugD = fnSlug;
+          } catch (e) {}
+        }
+        var priceElD = document.getElementById('product-price');
+        var addBtnD = document.getElementById('product-add-btn');
+        if (slugD && map[slugD] && (priceElD || addBtnD)) {
+          var ovD = map[slugD];
+          if (typeof ovD.price === 'number') {
+            if (priceElD) priceElD.textContent = faPriceLive(ovD.price) + ' تومان';
+            if (addBtnD) addBtnD.setAttribute('data-price', String(ovD.price));
+          }
+          if (typeof ovD.oldPrice === 'number' && ovD.oldPrice > 0) {
+            var oldElD = document.getElementById('product-old-price');
+            if (!oldElD && priceElD && priceElD.parentElement) {
+              oldElD = document.createElement('span');
+              oldElD.id = 'product-old-price';
+              oldElD.className = 'font-body text-body-lg text-light-on-surface-variant line-through tabular-nums';
+              priceElD.parentElement.appendChild(oldElD);
+              var pctD = Math.round((ovD.oldPrice - (ovD.price || 0)) / ovD.oldPrice * 100);
+              if (pctD > 0) {
+                var bd = document.createElement('span');
+                bd.className = 'rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-label text-label-sm';
+                bd.textContent = faDigitsLive(pctD) + '٪ تخفیف';
+                priceElD.parentElement.appendChild(bd);
+              }
+            }
+            if (oldElD) oldElD.textContent = faPriceLive(ovD.oldPrice) + ' تومان';
+          }
+          if (typeof ovD.stock === 'number') {
+            var sb = document.getElementById('product-stock-badge');
+            if (sb) {
+              setTextNode(sb, ovD.stock <= 5 ? ' تنها ' + faDigitsLive(ovD.stock) + ' عدد در انبار باقی مانده است' : ' موجود در انبار — ' + faDigitsLive(ovD.stock) + ' عدد آماده ارسال');
+              sb.className = sb.className
+                .replace(/bg-(green|amber)-100/g, ovD.stock <= 5 ? 'bg-amber-100' : 'bg-green-100')
+                .replace(/text-(green|amber)-800/g, ovD.stock <= 5 ? 'text-amber-800' : 'text-green-800');
+              var iconD = sb.querySelector('.material-symbols-outlined');
+              if (iconD) iconD.textContent = ovD.stock <= 5 ? 'warning' : 'check_circle';
+            }
+          }
+          if (addBtnD) {
+            var tnD = getBtnTextNode(addBtnD);
+            if (ovD.active === false) {
+              if (tnD && !addBtnD.dataset.origText) addBtnD.dataset.origText = tnD.textContent;
+              addBtnD.disabled = true;
+              addBtnD.style.opacity = '.5';
+              addBtnD.style.cursor = 'not-allowed';
+              if (tnD) tnD.textContent = 'این کالا موقتاً غیرفعال است';
+            } else {
+              addBtnD.disabled = false;
+              addBtnD.style.opacity = '';
+              addBtnD.style.cursor = '';
+              if (tnD && addBtnD.dataset.origText) tnD.textContent = addBtnD.dataset.origText;
+            }
+          }
+        }
+      } catch (e) {}
+    }
+    function fireStorage(key) {
+      try { window.dispatchEvent(new StorageEvent('storage', { key: key })); } catch (e) {}
+    }
+    function structuralReload(guard) {
+      var already = null;
+      try { already = sessionStorage.getItem(guard); } catch (e) {}
+      if (already) return;
+      try { sessionStorage.setItem(guard, '1'); } catch (e) {}
+      try { location.reload(); } catch (e) {}
+    }
+    var prevOvKeys = null;
+    var prevCustomSig = null;
+    function mirrorReviewsLive(docs) {
+      if (!docs || !docs.length) return;
+      try {
+        var changed = false;
+        var bySlug = {};
+        docs.forEach(function (r) { if (r && r.slug) { (bySlug[r.slug] = bySlug[r.slug] || []).push(r); } });
+        Object.keys(bySlug).forEach(function (slug) {
+          var k = 'dideban_reviews_' + slug;
+          var localRevs = [];
+          try { localRevs = JSON.parse(localStorage.getItem(k) || '[]'); if (!Array.isArray(localRevs)) localRevs = []; } catch (e) { localRevs = []; }
+          var seen = new Set(localRevs.map(function (r) { return [r.name || '', r.text || '', r.date || ''].join('|'); }));
+          bySlug[slug].forEach(function (r) {
+            var sig = [r.name || '', r.text || '', r.date || ''].join('|');
+            if (!seen.has(sig)) { localRevs.push({ name: r.name || '', rating: r.rating || 5, text: r.text || '', date: r.date || '', approved: r.approved !== false, adminReply: r.adminReply || '' }); seen.add(sig); changed = true; }
+          });
+          try { localStorage.setItem(k, JSON.stringify(localRevs)); } catch (e) {}
+        });
+        if (changed && document.getElementById('reviews-list')) structuralReload('ddb_rev_reloaded');
+      } catch (e) {}
+    }
+    function startLivePublic() {
+      try {
+        db.collection('settings').doc('site').onSnapshot(function (d) {
+          if (!d.exists) return;
+          var data = d.data();
+          try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(data)); } catch (e) {}
+          applySettingsDom(data);
+          fireStorage(SETTINGS_KEY);
+        }, function (e) { noteErr(e); });
+      } catch (e) {}
+      try {
+        db.collection('product_overrides').onSnapshot(function (s) {
+          var map = {};
+          s.docs.forEach(function (d) { map[d.id] = d.data(); });
+          var keys = Object.keys(map);
+          var deleted = prevOvKeys && prevOvKeys.some(function (k) { return keys.indexOf(k) < 0; });
+          prevOvKeys = keys;
+          try { localStorage.setItem(OV_KEY, JSON.stringify(map)); } catch (e) {}
+          applyOverridesDom(map);
+          fireStorage(OV_KEY);
+          if (deleted) structuralReload('ddb_ov_reloaded');
+        }, function (e) { noteErr(e); });
+      } catch (e) {}
+      try {
+        db.collection('discount_codes').onSnapshot(function (s) {
+          var arr = s.docs.map(function (d) { return d.data(); }).filter(function (c) { return c && c.code; }).map(function (c) { return { code: String(c.code).toUpperCase(), percent: Number(c.percent) || 0, active: c.active !== false }; });
+          try { localStorage.setItem(DISCOUNTS_KEY, JSON.stringify(arr)); } catch (e) {}
+          fireStorage(DISCOUNTS_KEY);
+        }, function (e) { noteErr(e); });
+      } catch (e) {}
+      try {
+        db.collection('custom_products').onSnapshot(function (s) {
+          var arr = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+          arr.sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+          var sig = arr.map(function (p) { return p.slug; }).join(',');
+          var wasFirst = prevCustomSig === null;
+          var changedC = !wasFirst && sig !== prevCustomSig;
+          prevCustomSig = sig;
+          try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(arr)); } catch (e) {}
+          if (changedC && (document.getElementById('custom-products-grid') || document.getElementById('custom-products-home') || document.getElementById('products-grid'))) {
+            structuralReload('ddb_custom_reloaded');
+          }
+          fireStorage(CUSTOM_KEY);
+        }, function (e) { noteErr(e); });
+      } catch (e) {}
+      try {
+        db.collection('reviews').orderBy('createdAt').onSnapshot(function (s) {
+          mirrorReviewsLive(s.docs.map(function (d) { return d.data(); }));
+        }, function (e) { noteErr(e); });
+      } catch (e) {}
+    }
+
     var api = {
       ready: ready,
       currentUid: function () { return uid; },
@@ -355,6 +634,7 @@
         } catch (e) {}
       }
     };
+    if (!isPanelPage) { try { startLivePublic(); } catch (e) {} }
     return api;
   }
 
@@ -479,7 +759,12 @@
     document.addEventListener('click', function (ev) {
       try { if (ev.target.closest && ev.target.closest('#chat-open-btn')) ensure(); } catch (e) {}
     }, true);
-    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && real) { try { real.pushUserData().catch(function () {}); } catch (e) {} } });
+    var interacted = false;
+    function startOnInteract() { if (!interacted) { interacted = true; ensure().catch(function () {}); } }
+    document.addEventListener('pointerdown', startOnInteract, { once: true, passive: true });
+    document.addEventListener('touchstart', startOnInteract, { once: true, passive: true });
+    window.addEventListener('scroll', startOnInteract, { once: true, passive: true });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && real && interacted) { try { real.pushUserData().catch(function () {}); } catch (e) {} } });
     window.addEventListener('beforeunload', function () { if (real) { try { real.pushUserData().catch(function () {}); } catch (e) {} } });
     scheduleIdle(function () {
       ensure().then(function (d) { if (d && d.idleSync) return d.idleSync(); }).catch(function () {});

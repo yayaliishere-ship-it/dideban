@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پشتیبانی دیده‌بان — پنل گفتگو</title>
+<meta name="description" content="پنل جداگانه پشتیبانی گفتگوی آنلاین فروشگاه دیده‌بان؛ پاسخ لحظه‌ای به مشتری‌ها از دیتابیس ابری.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/webp" href="images/gallery/monitoring-night.webp">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Vazirmatn', system-ui, sans-serif; }
+  #sb-messages::-webkit-scrollbar, #sb-threads::-webkit-scrollbar { width: 6px; }
+  #sb-messages::-webkit-scrollbar-thumb, #sb-threads::-webkit-scrollbar-thumb { background: rgba(0,0,0,.18); border-radius: 999px; }
+  .sb-chat-bg { background-color: #dfe9ef; background-image: radial-gradient(rgba(15,90,140,.06) 1px, transparent 1px); background-size: 22px 22px; }
+  @media (max-width: 767px) {
+    #sb-main { display: none; }
+    #sb-app.sb-chat-open #sb-main { display: flex; }
+    #sb-app.sb-chat-open #sb-side { display: none; }
+    #sb-back-btn { display: inline-flex !important; }
+  }
+</style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface h-screen flex flex-col overflow-hidden">
+
+  <!-- Login view -->
+  <main id="sb-login-view" class="flex-1 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md rounded-3xl border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">support_agent</span>
+        <div>
+          <h1 class="font-headline text-headline-md">پنل پشتیبانی گفتگوها</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">ورود با حساب ادمین فایربیس</p>
+        </div>
+      </div>
+      <label class="font-label text-label-lg" for="sb-fb-email">ایمیل ادمین</label>
+      <input id="sb-fb-email" type="email" value="admin@dideban.com" dir="ltr" autocomplete="username" class="rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+      <label class="font-label text-label-lg" for="sb-fb-password">رمز عبور</label>
+      <input id="sb-fb-password" type="password" autocomplete="current-password" placeholder="رمز حساب ادمین فایربیس" class="rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+      <button type="button" id="sb-fb-login-btn" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-3 font-label text-label-lg hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span> ورود به پنل پشتیبانی
+      </button>
+      <p id="sb-fb-status" role="status" class="font-body text-body-sm text-light-on-surface-variant">در حال بررسی وضعیت ورود ابری…</p>
+      <a href="panel-dideban-9xk2.html" class="font-body text-body-sm text-light-primary hover:underline">بازگشت به پنل مدیریت ←</a>
+    </div>
+  </main>
+
+  <!-- App view -->
+  <div id="sb-app-view" hidden class="flex-1 flex flex-col min-h-0">
+    <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant bg-light-surface px-gutter-md py-3 shrink-0">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">forum</span>
+        <div>
+          <p class="font-title text-title-md leading-6">پشتیبانی دیده‌بان</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant leading-5">متصل به دیتابیس ابری — پیام‌ها لحظه‌ای سینک می‌شوند</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <a href="panel-dideban-9xk2.html" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant px-gutter-sm py-2 font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span> پنل مدیریت
+        </a>
+        <button type="button" id="sb-logout-btn" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant px-gutter-sm py-2 font-label text-label-lg text-light-error hover:border-light-error transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span> خروج
+        </button>
+      </div>
+    </header>
+    <p id="sb-fb-status2" role="status" class="font-body text-body-sm text-light-error px-gutter-md"></p>
+
+    <div id="sb-app" class="flex-1 flex min-h-0">
+      <!-- Threads sidebar -->
+      <aside id="sb-side" class="w-full md:w-[340px] shrink-0 flex flex-col border-l-0 md:border-l border-light-outline-variant bg-light-surface min-h-0">
+        <div class="p-gutter-sm border-b border-light-outline-variant shrink-0">
+          <div class="flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-2">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input id="sb-search" type="text" placeholder="جستجو در گفتگوها…" class="flex-1 bg-transparent font-body text-body-md focus:outline-none" aria-label="جستجو در گفتگوها">
+          </div>
+        </div>
+        <div id="sb-threads" class="flex-1 overflow-y-auto min-h-0">
+          <p class="p-gutter-md font-body text-body-md text-light-on-surface-variant">در حال بارگذاری گفتگوها از دیتابیس ابری…</p>
+        </div>
+      </aside>
+
+      <!-- Chat main -->
+      <section id="sb-main" class="flex-1 flex flex-col min-w-0 min-h-0 sb-chat-bg">
+        <div class="flex items-center gap-gutter-sm bg-light-surface border-b border-light-outline-variant px-gutter-md py-2 shrink-0">
+          <button type="button" id="sb-back-btn" class="hidden items-center justify-center rounded-full p-1 hover:bg-light-surface-container-low" aria-label="بازگشت به فهرست گفتگوها">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+          <span id="sb-chat-avatar" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary hidden items-center justify-center font-title text-title-md shrink-0">؟</span>
+          <div class="min-w-0">
+            <p id="sb-chat-title" class="font-title text-title-md truncate">گفتگویی انتخاب کنید</p>
+            <p id="sb-chat-sub" class="font-body text-body-sm text-light-on-surface-variant truncate"></p>
+          </div>
+        </div>
+        <div id="sb-messages" class="flex-1 overflow-y-auto min-h-0 p-gutter-md flex flex-col gap-2">
+          <p id="sb-empty" class="m-auto font-body text-body-md text-light-on-surface-variant text-center">از فهرست سمت راست یک گفتگو را انتخاب کنید.<br>پیام جدید مشتری‌ها به‌صورت لحظه‌ای اینجا ظاهر می‌شود.</p>
+        </div>
+        <form id="sb-form" class="flex items-center gap-gutter-xs bg-light-surface border-t border-light-outline-variant p-gutter-sm shrink-0">
+          <input id="sb-input" type="text" placeholder="پیام پشتیبانی را بنویسید…" autocomplete="off" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+          <button type="submit" id="sb-send-btn" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-3 font-label text-label-lg hover:opacity-90 transition-opacity shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span> ارسال
+          </button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="assets/db-bridge.js"></script>
+  <script>
+    (function () {
+      var FA = '۰۱۲۳۴۵۶۷۸۹';
+      var toFa = function (n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); };
+      var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var threadsEl = document.getElementById('sb-threads');
+      var msgsEl = document.getElementById('sb-messages');
+      var appEl = document.getElementById('sb-app');
+      var loginView = document.getElementById('sb-login-view');
+      var appView = document.getElementById('sb-app-view');
+      var statusEl = document.getElementById('sb-fb-status');
+      var status2El = document.getElementById('sb-fb-status2');
+      var titleEl = document.getElementById('sb-chat-title');
+      var subEl = document.getElementById('sb-chat-sub');
+      var avatarEl = document.getElementById('sb-chat-avatar');
+      var inputEl = document.getElementById('sb-input');
+      var searchEl = document.getElementById('sb-search');
+      var threads = [];
+      var activeUid = null;
+      var unsubMsgs = null;
+      var started = false;
+
+      var AVATAR_COLORS = ['#1a73e8', '#7b1fa2', '#00897b', '#e65100', '#ad1457', '#2e7d32', '#4527a0', '#00796b'];
+      function avatarColor(key) {
+        var h = 0; var s = String(key || '?');
+        for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+        return AVATAR_COLORS[h % AVATAR_COLORS.length];
+      }
+      function fmtClock(ts) {
+        if (!ts) return '';
+        try { return toFa(new Date(ts).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })); } catch (e) { return ''; }
+      }
+      function fmtListDate(ts) {
+        if (!ts) return '';
+        var d = new Date(ts);
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        if (d.getTime() >= today.getTime()) return fmtClock(ts);
+        return toFa(d.toLocaleDateString('fa-IR'));
+      }
+      function threadName(t) { return t.name || t.phone || ('مشتری ' + String(t.id || '').slice(0, 6)); }
+      function showStatus(msg, isErr) {
+        var txt = String(msg || '');
+        if (status2El) { status2El.textContent = txt; status2El.style.display = txt ? '' : 'none'; }
+        if (statusEl && !appView.hidden) statusEl.textContent = txt;
+      }
+
+      function renderThreads() {
+        var q = (searchEl.value || '').trim();
+        var list = threads.slice().sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+        if (q) {
+          list = list.filter(function (t) {
+            return (threadName(t) + ' ' + (t.phone || '') + ' ' + (t.lastText || '')).indexOf(q) > -1;
+          });
+        }
+        if (!list.length) {
+          threadsEl.innerHTML = '<p class="p-gutter-md font-body text-body-md text-light-on-surface-variant">' + (threads.length ? 'گفتگویی با این جستجو یافت نشد.' : 'هنوز گفتگویی از سایت ثبت نشده است. وقتی مشتری از چت آنلاین سایت پیام بدهد، اینجا ظاهر می‌شود.') + '</p>';
+          return;
+        }
+        threadsEl.innerHTML = '';
+        list.forEach(function (t) {
+          var uid = t.id;
+          var isActive = uid === activeUid;
+          var unread = t.lastRole === 'user' && !isActive;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full flex items-center gap-gutter-sm px-gutter-md py-3 text-right border-b border-light-outline-variant/60 hover:bg-light-surface-container-low transition-colors' + (isActive ? ' bg-light-primary/10' : '');
+          btn.setAttribute('data-uid', uid);
+          btn.innerHTML =
+            '<span class="w-11 h-11 rounded-full shrink-0 flex items-center justify-center font-title text-title-md text-white" style="background:' + avatarColor(uid) + '">' + esc(threadName(t).trim().charAt(0) || '؟') + '</span>' +
+            '<span class="flex-1 min-w-0">' +
+              '<span class="flex items-center justify-between gap-2">' +
+                '<strong class="font-title text-title-md truncate">' + esc(threadName(t)) + '</strong>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant shrink-0 tabular-nums">' + esc(fmtListDate(t.updatedAt)) + '</span>' +
+              '</span>' +
+              '<span class="flex items-center justify-between gap-2 mt-0.5">' +
+                '<span class="font-body text-body-sm ' + (unread ? 'text-light-on-surface font-medium' : 'text-light-on-surface-variant') + ' truncate">' + esc(t.lastText || '') + '</span>' +
+                (unread ? '<span class="shrink-0 min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">۱</span>' : (t.lastRole === 'support' ? '<span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">done_all</span>' : '')) +
+              '</span>' +
+            '</span>';
+          btn.addEventListener('click', function () { selectThread(uid); });
+          threadsEl.appendChild(btn);
+        });
+      }
+
+      function renderMessages(docs) {
+        msgsEl.innerHTML = '';
+        if (!docs || !docs.length) {
+          msgsEl.innerHTML = '<p class="m-auto font-body text-body-md text-light-on-surface-variant text-center">هنوز پیامی در این گفتگو نیست.</p>';
+          return;
+        }
+        docs.forEach(function (m) {
+          var own = m.role === 'support';
+          var row = document.createElement('div');
+          row.className = 'flex flex-col max-w-[80%] md:max-w-[65%]';
+          row.style.cssText = own ? 'margin-inline-start:auto;align-items:flex-start;' : 'margin-inline-end:auto;align-items:flex-end;';
+          var bubble = document.createElement('div');
+          bubble.className = 'rounded-2xl px-3 py-2 shadow-sm ' + (own ? 'bg-[#effdde] rounded-tl-md' : 'bg-white rounded-tr-md');
+          bubble.style.whiteSpace = 'pre-wrap';
+          bubble.style.wordBreak = 'break-word';
+          bubble.innerHTML = '<p class="font-body text-body-md leading-7">' + esc(m.text || '') + '</p>';
+          var meta = document.createElement('p');
+          meta.className = 'font-body text-body-sm text-light-on-surface-variant mt-0.5 flex items-center gap-1';
+          meta.innerHTML = esc(fmtClock(m.ts)) + (own ? ' <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">done_all</span>' : '');
+          row.appendChild(bubble);
+          row.appendChild(meta);
+          msgsEl.appendChild(row);
+        });
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+      }
+
+      function selectThread(uid) {
+        if (!uid) return;
+        activeUid = uid;
+        var t = null;
+        threads.forEach(function (x) { if (x.id === uid) t = x; });
+        titleEl.textContent = t ? threadName(t) : 'گفتگو';
+        subEl.textContent = t && t.phone ? ('موبایل: ' + t.phone) : '';
+        var initial = threadName(t || { id: uid }).trim().charAt(0) || '؟';
+        avatarEl.textContent = initial;
+        avatarEl.style.background = avatarColor(uid);
+        avatarEl.classList.remove('hidden');
+        avatarEl.classList.add('flex');
+        appEl.classList.add('sb-chat-open');
+        if (unsubMsgs) { try { unsubMsgs(); } catch (e) {} unsubMsgs = null; }
+        msgsEl.innerHTML = '<p class="m-auto font-body text-body-md text-light-on-surface-variant">در حال بارگذاری پیام‌ها…</p>';
+        if (window.DDB && window.DDB.listenThreadMessages) {
+          unsubMsgs = window.DDB.listenThreadMessages(uid, function (docs) { renderMessages(docs); });
+        }
+        renderThreads();
+        inputEl.focus();
+      }
+
+      function startListening() {
+        if (started || !window.DDB || !window.DDB.listenThreads) return;
+        started = true;
+        window.DDB.listenThreads(function (docs) {
+          threads = docs || [];
+          renderThreads();
+          if (!activeUid && threads.length) {
+            var sorted = threads.slice().sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+            selectThread(sorted[0].id);
+          } else if (activeUid) {
+            renderThreads();
+          }
+        });
+        if (window.DDB.onCloudError) {
+          try {
+            window.DDB.onCloudError(function (e) {
+              var code = (e && e.code) || '';
+              if (code.indexOf('permission-denied') > -1) showStatus('⚠ خطای دسترسی فایربیس: قوانین Firestore منتشر نشده یا اجازه خواندن ندارد. از کنسول فایربیس بخش Rules قوانین را Publish کنید.', true);
+              else if (code.indexOf('unavailable') > -1 || code.indexOf('network') > -1) showStatus('⚠ اتصال به فایربیس برقرار نشد (اینترنت را بررسی کنید).', true);
+            });
+          } catch (e) {}
+        }
+      }
+
+      document.getElementById('sb-fb-login-btn').addEventListener('click', async function () {
+        var email = document.getElementById('sb-fb-email').value.trim();
+        var pw = document.getElementById('sb-fb-password').value;
+        if (!window.DDB || !window.DDB.adminSignIn) { statusEl.textContent = 'کتابخانه ابری لود نشده است؛ اتصال اینترنت را بررسی کنید.'; return; }
+        statusEl.textContent = 'در حال ورود…';
+        try {
+          await window.DDB.adminSignIn(email, pw);
+          document.getElementById('sb-fb-password').value = '';
+        } catch (e) {
+          var code = (e && e.code) || '';
+          var msg = 'ورود ناموفق بود (' + (code || 'خطای نامشخص') + ').';
+          if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') msg = 'رمز حساب ادمین فایربیس اشتباه است.';
+          else if (code === 'auth/user-not-found') msg = 'حساب ادمین در Authentication فایربیس یافت نشد.';
+          else if (code === 'auth/operation-not-allowed') msg = 'ورود با ایمیل/رمز در Authentication فایربیس فعال نیست؛ آن را Enable کنید.';
+          else if (code === 'auth/network-request-failed') msg = 'اتصال اینترنت برقرار نیست.';
+          statusEl.textContent = msg;
+        }
+      });
+      document.getElementById('sb-logout-btn').addEventListener('click', function () {
+        if (window.DDB && window.DDB.adminSignOut) { try { window.DDB.adminSignOut().catch(function () {}); } catch (e) {} }
+      });
+      document.getElementById('sb-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var text = inputEl.value.trim();
+        if (!text || !activeUid) return;
+        inputEl.value = '';
+        if (window.DDB && window.DDB.adminSendChat) {
+          window.DDB.adminSendChat(activeUid, text).catch(function () {});
+        }
+        inputEl.focus();
+      });
+      searchEl.addEventListener('input', renderThreads);
+      document.getElementById('sb-back-btn').addEventListener('click', function () {
+        appEl.classList.remove('sb-chat-open');
+      });
+
+      var booted = false;
+      function bootSupport() {
+        if (booted) return;
+        if (!window.DDB || !window.DDB.onAdminChanged) {
+          if (document.readyState === 'complete') {
+            statusEl.textContent = 'کتابخانه ابری در دسترس نیست (اتصال اینترنت را بررسی کنید).';
+          }
+          return;
+        }
+        booted = true;
+        statusEl.textContent = 'برای ورود، رمز حساب ادمین فایربیس را وارد کنید.';
+        window.DDB.onAdminChanged(function (isAdmin) {
+          if (isAdmin) {
+            loginView.hidden = true;
+            appView.hidden = false;
+            showStatus('', false);
+            startListening();
+          } else {
+            started = false;
+            activeUid = null;
+            if (unsubMsgs) { try { unsubMsgs(); } catch (e) {} unsubMsgs = null; }
+            loginView.hidden = false;
+            appView.hidden = true;
+            if (statusEl.textContent.indexOf('در حال') === 0) statusEl.textContent = 'برای ورود، رمز حساب ادمین فایربیس را وارد کنید.';
+          }
+        });
+      }
+      if (document.readyState === 'complete') bootSupport();
+      else window.addEventListener('load', bootSupport);
+      bootSupport();
+    })();
+  </script>
+</body>
+</html>

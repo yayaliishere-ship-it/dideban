@@ -103,6 +103,15 @@
       <!-- Dashboard -->
       <section id="tab-dashboard" class="admin-section flex flex-col gap-gutter-lg">
         <h2 class="font-headline text-headline-md text-light-on-surface">داشبورد فروشگاه</h2>
+        <div class="rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+          <p class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">announcement</span> هدر سایت (نوار بالای سایت)</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">متن را بنویسید و «ذخیره در ابری» را بزنید؛ لحظه‌ای در دیتابیس فایربیس ذخیره و روی سایت همه مشتری‌ها نمایش داده می‌شود.</p>
+          <div class="flex flex-col sm:flex-row gap-gutter-sm">
+            <input id="dash-announcement" type="text" placeholder="مثلاً: کریسمس مبارک — تا ۱۵٪ تخفیف روی همه پکیج‌ها" class="flex-1 rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+            <button type="button" id="dash-announcement-save" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-3 font-label text-label-lg hover:opacity-90 transition-opacity shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_done</span> ذخیره در ابری</button>
+          </div>
+          <p id="dash-announcement-msg" role="status" class="font-body text-body-sm text-light-secondary"></p>
+        </div>
         <div class="grid grid-cols-2 lg:grid-cols-3 gap-gutter-md">
           <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">تعداد محصولات</span><strong id="stat-products" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
           <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-lg text-light-on-surface-variant">محصولات فعال</span><strong id="stat-active" class="font-headline text-headline-md text-light-primary tabular-nums">۰</strong></div>
@@ -233,9 +242,15 @@
       <!-- Chats -->
       <section id="tab-chats" class="admin-section flex-col gap-gutter-lg" hidden>
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-          <h2 class="font-headline text-headline-md text-light-on-surface">گفتگوهای پشتیبانی در این دستگاه</h2>
+          <h2 class="font-headline text-headline-md text-light-on-surface">پشتیبانی گفتگوها</h2>
           <button type="button" id="admin-clear-chat-btn" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-lg text-light-error hover:border-light-error transition-colors">پاک کردن تاریخچه گفتگو</button>
         </div>
+        <div class="rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <p class="font-title text-title-lg text-light-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-light-primary" aria-hidden="true">forum</span> پنل پشتیبانی گفتگوها (جداگانه)</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">پاسخ‌گویی به مشتری‌ها در صفحه جداگانه و شبیه تلگرام انجام می‌شود: فهرست گفتگوها در کنار، پیام‌های لحظه‌ای و نشان خوانده‌نشده. <span id="panel-support-open-count" class="font-label text-label-lg text-light-primary"></span></p>
+          <a href="support-dideban-7x9k.html" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:opacity-90 transition-opacity w-fit"><span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span> باز کردن پنل پشتیبانی</a>
+        </div>
+        <div hidden id="panel-old-chat-ui">
         <p id="admin-chat-user-info" class="font-body text-body-md text-light-on-surface-variant"></p>
         <div id="admin-fb-chatbar" class="flex flex-col gap-gutter-xs">
           <p class="font-label text-label-lg text-light-on-surface">گفتگوها (دیتابیس ابری):</p>
@@ -250,6 +265,7 @@
         </form>
         <p id="admin-chat-msg" role="status" class="font-body text-body-md text-light-secondary"></p>
         <p class="font-body text-body-md text-light-on-surface-variant">پاسخ شما بلافاصله در چت آنلاین مشتری در همین مرورگر نمایش داده می‌شود (حتی بدون رفرش صفحه). برای مشتری‌های روی دستگاه‌های دیگر، اتصال یک سرویس چت واقعی لازم است؛ در این صورت پاسخ شما از اپ مدیریت همان سرویس برای مشتری ارسال می‌شود.</p>
+        </div>
       </section>
 
       <!-- Customers -->
@@ -443,7 +459,11 @@
             window.DDB.listenOrders((docs) => { fbOrders = docs; renderOrders(); renderStats(); });
             window.DDB.listenConsultations((docs) => { fbConsults = docs; renderCustomers(); renderStats(); });
             if (window.DDB.listenUsers) { try { window.DDB.listenUsers((docs) => { fbUsers = docs || []; renderCustomers(); renderStats(); }); } catch (err) {} }
-            window.DDB.listenThreads((docs) => { fbThreads = docs; if (!fbActiveThread) fbActiveThread = 'local'; renderChats(); });
+            window.DDB.listenThreads((docs) => {
+              fbThreads = docs; if (!fbActiveThread) fbActiveThread = 'local'; renderChats();
+              const oc = document.getElementById('panel-support-open-count');
+              if (oc) { const openN = (docs || []).filter((x) => x.lastRole === 'user').length; oc.textContent = openN ? '— ' + toFa(openN) + ' گفتگوی خوانده‌نشده منتظر پاسخ است' : ''; }
+            });
             if (window.DDB.listenReviews) { try { window.DDB.listenReviews((docs) => { fbReviews = docs || []; renderReviews(); renderStats(); }); } catch (err) {} }
             if (window.DDB.listenNewsletter) { try { window.DDB.listenNewsletter((docs) => { fbNewsletter = docs || []; renderCustomers(); renderStats(); }); } catch (err) {} }
             if (window.DDB.listenStockNotify) { try { window.DDB.listenStockNotify((docs) => { fbNotify = docs || []; renderCustomers(); renderStats(); }); } catch (err) {} }
@@ -633,6 +653,7 @@
 
       const setStat = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = toFa(val); };
       const renderStats = () => {
+        try { syncDashAnnouncement(); } catch (err) {}
         const list = mergedAll();
         setStat('stat-products', list.length);
         setStat('stat-active', list.filter((p) => p.active).length);
@@ -1386,6 +1407,21 @@
         if (window.DDB && window.DDB.saveSettings) { try { window.DDB.saveSettings(obj).catch(() => {}); } catch (err) {} }
         msgEl.textContent = 'تنظیمات سایت ذخیره و در دیتابیس ابری همگام شد؛ در همه دستگاه‌ها یکسان دیده می‌شود.';
         msgEl.className = 'font-body text-body-md text-light-secondary';
+      });
+      const syncDashAnnouncement = () => {
+        const el = document.getElementById('dash-announcement');
+        if (!el) return;
+        const cur = loadSettings() || {};
+        if (document.activeElement !== el) el.value = cur.announcement || '';
+      };
+      document.getElementById('dash-announcement-save').addEventListener('click', () => {
+        const msg = document.getElementById('dash-announcement-msg');
+        const val = document.getElementById('dash-announcement').value.trim();
+        const cur = loadSettings() || {};
+        cur.announcement = val;
+        saveJson(SETTINGS_KEY, cur);
+        if (window.DDB && window.DDB.saveSettings) { try { window.DDB.saveSettings(cur).catch(() => {}); } catch (err) {} }
+        if (msg) msg.textContent = 'هدر ذخیره و در دیتابیس ابری قرار گرفت؛ مشتری‌ها همین حالا آن را در بالای سایت می‌بینند.';
       });
 
       /* Backup export/import */

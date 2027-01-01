@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'admin@dideban.com';
+    }
+    function isMe(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    match /orders/{id} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if isAdmin();
+    }
+    match /consultations/{id} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if isAdmin();
+    }
+    match /chats/{uid} {
+      allow read, write: if isMe(uid) || isAdmin();
+      match /messages/{mid} {
+        allow read, write: if isMe(uid) || isAdmin();
+      }
+    }
+    match /users/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow create, update: if isMe(uid) || isAdmin();
+      allow delete: if isAdmin();
+    }
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if isAdmin();
+    }
+    match /custom_products/{slug} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /newsletter/{id} {
+      allow create: if request.auth != null;
+      allow read, delete: if isAdmin();
+    }
+    match /stock_notify/{id} {
+      allow create: if request.auth != null;
+      allow read, delete: if isAdmin();
+    }
+    match /product_overrides/{slug} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /discount_codes/{code} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
