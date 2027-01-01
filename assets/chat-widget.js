@@ -59,14 +59,18 @@
         return 'ممنون از پیام‌تان. سوالتان را دریافت کردم و کارشناس پشتیبانی به‌زودی پاسخ دقیق می‌دهد. اگر سوال‌تان درباره قیمت، نصب، ارسال یا مدل خاصی از دوربین‌هاست بنویسید تا سریع‌تر راهنمایی کنم.';
       };
 
+      let typingEl = null;
       const sendUserText = (text) => {
         const clean = String(text || '').trim();
         if (!clean) return;
         appendMsg('user', clean, true);
+        if (typingEl && typingEl.isConnected) return;
         const typing = appendMsg('support', 'پشتیبان در حال تایپ است…', false);
+        typingEl = typing;
         typing.classList.add('animate-pulse');
         setTimeout(() => {
           typing.remove();
+          if (typingEl === typing) typingEl = null;
           appendMsg('support', supportReply(clean), true);
         }, 1200);
       };
@@ -91,6 +95,7 @@
       const renderAllStored = () => {
         messagesEl.innerHTML = '';
         loadMsgs().forEach((m) => appendMsg(m.role, m.text, false));
+        if (typingEl && !typingEl.isConnected) messagesEl.appendChild(typingEl);
       };
       const countSupportMsgs = () => loadMsgs().filter((m) => m.role !== 'user').length;
       let seenSupportCount = countSupportMsgs();

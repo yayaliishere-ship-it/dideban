@@ -8,6 +8,7 @@
       "firebase.json",
       "firestore.rules",
       "tailwind.config.js",
+      "tailwind-input.css",
       "**/.*",
       "**/node_modules/**"
     ],
