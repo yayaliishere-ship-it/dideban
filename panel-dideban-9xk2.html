@@ -491,9 +491,13 @@
               try {
                 window.DDB.pingCloud().then((res) => {
                   if (res && res.ok) {
-                    setFbStatus('متصل به دیتابیس ابری ✓ — همه بخش‌ها (سفارش، مشاوره، چت، مشتریان، نظرات، محصولات، خبرنامه) از همه دستگاه‌ها همگام می‌شوند.', true);
+                    var qn = 0;
+                    try { qn = window.DDB.pendingQueue ? window.DDB.pendingQueue() : 0; } catch (err) {}
+                    setFbStatus('متصل به دیتابیس ابری ✓ — همه بخش‌ها (سفارش، مشاوره، چت، مشتریان، نظرات، محصولات، خبرنامه) از همه دستگاه‌ها همگام می‌شوند.' + (qn ? ' (' + qn + ' داده آفلاینِ این مرورگر در صف ارسال است و به‌زودی فرستاده می‌شود.)' : ''), true);
                   } else if (res && res.code && res.code.indexOf('permission-denied') > -1) {
                     setFbStatus('⚠ ورود ابری انجام شد ولی دسترسی خواندن از فایربیس رد شد (permission-denied). قوانین Firestore را در کنسول فایربیس (بخش Rules) منتشر کنید و دوباره وارد شوید.', false);
+                  } else if (res && res.code && (res.code.indexOf('unavailable') > -1 || res.code.indexOf('network') > -1 || res.code.indexOf('deadline') > -1)) {
+                    setFbStatus('⚠ در این شبکه اتصال به سرور فایربیس برقرار نشد (' + res.code + '). احتمالاً مسیر گوگل در اینترنت شما فیلتر است؛ با VPN امتحان کنید. تا آن زمان داده‌های مشتری در همین مرورگر ذخیره می‌شوند و به‌محض برقراری اتصال خودکار ارسال خواهند شد.', false);
                   } else if (res) {
                     setFbStatus('⚠ اتصال ابری کامل نیست (' + (res.code || 'unknown') + '). اگر قوانین فایربیس منتشر نشده، آن را Publish کنید.', false);
                   }

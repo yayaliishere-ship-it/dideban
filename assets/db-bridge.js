@@ -12,10 +12,12 @@
     appId: "1:363042241058:web:83c4678b48d6044e21e87b"
   };
   var ADMIN_EMAIL = 'admin@dideban.com';
-  var SDK_URLS = [
-    'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
-    'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
-    'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'
+  var SDK_FILES = ['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-firestore-compat.js'];
+  var SDK_SOURCES = [
+    'assets/firebase/',
+    'https://www.gstatic.com/firebasejs/10.12.2/',
+    'https://cdn.jsdelivr.net/npm/firebase@10.12.2/',
+    'https://unpkg.com/firebase@10.12.2/'
   ];
   var OV_KEY = 'dideban_admin_products_v1';
   var SETTINGS_KEY = 'dideban_admin_settings_v1';
@@ -389,7 +391,7 @@
         try {
           await waitReady();
           var me = auth.currentUser;
-          if (!me) return;
+          if (!me) return false;
           var threadRef = db.collection('chats').doc(me.uid);
           await threadRef.collection('messages').add({ role: role, text: String(text || ''), ts: Date.now() });
           var who = chatWho();
@@ -397,7 +399,8 @@
           if (who.name) meta.name = who.name;
           if (who.phone) meta.phone = who.phone;
           try { await threadRef.set(meta, { merge: true }); } catch (e) {}
-        } catch (e) {}
+          return true;
+        } catch (e) { return false; }
       },
       listenChat: function (cb) {
         var started = false;
@@ -701,9 +704,13 @@
     if (loading) return loading;
     loading = (async function () {
       if (typeof firebase === 'undefined') {
-        for (var i = 0; i < SDK_URLS.length; i++) {
-          try { await loadScript(SDK_URLS[i]); }
-          catch (e) { await loadScript(SDK_URLS[i].replace('https://www.gstatic.com/firebasejs/', 'https://cdn.jsdelivr.net/npm/firebase@10.12.2/')); }
+        for (var i = 0; i < SDK_FILES.length; i++) {
+          var loadedOk = false;
+          for (var j = 0; j < SDK_SOURCES.length && !loadedOk; j++) {
+            try { await loadScript(SDK_SOURCES[j] + SDK_FILES[i]); loadedOk = true; }
+            catch (e) {}
+          }
+          if (!loadedOk) throw new Error('sdk-load-failed:' + SDK_FILES[i]);
         }
       }
       real = initReal();
@@ -711,6 +718,7 @@
       adminCbs = [];
       if (savedListenChatCb) { try { real.listenChat(savedListenChatCb); } catch (e) {} }
       if (savedListenAgentsCb) { try { real.listenAgents(savedListenAgentsCb); } catch (e) {} }
+      try { flushQueue(); } catch (e) {}
       return real;
     })().catch(function () { loading = null; return null; });
     return loading;
@@ -723,14 +731,64 @@
     }).catch(function () { return null; });
   }
 
+  /* Offline write queue: customer/admin writes that cannot reach
+     Firestore right now (SDK blocked, network down, auth not ready)
+     are kept in localStorage and flushed automatically once the
+     cloud is reachable (on init, on 'online', and every 30s). */
+  var QUEUE_KEY = 'dideban_cloud_queue_v1';
+  function readQueue() {
+    try { var q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); return Array.isArray(q) ? q : []; }
+    catch (e) { return []; }
+  }
+  function writeQueue(q) { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) {} }
+  function queueWrite(name, args) {
+    try {
+      var q = readQueue();
+      var fp = name + '|' + JSON.stringify(args);
+      for (var i = 0; i < q.length; i++) { if (q[i] && q[i].fp === fp) return; }
+      q.push({ name: name, args: args, fp: fp, ts: Date.now() });
+      if (q.length > 200) q = q.slice(q.length - 200);
+      writeQueue(q);
+    } catch (e) {}
+  }
+  function queuedDelegate(name, args) {
+    return ensure().then(function (d) {
+      if (!d || typeof d[name] !== 'function') { queueWrite(name, args); return null; }
+      return Promise.resolve().then(function () { return d[name].apply(null, args); }).then(function (r) {
+        if (r === null || r === false) queueWrite(name, args);
+        return r;
+      }, function () { queueWrite(name, args); return null; });
+    }).catch(function () { queueWrite(name, args); return null; });
+  }
+  var queueFlushing = false;
+  async function flushQueue() {
+    if (queueFlushing || !real) return;
+    queueFlushing = true;
+    try {
+      var q = readQueue();
+      while (q.length) {
+        var item = q[0];
+        if (!item || typeof real[item.name] !== 'function') { q.shift(); writeQueue(q); continue; }
+        if (item.name === 'sendChatMessage' && !(real.currentUid && real.currentUid())) break;
+        var r;
+        try { r = await real[item.name].apply(null, item.args || []); }
+        catch (e) { break; }
+        if (r === null || r === false) break;
+        q.shift();
+        writeQueue(q);
+      }
+    } catch (e) {}
+    queueFlushing = false;
+  }
+
   var stub = {
     _ensure: ensure,
     ready: Promise.resolve(null),
     currentUid: function () { return real ? real.currentUid() : null; },
     isAdminSignedIn: function () { return real ? real.isAdminSignedIn() : false; },
-    saveOrder: function (o) { return delegate('saveOrder', [o]); },
-    saveConsultation: function (c) { return delegate('saveConsultation', [c]); },
-    sendChatMessage: function (role, text) { return delegate('sendChatMessage', [role, text]); },
+    saveOrder: function (o) { return queuedDelegate('saveOrder', [o]); },
+    saveConsultation: function (c) { return queuedDelegate('saveConsultation', [c]); },
+    sendChatMessage: function (role, text) { return queuedDelegate('sendChatMessage', [role, text]); },
     listenChat: function (cb) {
       savedListenChatCb = cb;
       if (real) { try { real.listenChat(cb); } catch (e) {} }
@@ -758,7 +816,7 @@
       ensure().then(function (d) { if (d) { try { unsub = d.listenThreadMessages(threadUid, cb); } catch (e) {} } }).catch(function () {});
       return function () { if (unsub) { try { unsub(); } catch (e) {} } };
     },
-    adminSendChat: function (uidv, text) { return delegate('adminSendChat', [uidv, text]); },
+    adminSendChat: function (uidv, text) { return queuedDelegate('adminSendChat', [uidv, text]); },
     registerEmail: function (email, pw) {
       return ensure().then(function (d) {
         if (!d) { var err = new Error('sdk-unavailable'); err.code = 'sdk-unavailable'; throw err; }
@@ -788,17 +846,17 @@
     getSettings: function () { return delegate('getSettings', []); },
     saveSettings: function (obj) { return delegate('saveSettings', [obj]); },
     listenSettings: function (cb) { delegate('listenSettings', [cb]); },
-    saveReview: function (r) { return delegate('saveReview', [r]); },
+    saveReview: function (r) { return queuedDelegate('saveReview', [r]); },
     listenReviews: function (cb) { delegate('listenReviews', [cb]); },
     updateReview: function (id, f) { return delegate('updateReview', [id, f]); },
     deleteReview: function (id) { return delegate('deleteReview', [id]); },
     saveCustomProduct: function (p) { return delegate('saveCustomProduct', [p]); },
     deleteCustomProduct: function (slug) { return delegate('deleteCustomProduct', [slug]); },
     listenCustomProducts: function (cb) { delegate('listenCustomProducts', [cb]); },
-    subscribeNewsletter: function (v) { return delegate('subscribeNewsletter', [v]); },
+    subscribeNewsletter: function (v) { return queuedDelegate('subscribeNewsletter', [v]); },
     listenNewsletter: function (cb) { delegate('listenNewsletter', [cb]); },
     deleteNewsletter: function (id) { return delegate('deleteNewsletter', [id]); },
-    notifyStock: function (item) { return delegate('notifyStock', [item]); },
+    notifyStock: function (item) { return queuedDelegate('notifyStock', [item]); },
     listenStockNotify: function (cb) { delegate('listenStockNotify', [cb]); },
     deleteStockNotify: function (id) { return delegate('deleteStockNotify', [id]); },
     listenAgents: function (cb) {
@@ -811,6 +869,7 @@
     heartbeatAgent: function (id) { return delegate('heartbeatAgent', [id]); },
     deleteThread: function (threadUid) { return delegate('deleteThread', [threadUid]); },
     deleteUserEverywhere: function (uidv) { return delegate('deleteUserEverywhere', [uidv]); },
+    pendingQueue: function () { return readQueue().length; },
     pushUserData: function () { return delegate('pushUserData', []); },
     pingCloud: function () { return delegate('pingCloud', []); },
     onCloudError: function (cb) {
@@ -823,6 +882,8 @@
   window.DDB = stub;
 
   var isPanelPage = !!document.getElementById('admin-panel');
+  window.addEventListener('online', function () { ensure().then(function () { flushQueue(); }).catch(function () {}); });
+  setInterval(function () { if (real) flushQueue(); }, 30000);
   function scheduleIdle(cb, timeoutMs) {
     if (window.requestIdleCallback) window.requestIdleCallback(cb, { timeout: timeoutMs });
     else setTimeout(cb, Math.min(timeoutMs, 3500));
