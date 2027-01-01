@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Safety: the [hidden] attribute must always win over display utilities
+   (the preflight [hidden]:where(...) rule has zero specificity and loses
+   to .flex etc., which left views/panels visible when they should hide). */
+[hidden] { display: none !important; }

@@ -13,6 +13,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
   body { font-family: 'Vazirmatn', system-ui, sans-serif; }
+  [hidden] { display: none !important; }
+  #sb-messages { min-height: 0; }
+  #sb-threads { min-height: 0; }
   #sb-messages::-webkit-scrollbar, #sb-threads::-webkit-scrollbar { width: 6px; }
   #sb-messages::-webkit-scrollbar-thumb, #sb-threads::-webkit-scrollbar-thumb { background: rgba(0,0,0,.18); border-radius: 999px; }
   .sb-chat-bg { background-color: #dfe9ef; background-image: radial-gradient(rgba(15,90,140,.06) 1px, transparent 1px); background-size: 22px 22px; }
@@ -152,7 +155,7 @@
       function showStatus(msg, isErr) {
         var txt = String(msg || '');
         if (status2El) { status2El.textContent = txt; status2El.style.display = txt ? '' : 'none'; }
-        if (statusEl && !appView.hidden) statusEl.textContent = txt;
+        if (statusEl && !loginView.hidden) statusEl.textContent = txt;
       }
 
       function renderThreads() {
@@ -167,6 +170,7 @@
           threadsEl.innerHTML = '<p class="p-gutter-md font-body text-body-md text-light-on-surface-variant">' + (threads.length ? 'گفتگویی با این جستجو یافت نشد.' : 'هنوز گفتگویی از سایت ثبت نشده است. وقتی مشتری از چت آنلاین سایت پیام بدهد، اینجا ظاهر می‌شود.') + '</p>';
           return;
         }
+        var prevThreadsScroll = threadsEl.scrollTop;
         threadsEl.innerHTML = '';
         list.forEach(function (t) {
           var uid = t.id;
@@ -185,15 +189,17 @@
               '</span>' +
               '<span class="flex items-center justify-between gap-2 mt-0.5">' +
                 '<span class="font-body text-body-sm ' + (unread ? 'text-light-on-surface font-medium' : 'text-light-on-surface-variant') + ' truncate">' + esc(t.lastText || '') + '</span>' +
-                (unread ? '<span class="shrink-0 min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">۱</span>' : (t.lastRole === 'support' ? '<span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">done_all</span>' : '')) +
+                (unread ? '<span class="sb-unread-dot shrink-0 w-2.5 h-2.5 rounded-full bg-light-primary" role="img" aria-label="پیام خوانده‌نشده"></span>' : (t.lastRole === 'support' ? '<span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">done_all</span>' : '')) +
               '</span>' +
             '</span>';
           btn.addEventListener('click', function () { selectThread(uid); });
           threadsEl.appendChild(btn);
         });
+        threadsEl.scrollTop = prevThreadsScroll;
       }
 
       function renderMessages(docs) {
+        var wasNearBottom = (msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight) < 140;
         msgsEl.innerHTML = '';
         if (!docs || !docs.length) {
           msgsEl.innerHTML = '<p class="m-auto font-body text-body-md text-light-on-surface-variant text-center">هنوز پیامی در این گفتگو نیست.</p>';
@@ -216,7 +222,7 @@
           row.appendChild(meta);
           msgsEl.appendChild(row);
         });
-        msgsEl.scrollTop = msgsEl.scrollHeight;
+        if (wasNearBottom) msgsEl.scrollTop = msgsEl.scrollHeight;
       }
 
       function selectThread(uid) {
@@ -238,7 +244,7 @@
           unsubMsgs = window.DDB.listenThreadMessages(uid, function (docs) { renderMessages(docs); });
         }
         renderThreads();
-        inputEl.focus();
+        if ((window.innerWidth || 1024) >= 768) inputEl.focus();
       }
 
       function startListening() {
@@ -247,7 +253,7 @@
         window.DDB.listenThreads(function (docs) {
           threads = docs || [];
           renderThreads();
-          if (!activeUid && threads.length) {
+          if (!activeUid && threads.length && (window.innerWidth || 1024) >= 768) {
             var sorted = threads.slice().sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
             selectThread(sorted[0].id);
           } else if (activeUid) {
